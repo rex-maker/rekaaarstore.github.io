@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تۆرنەمێنتی گەورەی شەتڕەنجی ئۆنڵاین</title>
+    <title>تۆرنەمێنتی گەورەی شەترەنجی ئۆنلاین</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -30,292 +30,348 @@
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
-            line-height: 1.7;
+            line-height: 1.6;
             padding: 20px 15px;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 650px;
             margin: 0 auto;
         }
 
         header {
             text-align: center;
-            padding: 35px 20px;
-            background: linear-gradient(145deg, #1c2029, #12151b);
-            border-radius: 16px;
+            padding: 25px 15px;
+            background: linear-gradient(145deg, #1e222b, #14171d);
             border: 1px solid var(--border-color);
-            margin-bottom: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
         header h1 {
-            font-size: 2rem;
             color: var(--gold);
-            margin-bottom: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
         }
 
         header p {
             color: var(--text-muted);
-            font-size: 1.05rem;
+            font-size: 0.95rem;
         }
 
         .card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 14px;
-            padding: 25px;
-            margin-bottom: 25px;
+            padding: 20px;
+            margin-bottom: 20px;
         }
 
-        .card h2 {
+        .card-title {
             color: var(--gold);
-            font-size: 1.4rem;
-            margin-bottom: 18px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
         }
 
         .prizes-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-            margin-bottom: 15px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
         }
 
         .prize-box {
-            background: #20242e;
-            border: 1px solid #303646;
+            background: #12151b;
+            border: 1px solid #2c3240;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .prize-box.first {
+            border-color: var(--gold);
+            background: rgba(245, 185, 66, 0.08);
+        }
+
+        .prize-rank {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        .prize-value {
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .rules-list {
+            list-style: none;
+        }
+
+        .rules-list li {
+            position: relative;
+            padding-right: 22px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: #d8dee9;
+        }
+
+        .rules-list li::before {
+            content: "•";
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.3rem;
+            position: absolute;
+            right: 0;
+            top: -4px;
+        }
+
+        .discord-step {
+            background: rgba(88, 101, 242, 0.1);
+            border: 1px solid rgba(88, 101, 242, 0.4);
             border-radius: 12px;
             padding: 18px;
             text-align: center;
+            margin-bottom: 20px;
         }
 
-        .prize-box.first { border-color: #ffd700; }
-        .prize-box.second { border-color: #c0c0c0; }
-        .prize-box.diamond { border-color: #38bdf8; }
-
-        .prize-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
-        .prize-amount { font-size: 1.3rem; font-weight: 800; color: var(--gold); }
-        .prize-box.diamond .prize-amount { color: #38bdf8; font-size: 1.05rem; }
-
-        .note-box {
-            background: rgba(56, 189, 248, 0.1);
-            border-right: 4px solid #38bdf8;
-            padding: 12px 15px;
-            border-radius: 6px;
-            font-size: 0.95rem;
-            color: #d0ebff;
-        }
-
-        .rules-list { list-style: none; }
-        .rules-list li {
-            margin-bottom: 14px;
-            padding-right: 22px;
-            position: relative;
-            color: #e2e8f0;
-        }
-        .rules-list li::before {
-            content: "♟";
-            position: absolute;
-            right: 0;
-            color: var(--gold);
-            font-size: 1.1rem;
-        }
-        .rules-list strong { color: var(--gold); }
-
-        .discord-gate {
-            background: rgba(88, 101, 242, 0.12);
-            border: 1px solid var(--discord);
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .discord-gate h3 { color: #fff; margin-bottom: 8px; }
-        .discord-gate p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 15px; }
-
-        .btn-discord {
+        .discord-btn {
             display: inline-block;
             background-color: var(--discord);
             color: white;
             text-decoration: none;
-            padding: 12px 28px;
-            border-radius: 8px;
             font-weight: 700;
-            font-size: 1.05rem;
+            padding: 12px 24px;
+            border-radius: 8px;
+            margin-top: 12px;
             transition: 0.2s;
             cursor: pointer;
+            border: none;
+            font-size: 1rem;
         }
 
-        .btn-discord:hover {
+        .discord-btn:hover {
             background-color: var(--discord-hover);
-            transform: translateY(-2px);
         }
 
-        .verify-check {
+        .verify-checkbox {
             margin-top: 15px;
             display: none;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            background: #181b22;
-            padding: 10px;
-            border-radius: 8px;
-        }
-
-        .verify-check input { width: 18px; height: 18px; cursor: pointer; }
-
-        .form-wrapper { position: relative; transition: 0.3s; }
-        .form-locked { opacity: 0.45; pointer-events: none; user-select: none; }
-
-        .form-group { margin-bottom: 18px; }
-        .form-group label { display: block; margin-bottom: 7px; font-weight: 600; color: #e2e8f0; }
-        .form-group input {
-            width: 100%;
-            padding: 12px 15px;
+            background: #12151b;
+            padding: 12px;
             border-radius: 8px;
             border: 1px solid var(--border-color);
-            background-color: #101318;
+        }
+
+        .verify-checkbox input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--success);
+            cursor: pointer;
+        }
+
+        .form-section {
+            opacity: 0.45;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .form-section.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: #12151b;
             color: white;
             font-size: 1rem;
             outline: none;
         }
-        .form-group input:focus { border-color: var(--gold); }
 
-        .btn-submit {
+        .form-group input:focus {
+            border-color: var(--gold);
+        }
+
+        .submit-btn {
             width: 100%;
             padding: 14px;
             background-color: var(--gold);
             color: #000;
             font-weight: 800;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             border: none;
             border-radius: 8px;
             cursor: pointer;
             transition: 0.2s;
+            margin-top: 10px;
         }
-        .btn-submit:hover { background-color: var(--gold-hover); }
-        .btn-submit:disabled { background-color: #666; cursor: not-allowed; }
 
-        .alert-msg {
-            display: none;
+        .submit-btn:hover {
+            background-color: var(--gold-hover);
+        }
+
+        .submit-btn:disabled {
+            background-color: #555;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .alert {
             padding: 14px;
             border-radius: 8px;
             margin-top: 15px;
+            font-size: 0.95rem;
             font-weight: 600;
-            text-align: center;
+            display: none;
         }
-        .alert-error { background-color: rgba(255, 77, 77, 0.15); border: 1px solid var(--danger); color: #ff8080; }
-        .alert-success { background-color: rgba(46, 204, 113, 0.15); border: 1px solid var(--success); color: #6ee7b7; }
+
+        .alert.error {
+            background-color: rgba(255, 77, 77, 0.15);
+            border: 1px solid var(--danger);
+            color: #ff8080;
+        }
+
+        .alert.success {
+            background-color: rgba(46, 204, 113, 0.15);
+            border: 1px solid var(--success);
+            color: #58e68c;
+        }
 
         footer {
             text-align: center;
             padding: 20px;
-            background: var(--card-bg);
-            border-radius: 14px;
+            background: #14171d;
             border: 1px solid var(--border-color);
+            border-radius: 14px;
+            margin-top: 25px;
         }
-        footer h3 { color: var(--gold); margin-bottom: 10px; font-size: 1.15rem; }
-        .referees { display: flex; justify-content: center; gap: 30px; font-weight: 700; font-size: 1.05rem; }
+
+        footer h3 {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .referees {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
     <header>
-        <h1>🏆 تۆرنەمێنتی گەورەی شەتڕەنجی ئۆنڵاین</h1>
-        <p>کێبڕکێیەکی پاک و دادپەروەرانە بە چاودێری تەواوی سیستەمی دژە-چیت</p>
+        <h1>🏆 تۆرنەمێنتی گەورەی شەترەنجی ئۆنلاین</h1>
+        <p>بەشداریبکە و لێهاتوویی خۆت بسەلمێنە بۆ بەدەستهێنانی خەڵاتی کاش و ئەندامێتی دیامۆند!</p>
     </header>
 
-    <section class="card">
-        <h2>🎁 خەڵاتەکانی تۆرنەمێنت</h2>
+    <div class="card">
+        <div class="card-title">💰 خەڵاتەکانی تۆرنەمێنت</div>
         <div class="prizes-grid">
             <div class="prize-box first">
-                <div class="prize-title">🥇 پلەی یەکەم</div>
-                <div class="prize-amount">50,000 IQD</div>
+                <div class="prize-rank">🥇 پلەی یەکەم</div>
+                <div class="prize-value">50,000 دینار</div>
             </div>
-            <div class="prize-box second">
-                <div class="prize-title">🥈 پلەی دووەم</div>
-                <div class="prize-amount">25,000 IQD</div>
+            <div class="prize-box">
+                <div class="prize-rank">🥈 پلەی دووەم</div>
+                <div class="prize-value">25,000 دینار</div>
             </div>
-            <div class="prize-box diamond">
-                <div class="prize-title">💎 پلەی سێیەم تا هەشتەم</div>
-                <div class="prize-amount">١ ساڵ Diamondی Chess.com</div>
+            <div class="prize-box">
+                <div class="prize-rank">🏅 پلەی ٣ تا ٨</div>
+                <div class="prize-value">Diamond (١ ساڵ)</div>
             </div>
         </div>
-        <div class="note-box">
-            <strong>تێبینی:</strong> هەر براوەیەک خۆی ئەندامێتی Diamondی هەبێت، دەتوانێت خەڵاتەکەی بکات بە دیاری بۆ هاوڕێ یان کەسێکی نزیکی خۆی.
-        </div>
-    </section>
+    </div>
 
-    <section class="card">
-        <h2>⚖️ یاسا و مەرجەکانی دژە-چیت (Anti-Cheat)</h2>
+    <div class="card">
+        <div class="card-title">📜 مەرج و یاساکانی بەشداریکردن</div>
         <ul class="rules-list">
-            <li><strong>مەرجی هەژمار:</strong> پێویستە ئەکاونتەکەت بەلایەنی کەمەوە (٣ مانگ) بەر لە تۆرنەمێنتەکە دروست کرابێت و (٥٠ یاری ڕەیتینگکراو)ی هەبێت.</li>
-            <li><strong>قەدەغەکردنی ئینجن:</strong> بەکارهێنانی هەر جۆرە بەرنامەیەک، کتێب، یان وەرگرتنی هاوکاری لە کاتی یاریدا بە تەواوی قەدەغەیە.</li>
-            <li><strong>چاودێری کامێرا (قۆناغی کۆتایی):</strong> یاریزانانی قۆناغە یەکلاکەرەوەکان پابەند دەبن بە کردنەوەی کامێرا لە <strong>Discord</strong> بە شێوەیەک ڕووخسار، شاشە، و دەوروبەریان دیار بێت و شاشەکەیان (Screen Share) بکەن.</li>
-            <li><strong>دواخستنی خەڵات:</strong> خەڵاتەکان دوای <strong>٤٨ بۆ ٧٢ کاتژمێر</strong> لە تەواوبوونی تۆرنەمێنت دابەش دەکرێن تا پشکنینی ورد بۆ سەرجەم یارییەکان بکرێت.</li>
-            <li><strong>بڕیاری ناوبژیوانان:</strong> هەر یاریزانێک لە لایەن پلاتفۆرمەکەوە Ban بکرێت یان گومانی لێبکرێت و ئامادەی پشکنینی کامێرا نەبێت، دووردەخرێتەوە و بڕیاری لیژنە کۆتاییە.</li>
+            <li><strong>مەرجی ئەکاونتی Chess.com:</strong> دەبێت تەمەنی ئەکاونتەکەت لە <strong>٣ مانگ کەمتر نەبێت</strong> و بەلایەنی کەمەوە <strong>٥٠ یاری</strong> تێدا کرابێت.</li>
+            <li><strong>قەدەغەبوونی غەش (Anti-Cheat):</strong> بەکارهێنانی هەر جۆرە بەرنامەیەک یان هاوکارییەکی دەرەکی بە تەواوی قەدەغەیە.</li>
+            <li><strong>چاودێری قۆناغەکانی کۆتایی:</strong> یاریزانانی قۆناغی کۆتایی پێویستە لە دیسکۆرد بەشداربن و شاشە و کامێرا بکەنەوە.</li>
+            <li><strong>بڕیاری ناوبژیوانان:</strong> هەر یاریزانێک بکرێتە Ban یان ئامادەی پشکنینی کامێرا نەبێت، دووردەخرێتەوە و بڕیاری لیژنە کۆتاییە.</li>
         </ul>
-    </section>
+    </div>
 
-    <section class="card" id="regCard">
-        <h2>📝 فۆڕمی ناوتۆمارکردن</h2>
-
-        <div class="discord-gate">
-            <h3>⚠️ مەرجی سەرەکی بەشداریکردن</h3>
-            <p>پێش پڕکردنەوەی فۆڕمەکە، پێویستە سەرەتا جۆینی سێرڤەری دیسکۆرد ببیت.</p>
-            <a href="https://discord.gg/EbzjUeTGg" target="_blank" class="btn-discord" id="discordLinkBtn">
-                ١. کلیک لێرە بکە بۆ جۆینکردنی دیسکۆرد
-            </a>
-
-            <div class="verify-check" id="verifyBox">
-                <input type="checkbox" id="joinedCheckbox">
-                <label for="joinedCheckbox" style="cursor:pointer; font-weight:600; color:#fff;">بەڵێ، جۆینی سێرڤەری دیسکۆردەکەم کرد</label>
+    <div class="card">
+        <div class="card-title">📝 فۆڕمی ناوتۆمارکردن</div>
+        
+        <div class="discord-step">
+            <div style="font-weight: 700; color: #fff; margin-bottom: 5px;">⚠️ مەرجی سەرەکی بەشداریکردن</div>
+            <p style="font-size: 0.9rem; color: #d8dee9;">پێش پڕکردنەوەی فۆڕمەکە، پێویستە سەرەتا جۆینی سێرڤەری دیسکۆرد ببیت.</p>
+            <a href="https://discord.gg/aQ57k3kS" target="_blank" id="discordBtn" class="discord-btn">١. کلیک لێرە بکە بۆ جۆینکردنی دیسکۆرد</a>
+            
+            <div class="verify-checkbox" id="verifyBox">
+                <input type="checkbox" id="joinedDiscordCheckbox">
+                <label for="joinedDiscordCheckbox" style="cursor: pointer; font-weight: 700; color: var(--success);">بەڵێ، جۆینی سێرڤەری دیسکۆرد بووم</label>
             </div>
         </div>
 
-        <div id="formContainer" class="form-wrapper form-locked">
+        <div class="form-section" id="formContainer">
             <form id="registrationForm">
                 <div class="form-group">
-                    <label for="fullName">ناوی سیانی:</label>
-                    <input type="text" id="fullName" placeholder="نموونە: ڕێکار یوسف عبدالقادر" required>
+                    <label>ناوی سیانی:</label>
+                    <input type="text" id="fullName" placeholder="نموونە: ئارام ئەحمەد محمود" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="chessUsername">ناوی ئەکاونتی Chess.com (ئەو ئەکاونتەی یاری پێدەکەیت):</label>
-                    <input type="text" id="chessUsername" placeholder="تەنها یوزەرنەیمەکە بنووسە، نموونە: rekaaarrr" dir="ltr" style="text-align: right;" required>
+                    <label>ناوی ئەکاونتی Chess.com (ئەو ئەکاونتەی یاری پێدەکەیت):</label>
+                    <input type="text" id="chessUsername" placeholder="نموونە: MagnusCarlsen" required dir="ltr">
                 </div>
 
                 <div class="form-group">
-                    <label for="age">تەمەن:</label>
-                    <input type="number" id="age" min="8" max="99" placeholder="نموونە: 23" required>
+                    <label>تەمەن:</label>
+                    <input type="number" id="age" min="10" max="90" placeholder="نموونە: 22" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="phone">ژمارە تەلەفون (واتسئەپ / تێلێگرام):</label>
-                    <input type="tel" id="phone" placeholder="0750 XXX XXXX" required>
+                    <label>ژمارە تەلەفۆن (واتسئەپ / تێلیگرام):</label>
+                    <input type="tel" id="phone" placeholder="0770XXXXXXX" required dir="ltr">
                 </div>
 
                 <div class="form-group">
-                    <label for="discordUser">ناوی ئەکاونتی دیسکۆردەکەت:</label>
-                    <input type="text" id="discordUser" placeholder="نموونە: rekar" required>
+                    <label>ناوی ئەکاونتی دیسکۆردەکەت:</label>
+                    <input type="text" id="discordUser" placeholder="نموونە: aram_chess" required dir="ltr">
                 </div>
 
-                <button type="submit" class="btn-submit" id="submitBtn">پشکنینی ئەکاونت و ناردنی فۆڕم</button>
+                <button type="submit" id="submitBtn" class="submit-btn">تۆمارکردنی زانیارییەکان</button>
             </form>
         </div>
 
-        <div id="errorAlert" class="alert-msg alert-error"></div>
-        <div id="successAlert" class="alert-msg alert-success">
-            ✅ ئەکاونتەکەت پشکنرا و ناوەکەت بە سەرکەوتوویی تۆمارکرا! بەخێربێیت بۆ تۆرنەمێنتەکە.
-        </div>
-    </section>
+        <div id="errorAlert" class="alert error"></div>
+        <div id="successAlert" class="alert success"></div>
+    </div>
 
     <footer>
         <h3>👨‍⚖️ لیژنەی ناوبژیوانان</h3>
@@ -327,26 +383,25 @@
 </div>
 
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    // ⚠️ زانیارییەکانی Firebaseـی خۆت لێرە دابنێ
     const firebaseConfig = {
-        apiKey: "YOUR_API_KEY",
-        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-        projectId: "YOUR_PROJECT_ID",
-        storageBucket: "YOUR_PROJECT_ID.appspot.com",
-        messagingSenderId: "YOUR_SENDER_ID",
-        appId: "YOUR_APP_ID"
+        apiKey: "AIzaSyACCL4vfHLVG8Ky_RobFmvrCvW4uigtzJk",
+        authDomain: "rekar-store.firebaseapp.com",
+        projectId: "rekar-store",
+        storageBucket: "rekar-store.firebasestorage.app",
+        messagingSenderId: "688008496041",
+        appId: "1:688008496041:web:0423656ffab7957f507ab8"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
     let clickedDiscord = false;
-    const discordBtn = document.getElementById('discordLinkBtn');
+    const discordBtn = document.getElementById('discordBtn');
     const verifyBox = document.getElementById('verifyBox');
-    const joinedCheckbox = document.getElementById('joinedCheckbox');
+    const joinedCheckbox = document.getElementById('joinedDiscordCheckbox');
     const formContainer = document.getElementById('formContainer');
     const regForm = document.getElementById('registrationForm');
     const submitBtn = document.getElementById('submitBtn');
@@ -365,107 +420,100 @@
         errorAlert.style.display = 'none';
     });
 
-    joinedCheckbox.addEventListener('change', function() {
-        if (this.checked && clickedDiscord) {
-            formContainer.classList.remove('form-locked');
-            errorAlert.style.display = 'none';
+    joinedCheckbox.addEventListener('change', (e) => {
+        if (e.target.checked && clickedDiscord) {
+            formContainer.classList.add('active');
         } else {
-            formContainer.classList.add('form-locked');
+            formContainer.classList.remove('active');
         }
     });
-
-    document.getElementById('regCard').addEventListener('click', (e) => {
-        if ((!clickedDiscord || !joinedCheckbox.checked) && e.target.closest('#formContainer')) {
-            showError("❌ جۆینی دیسکۆردەکەت نەکردووە! تکایە سەرەتا کلیک لە دوگمەی دیسکۆرد بکە و جۆین ببە.");
-        }
-    });
-
-    async function fetchChessComData(username) {
-        const cleanUser = username.toLowerCase().trim();
-        
-        const profileRes = await fetch(`https://api.chess.com/pub/player/${cleanUser}`);
-        if (!profileRes.ok) {
-            throw new Error("NOT_FOUND");
-        }
-        const profileData = await profileRes.json();
-
-        if (profileData.status === "closed:fair_play_violations") {
-            throw new Error("BANNED_CHEATER");
-        }
-
-        const statsRes = await fetch(`https://api.chess.com/pub/player/${cleanUser}/stats`);
-        const statsData = statsRes.ok ? await statsRes.json() : {};
-
-        const blitzRating = statsData.chess_blitz?.last?.rating || 0;
-        const blitzGames = (statsData.chess_blitz?.record?.win || 0) + 
-                           (statsData.chess_blitz?.record?.loss || 0) + 
-                           (statsData.chess_blitz?.record?.draw || 0);
-
-        const rapidRating = statsData.chess_rapid?.last?.rating || 0;
-        const rapidGames = (statsData.chess_rapid?.record?.win || 0) + 
-                           (statsData.chess_rapid?.record?.loss || 0) + 
-                           (statsData.chess_rapid?.record?.draw || 0);
-
-        const joinedTimestamp = profileData.joined * 1000;
-        const joinedDate = new Date(joinedTimestamp).toISOString().split('T')[0];
-        const ageInMonths = Math.floor((Date.now() - joinedTimestamp) / (1000 * 60 * 60 * 24 * 30.44));
-
-        return {
-            joinedDate,
-            ageInMonths,
-            blitzRating,
-            rapidRating,
-            totalGames: blitzGames + rapidGames,
-            accountStatus: profileData.status || "basic"
-        };
-    }
 
     regForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        errorAlert.style.display = 'none';
+        successAlert.style.display = 'none';
 
         if (!clickedDiscord || !joinedCheckbox.checked) {
-            showError("❌ جۆینی دیسکۆردەکەت نەکردووە! تکایە سەرەتا کلیک لە دوگمەی دیسکۆرد بکە.");
+            showError("تکایە سەرەتا جۆینی دیسکۆرد ببە و سەحەکە دابنێ!");
             return;
         }
 
-        const chessUser = document.getElementById('chessUsername').value.trim();
+        const fullName = document.getElementById('fullName').value.trim();
+        const chessUsername = document.getElementById('chessUsername').value.trim().toLowerCase();
+        const age = document.getElementById('age').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const discordUser = document.getElementById('discordUser').value.trim();
+
         submitBtn.disabled = true;
         submitBtn.textContent = "چاوەڕوان بە، خەریکی پشکنینی ئەکاونتی Chess.comـەکەتە...";
-        errorAlert.style.display = 'none';
 
         try {
-            const chessStats = await fetchChessComData(chessUser);
+            const profileRes = await fetch(`https://api.chess.com/pub/player/${chessUsername}`);
+            if (!profileRes.ok) {
+                throw new Error("ئەم ناوی ئەکاونتە لە Chess.com بوونی نییە! تکایە دڵنیابەرەوە لە ڕاستی ناوەکە.");
+            }
+            const profileData = await profileRes.json();
+
+            if (profileData.status && profileData.status.includes("closed")) {
+                throw new Error("ئەم ئەکاونتە لە Chess.com داخراوە یان Ban کراوە و ناتوانێت بەشداربێت.");
+            }
+
+            const joinedTimestamp = profileData.joined * 1000;
+            const ninetyDaysInMs = 90 * 24 * 60 * 60 * 1000;
+            if ((Date.now() - joinedTimestamp) < ninetyDaysInMs) {
+                throw new Error("ببورە! تەمەنی ئەکاونتەکەت لە ٣ مانگ کەمترە. بەپێی یاساکان ناتوانیت بەشداربیت.");
+            }
+
+            const statsRes = await fetch(`https://api.chess.com/pub/player/${chessUsername}/stats`);
+            const statsData = await statsRes.json();
+
+            let totalGames = 0;
+            let rapidRating = "نییە";
+            let blitzRating = "نییە";
+            let bulletRating = "نییە";
+
+            if (statsData.chess_rapid) {
+                rapidRating = statsData.chess_rapid.last.rating;
+                totalGames += (statsData.chess_rapid.record.win + statsData.chess_rapid.record.loss + statsData.chess_rapid.record.draw);
+            }
+            if (statsData.chess_blitz) {
+                blitzRating = statsData.chess_blitz.last.rating;
+                totalGames += (statsData.chess_blitz.record.win + statsData.chess_blitz.record.loss + statsData.chess_blitz.record.draw);
+            }
+            if (statsData.chess_bullet) {
+                bulletRating = statsData.chess_bullet.last.rating;
+                totalGames += (statsData.chess_bullet.record.win + statsData.chess_bullet.record.loss + statsData.chess_bullet.record.draw);
+            }
+
+            if (totalGames < 50) {
+                throw new Error(`ببورە! کۆی یارییەکانی ئەکاونتەکەت (${totalGames} یارییە)، بەپێی یاساکان دەبێت لانیکەم ٥٠ یاریت کردبێت.`);
+            }
 
             await addDoc(collection(db, "players"), {
-                fullName: document.getElementById('fullName').value.trim(),
-                chessUsername: chessUser,
-                age: Number(document.getElementById('age').value),
-                phone: document.getElementById('phone').value.trim(),
-                discordUser: document.getElementById('discordUser').value.trim(),
-                joinedDate: chessStats.joinedDate,
-                accountAgeMonths: chessStats.ageInMonths,
-                blitzRating: chessStats.blitzRating,
-                rapidRating: chessStats.rapidRating,
-                totalGames: chessStats.totalGames,
-                accountStatus: chessStats.accountStatus,
+                fullName: fullName,
+                chessUsername: chessUsername,
+                age: Number(age),
+                phone: phone,
+                discordUser: discordUser,
+                rapidRating: rapidRating,
+                blitzRating: blitzRating,
+                bulletRating: bulletRating,
+                totalGames: totalGames,
+                accountCreated: new Date(joinedTimestamp).toLocaleDateString('en-GB'),
                 registeredAt: serverTimestamp()
             });
 
-            errorAlert.style.display = 'none';
+            successAlert.innerHTML = `✅ پیرۆزە <strong>${fullName}</strong>! ناوەکەت بە سەرکەوتوویی تۆمارکرا.<br>ڕەیتینگی ڕاپید: ${rapidRating} | کۆی یارییەکان: ${totalGames}`;
             successAlert.style.display = 'block';
             regForm.reset();
-        } catch (error) {
-            if (error.message === "NOT_FOUND") {
-                showError(`❌ ئەکاونتی (${chessUser}) لە Chess.com بوونی نییە! تکایە یوزەرنەیمەکەت بە دروستی بنووسە.`);
-            } else if (error.message === "BANNED_CHEATER") {
-                showError("🚫 ئەم ئەکاونتە لە Chess.com بەهۆی پێشێلکردنی یاسای یاری پاک (Fair Play) داخراوە و ناتوانێت بەشداربێت!");
-            } else {
-                console.error(error);
-                showError("❌ هەڵەیەک ڕوویدا لە کاتی ناردندا، دڵنیابە لە هێڵی ئینتەرنێتەکەت و دووبارە هەوڵبدەرەوە.");
-            }
+            formContainer.classList.remove('active');
+            joinedCheckbox.checked = false;
+
+        } catch (err) {
+            showError(err.message || "هەڵەیەک ڕوویدا لە کاتی پشکنین، تکایە دووبارە هەوڵبدەرەوە.");
         } finally {
             submitBtn.disabled = false;
-            submitBtn.textContent = "پشکنینی ئەکاونت و ناردنی فۆڕم";
+            submitBtn.textContent = "تۆمارکردنی زانیارییەکان";
         }
     });
 </script>
