@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ڕیپۆرتکردنی یاریزان | الإبلاغ عن لاعب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --k-red: #e61e25;
+            --k-green: #1d9a48;
+            --k-gold: #ffcc00;
+            --k-gold-bright: #ffe033;
+            --card-bg: rgba(11, 14, 22, 0.88);
+            --text-main: #ffffff;
+            --danger: #ff3b3b;
+            --success: #00e676;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+
+        body {
+            background-color: #090b10;
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 20px 15px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-kurdistan-flag {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            pointer-events: none;
+            background: linear-gradient(
+                180deg,
+                #d91b22 0%,
+                #a31218 32%,
+                rgba(255, 255, 255, 0.25) 44%,
+                rgba(255, 255, 255, 0.32) 50%,
+                rgba(255, 255, 255, 0.25) 56%,
+                #167a38 68%,
+                #1fa34a 100%
+            );
+        }
+
+        .bg-chessboard {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.16;
+            background-image: 
+                linear-gradient(45deg, #000000 25%, transparent 25%), 
+                linear-gradient(-45deg, #000000 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #000000 75%), 
+                linear-gradient(-45deg, transparent 75%, #000000 75%);
+            background-size: 64px 64px;
+            background-position: 0 0, 0 32px, 32px -32px, -32px 0px;
+        }
+
+        .bg-kurdistan-sun {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            margin-top: -200px;
+            margin-left: -200px;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.45;
+            filter: drop-shadow(0 0 40px #ffcc00);
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lang-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .lang-btn {
+            background: rgba(11, 14, 22, 0.9);
+            color: #ffffff;
+            border: 2px solid var(--k-gold);
+            padding: 9px 26px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #000000;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+        }
+
+        header {
+            text-align: center;
+            padding: 25px 18px;
+            background: linear-gradient(160deg, rgba(25, 12, 16, 0.94), rgba(10, 12, 18, 0.96));
+            border: 2px solid var(--danger);
+            border-radius: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 0 25px rgba(255, 59, 59, 0.35);
+        }
+
+        header h1 {
+            color: #ff5c5c;
+            font-size: 1.75rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #f0f4f8;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 204, 0, 0.55);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .card-title {
+            color: var(--k-gold-bright);
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            border-bottom: 2px solid rgba(255, 204, 0, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .warning-box {
+            background: rgba(230, 30, 37, 0.18);
+            border-right: 4px solid var(--danger);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 0.92rem;
+            color: #ffd6d6;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #ffffff;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 204, 0, 0.35);
+            background-color: rgba(8, 10, 16, 0.95);
+            color: white;
+            font-size: 0.98rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--k-gold-bright);
+            box-shadow: 0 0 12px rgba(255, 204, 0, 0.4);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff3b3b, #c70000);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 1.08rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+            box-shadow: 0 5px 20px rgba(255, 59, 59, 0.45);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 59, 59, 0.75);
+        }
+
+        .submit-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 16px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: none;
+        }
+
+        .alert.error {
+            background-color: rgba(230, 30, 37, 0.25);
+            border: 2px solid var(--danger);
+            color: #ff9999;
+        }
+
+        .alert.success {
+            background-color: rgba(29, 154, 72, 0.28);
+            border: 2px solid var(--success);
+            color: #80ffb3;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: var(--k-gold-bright);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            background: rgba(11, 14, 22, 0.92);
+            border: 2px solid var(--k-gold);
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+
+        footer h3 {
+            color: var(--k-gold-bright);
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .referees {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-kurdistan-flag"></div>
+<div class="bg-chessboard"></div>
+
+<svg class="bg-kurdistan-sun" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#ffcc00">
+        <polygon points="100,2 107,60 93,60" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(17.14 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(34.28 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(51.42 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(68.57 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(85.71 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(102.85 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(120 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(137.14 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(154.28 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(171.42 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(188.57 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(205.71 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(222.85 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(240 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(257.14 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(274.28 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(291.42 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(308.57 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(325.71 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(342.85 100 100)" />
+        <circle cx="100" cy="100" r="44" />
+    </g>
+</svg>
+
+<div class="container">
+    <div class="lang-switcher">
+        <button type="button" class="lang-btn active" id="btnKu" onclick="setLanguage('ku')">کوردی</button>
+        <button type="button" class="lang-btn" id="btnAr" onclick="setLanguage('ar')">العربية</button>
+    </div>
+
+    <header>
+        <h1 id="headerTitle">🚨 سیستەمی ڕیپۆرتکردنی یاریزانان</h1>
+        <p id="headerSub">بۆ پاراستنی دادپەروەری و ڕەوشتی وەرزشی لە تۆرنەمێنتدا</p>
+    </header>
+
+    <div class="card">
+        <div class="card-title" id="formTitle">📋 زانیارییەکانی ڕیپۆرت</div>
+
+        <div class="warning-box" id="warnBox">
+            ⚠️ <strong>ئاگاداری:</strong> هەر ڕیپۆرتێکی ناڕاست یان بێ بەڵگە پشتگوێ دەخرێت. لیژنەی ناوبژیوانان بە وردی پێداچوونەوە بە یاری و چاتەکاندا دەکەن.
+        </div>
+
+        <form id="reportForm">
+            <div class="form-group">
+                <label id="lblReporter">ناوی ئەکاونتی Chess.comـی خۆت:</label>
+                <input type="text" id="reporterChess" placeholder="نموونە: rekaaarrr" required dir="ltr">
+            </div>
+
+            <div class="form-group">
+                <label id="lblAccused">ناوی ئەکاونتی ئەو یاریزانەی ڕیپۆرتی دەکەیت:</label>
+                <input type="text" id="accusedChess" placeholder="ناوی ئەکاونتی بەرامبەر لە Chess.com" required dir="ltr">
+            </div>
+
+            <div class="form-group">
+                <label id="lblReason">هۆکاری ڕیپۆرتکردن:</label>
+                <select id="reason" required>
+                    <option value="غەشکردن (Cheating / Engine)" id="optCheat">غەشکردن و بەکارهێنانی بەرنامە (Engine)</option>
+                    <option value="چاتکردن و بێڕێزیکردن (Toxic Chat)" id="optChat">چاتکردن و قسەپێوتن بە بەرامبەر</option>
+                    <option value="هەردووکیان (غەش + چات)" id="optBoth">هەردووکیان (غەشکردن و بێڕێزی)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label id="lblGameLink">لینکی یارییەکە (Game Link) لە Chess.com (ئەگەر هەیە):</label>
+                <input type="url" id="gameLink" placeholder="https://www.chess.com/game/live/..." dir="ltr">
+            </div>
+
+            <div class="form-group">
+                <label id="lblDetails">ڕوونکردنەوەی زیاتر (ڕاوندی چەندەم بوو؟ چی ڕوویدا؟):</label>
+                <textarea id="details" rows="4" placeholder="بۆ نموونە: لە ڕاوندی ٤ یارییەکەی بە وردی ٩٩٪ کرد یان لە چات قسەی نەشیاوی وت..." required></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn">ناردنی ڕیپۆرت بۆ لیژنەی ناوبژیوانان</button>
+        </form>
+
+        <div id="errorAlert" class="alert error"></div>
+        <div id="successAlert" class="alert success"></div>
+
+        <a href="index.html" class="back-link" id="backLink">← گەڕانەوە بۆ پەڕەی ناوتۆمارکردن</a>
+    </div>
+
+    <footer>
+        <h3 id="refTitle">👨‍⚖️ لیژنەی ناوبژیوانان</h3>
+        <div class="referees">
+            <span id="ref1">• ڕێکار یوسف</span>
+            <span id="ref2">• کاپتن چێس</span>
+        </div>
+    </footer>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyACCL4vfHLVG8Ky_RobFmvrCvW4uigtzJk",
+        authDomain: "rekar-store.firebaseapp.com",
+        projectId: "rekar-store",
+        storageBucket: "rekar-store.firebasestorage.app",
+        messagingSenderId: "688008496041",
+        appId: "1:688008496041:web:0423656ffab7957f507ab8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let currentLang = 'ku';
+
+    const translations = {
+        ku: {
+            headerTitle: "🚨 سیستەمی ڕیپۆرتکردنی یاریزانان",
+            headerSub: "بۆ پاراستنی دادپەروەری و ڕەوشتی وەرزشی لە تۆرنەمێنتدا",
+            formTitle: "📋 زانیارییەکانی ڕیپۆرت",
+            warnBox: "⚠️ <strong>ئاگاداری:</strong> هەر ڕیپۆرتێکی ناڕاست یان بێ بەڵگە پشتگوێ دەخرێت. لیژنەی ناوبژیوانان بە وردی پێداچوونەوە بە یاری و چاتەکاندا دەکەن.",
+            lblReporter: "ناوی ئەکاونتی Chess.comـی خۆت:",
+            lblAccused: "ناوی ئەکاونتی ئەو یاریزانەی ڕیپۆرتی دەکەیت:",
+            phAccused: "ناوی ئەکاونتی بەرامبەر لە Chess.com",
+            lblReason: "هۆکاری ڕیپۆرتکردن:",
+            optCheat: "غەشکردن و بەکارهێنانی بەرنامە (Engine)",
+            optChat: "چاتکردن و قسەپێوتن بە بەرامبەر",
+            optBoth: "هەردووکیان (غەشکردن و بێڕێزی)",
+            lblGameLink: "لینکی یارییەکە (Game Link) لە Chess.com (ئەگەر هەیە):",
+            lblDetails: "ڕوونکردنەوەی زیاتر (ڕاوندی چەندەم بوو؟ چی ڕوویدا؟):",
+            phDetails: "بۆ نموونە: لە ڕاوندی ٤ یارییەکەی بە وردی ٩٩٪ کرد یان لە چات قسەی نەشیاوی وت...",
+            submitBtn: "ناردنی ڕیپۆرت بۆ لیژنەی ناوبژیوانان",
+            sendingBtn: "چاوەڕوان بە، خەریکی ناردنی ڕیپۆرتەکەیە...",
+            backLink: "← گەڕانەوە بۆ پەڕەی ناوتۆمارکردن",
+            refTitle: "👨‍⚖️ لیژنەی ناوبژیوانان",
+            ref1: "• ڕێکار یوسف",
+            ref2: "• کاپتن چێس",
+            errSame: "ناتوانیت ڕیپۆرت لە خۆت بکەیت!",
+            errGeneral: "هەڵەیەک ڕوویدا لە کاتی ناردندا، تکایە دووبارە هەوڵبدەرەوە.",
+            successMsg: "✅ ڕیپۆرتەکەت بە سەرکەوتوویی گەیشتە دەست لیژنەی ناوبژیوانان و پێداچوونەوەی بۆ دەکرێت."
+        },
+        ar: {
+            headerTitle: "🚨 نظام الإبلاغ عن اللاعبين (Report)",
+            headerSub: "للحفاظ على النزاهة والروح الرياضية في البطولة",
+            formTitle: "📋 تفاصيل البلاغ",
+            warnBox: "⚠️ <strong>تنبيه:</strong> أي بلاغ كاذب أو بدون دليل سيتم تجاهله. ستقوم لجنة الحكام بمراجعة المباريات والدردشة بدقة تامة.",
+            lblReporter: "اسم حسابك في Chess.com:",
+            lblAccused: "اسم حساب اللاعب المُبلغ عنه:",
+            phAccused: "اسم حساب الخصم في Chess.com",
+            lblReason: "سبب الإبلاغ:",
+            optCheat: "الغش واستخدام برامج المساعدة (Engine)",
+            optChat: "الدردشة والإساءة للخصم (Toxic Chat)",
+            optBoth: "كلاهما (غش + إساءة في الدردشة)",
+            lblGameLink: "رابط المباراة (Game Link) في Chess.com (إن وجد):",
+            lblDetails: "تفاصيل إضافية (في أي جولة؟ وماذا حدث؟):",
+            phDetails: "مثال: في الجولة الرابعة لعب بدقة 99% أو تلفظ بكلام غير لائق في الدردشة...",
+            submitBtn: "إرسال البلاغ إلى لجنة الحكام",
+            sendingBtn: "يرجى الانتظار، جاري إرسال البلاغ...",
+            backLink: "← العودة إلى صفحة التسجيل",
+            refTitle: "👨‍⚖️ لجنة الحكام",
+            ref1: "• ريكار يوسف",
+            ref2: "• كابتن جيس",
+            errSame: "لا يمكنك الإبلاغ عن نفسك!",
+            errGeneral: "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.",
+            successMsg: "✅ تم إرسال بلاغك بنجاح إلى لجنة الحكام وستتم مراجعته بدقة."
+        }
+    };
+
+    window.setLanguage = function(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+
+        document.getElementById('btnKu').classList.toggle('active', lang === 'ku');
+        document.getElementById('btnAr').classList.toggle('active', lang === 'ar');
+
+        document.getElementById('headerTitle').textContent = t.headerTitle;
+        document.getElementById('headerSub').textContent = t.headerSub;
+        document.getElementById('formTitle').textContent = t.formTitle;
+        document.getElementById('warnBox').innerHTML = t.warnBox;
+        document.getElementById('lblReporter').textContent = t.lblReporter;
+        document.getElementById('lblAccused').textContent = t.lblAccused;
+        document.getElementById('accusedChess').placeholder = t.phAccused;
+        document.getElementById('lblReason').textContent = t.lblReason;
+        document.getElementById('optCheat').textContent = t.optCheat;
+        document.getElementById('optChat').textContent = t.optChat;
+        document.getElementById('optBoth').textContent = t.optBoth;
+        document.getElementById('lblGameLink').textContent = t.lblGameLink;
+        document.getElementById('lblDetails').textContent = t.lblDetails;
+        document.getElementById('details').placeholder = t.phDetails;
+        document.getElementById('submitBtn').textContent = t.submitBtn;
+        document.getElementById('backLink').textContent = t.backLink;
+        document.getElementById('refTitle').textContent = t.refTitle;
+        document.getElementById('ref1').textContent = t.ref1;
+        document.getElementById('ref2').textContent = t.ref2;
+    };
+
+    const reportForm = document.getElementById('reportForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorAlert = document.getElementById('errorAlert');
+    const successAlert = document.getElementById('successAlert');
+
+    reportForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const t = translations[currentLang];
+        errorAlert.style.display = 'none';
+        successAlert.style.display = 'none';
+
+        const reporterChess = document.getElementById('reporterChess').value.trim().toLowerCase();
+        const accusedChess = document.getElementById('accusedChess').value.trim().toLowerCase();
+        const reason = document.getElementById('reason').value;
+        const gameLink = document.getElementById('gameLink').value.trim();
+        const details = document.getElementById('details').value.trim();
+
+        if (reporterChess === accusedChess) {
+            errorAlert.textContent = t.errSame;
+            errorAlert.style.display = 'block';
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = t.sendingBtn;
+
+        try {
+            await addDoc(collection(db, "reports"), {
+                reporterChess: reporterChess,
+                accusedChess: accusedChess,
+                reason: reason,
+                gameLink: gameLink || "نییە",
+                details: details,
+                reportedAt: serverTimestamp()
+            });
+
+            successAlert.textContent = t.successMsg;
+            successAlert.style.display = 'block';
+            reportForm.reset();
+        } catch (err) {
+            errorAlert.textContent = t.errGeneral;
+            errorAlert.style.display = 'block';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = t.submitBtn;
+        }
+    });
+</script>
+
+</body>
+</html>
