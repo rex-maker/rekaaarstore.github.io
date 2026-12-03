@@ -4,20 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تۆرنەمێنتی گەورەی شەترەنجی ئۆنلاین | بطولة الشطرنج الكبرى</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0b0d12;
-            --card-bg: rgba(18, 21, 29, 0.86);
-            --gold: #f5b942;
-            --gold-hover: #e0a32b;
+            --k-red: #e61e25;
+            --k-green: #1d9a48;
+            --k-gold: #ffcc00;
+            --k-gold-bright: #ffe033;
+            --card-bg: rgba(11, 14, 22, 0.84);
             --discord: #5865F2;
             --discord-hover: #4752C4;
             --text-main: #ffffff;
-            --text-muted: #b0b8c8;
-            --border-color: rgba(245, 185, 66, 0.25);
-            --danger: #ff4d4d;
-            --success: #2ecc71;
+            --danger: #ff3b3b;
+            --success: #00e676;
         }
 
         * {
@@ -28,7 +27,7 @@
         }
 
         body {
-            background-color: var(--bg-dark);
+            background-color: #090b10;
             color: var(--text-main);
             line-height: 1.7;
             padding: 20px 15px;
@@ -37,231 +36,277 @@
             overflow-x: hidden;
         }
 
-        /* باگراوندی ئاڵای کوردستان و تەختەی شەترەنج */
-        .bg-artwork {
+        /* باگراوندی زەق و درەوشاوەی ئاڵای کوردستان */
+        .bg-kurdistan-flag {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
+            z-index: -3;
             pointer-events: none;
-            /* سێ ڕەنگەکەی ئاڵای کوردستان بە شێوەی سێبەری تاریک و مۆدێرن */
             background: linear-gradient(
                 180deg,
-                rgba(218, 37, 29, 0.28) 0%,
-                rgba(218, 37, 29, 0.16) 30%,
-                rgba(255, 255, 255, 0.10) 45%,
-                rgba(255, 255, 255, 0.10) 55%,
-                rgba(39, 142, 67, 0.18) 70%,
-                rgba(39, 142, 67, 0.30) 100%
+                #d91b22 0%,
+                #a31218 32%,
+                rgba(255, 255, 255, 0.25) 44%,
+                rgba(255, 255, 255, 0.32) 50%,
+                rgba(255, 255, 255, 0.25) 56%,
+                #167a38 68%,
+                #1fa34a 100%
             );
         }
 
-        /* نەخشی چوارگۆشەی تەختەی شەترەنج لە باگراوند */
+        /* تەختەی شەترەنجی زەق لەسەر ئاڵاکە */
         .bg-chessboard {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
+            z-index: -2;
             pointer-events: none;
-            opacity: 0.08;
+            opacity: 0.16;
             background-image: 
-                linear-gradient(45deg, #ffffff 25%, transparent 25%), 
-                linear-gradient(-45deg, #ffffff 25%, transparent 25%), 
-                linear-gradient(45deg, transparent 75%, #ffffff 75%), 
-                linear-gradient(-45deg, transparent 75%, #ffffff 75%);
-            background-size: 70px 70px;
-            background-position: 0 0, 0 35px, 35px -35px, -35px 0px;
+                linear-gradient(45deg, #000000 25%, transparent 25%), 
+                linear-gradient(-45deg, #000000 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #000000 75%), 
+                linear-gradient(-45deg, transparent 75%, #000000 75%);
+            background-size: 64px 64px;
+            background-position: 0 0, 0 32px, 32px -32px, -32px 0px;
         }
 
-        /* خۆرە زێڕینەکەی ئاڵای کوردستان لە ناوەڕاست */
+        /* خۆرە زێڕینە زەقەکەی کوردستان بە جووڵەی خولانەوەی هێواش */
         .bg-kurdistan-sun {
             position: fixed;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -50%);
-            width: 340px;
-            height: 340px;
+            width: 420px;
+            height: 420px;
+            margin-top: -210px;
+            margin-left: -210px;
             z-index: -1;
             pointer-events: none;
-            opacity: 0.22;
-            filter: drop-shadow(0 0 35px rgba(245, 185, 66, 0.6));
+            opacity: 0.55;
+            filter: drop-shadow(0 0 40px #ffcc00) drop-shadow(0 0 80px rgba(255, 180, 0, 0.7));
+            animation: spinSun 60s linear infinite;
         }
 
-        /* پارچە شەترەنجەکان لە گۆشەکاندا */
-        .chess-watermark {
+        @keyframes spinSun {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* پارچە شەترەنجە زەقەکان لە باگراوند */
+        .chess-piece-bg {
             position: fixed;
             z-index: -1;
             pointer-events: none;
-            font-size: 160px;
-            color: rgba(255, 255, 255, 0.06);
+            font-size: 180px;
+            color: rgba(255, 255, 255, 0.14);
+            text-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
             user-select: none;
         }
-        .cw-top-right { top: 20px; right: 15px; transform: rotate(12deg); }
-        .cw-bottom-left { bottom: 20px; left: 15px; transform: rotate(-12deg); }
+        .cp-1 { top: 10px; right: 10px; transform: rotate(15deg); }
+        .cp-2 { bottom: 10px; left: 10px; transform: rotate(-15deg); }
 
         .container {
-            max-width: 650px;
+            max-width: 660px;
             margin: 0 auto;
             position: relative;
             z-index: 1;
         }
 
+        /* دوگمەی گۆڕینی زمان */
         .lang-switcher {
             display: flex;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 15px;
+            gap: 12px;
+            margin-bottom: 18px;
         }
 
         .lang-btn {
-            background-color: var(--card-bg);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            padding: 8px 22px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.9rem;
+            background: rgba(11, 14, 22, 0.9);
+            color: #ffffff;
+            border: 2px solid var(--k-gold);
+            padding: 9px 26px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 0.95rem;
             cursor: pointer;
-            transition: 0.2s;
-            backdrop-filter: blur(8px);
+            transition: 0.25s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
         }
 
         .lang-btn.active {
-            background-color: var(--gold);
-            color: #000;
-            border-color: var(--gold);
-            box-shadow: 0 0 15px rgba(245, 185, 66, 0.4);
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #000000;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+            transform: scale(1.05);
         }
 
+        /* سەرپەڕە (Header) بە چوارچێوەی زەق */
         header {
             text-align: center;
-            padding: 25px 15px;
-            background: rgba(20, 24, 33, 0.88);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            padding: 28px 18px;
+            background: linear-gradient(160deg, rgba(16, 20, 32, 0.92), rgba(10, 12, 18, 0.95));
+            border: 2px solid var(--k-gold);
+            border-radius: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.35), 0 12px 35px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* هێڵی ڕەنگاوڕەنگی ئاڵای کوردستان لە سەرەوەی سەرپەڕە */
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--k-red) 0%, var(--k-red) 33%, #ffffff 33%, #ffffff 66%, var(--k-green) 66%, var(--k-green) 100%);
         }
 
         header h1 {
-            color: var(--gold);
-            font-size: 1.7rem;
-            font-weight: 800;
+            background: linear-gradient(90deg, #ffe033, #ffaa00, #ffe033);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.85rem;
+            font-weight: 900;
             margin-bottom: 8px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.9));
         }
 
         header p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
+            color: #f0f4f8;
+            font-size: 1rem;
+            font-weight: 600;
         }
 
+        /* کارتەکان */
         .card {
             background-color: var(--card-bg);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 204, 0, 0.55);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.75);
         }
 
         .card-title {
-            color: var(--gold);
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 15px;
+            color: var(--k-gold-bright);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 2px solid rgba(255, 204, 0, 0.3);
             padding-bottom: 10px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.8);
         }
 
+        /* خەڵاتەکان بە ڕەنگی زەق */
         .prizes-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
+            gap: 14px;
         }
 
         .prize-box {
-            background: rgba(12, 15, 22, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 10px;
-            padding: 15px;
+            background: linear-gradient(145deg, rgba(25, 30, 45, 0.95), rgba(14, 17, 26, 0.98));
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            padding: 16px;
             text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.6);
         }
 
         .prize-box.first {
-            border-color: var(--gold);
-            background: rgba(245, 185, 66, 0.12);
+            border: 2px solid var(--k-gold);
+            background: linear-gradient(145deg, rgba(255, 204, 0, 0.22), rgba(20, 24, 34, 0.95));
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.35);
         }
 
         .prize-rank {
-            font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 5px;
-            color: var(--text-main);
+            font-weight: 800;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            color: #ffffff;
         }
 
         .prize-value {
-            color: var(--gold);
-            font-weight: 800;
-            font-size: 1.1rem;
+            color: var(--k-gold-bright);
+            font-weight: 900;
+            font-size: 1.15rem;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.4);
         }
 
+        /* لیستی مەرجەکان */
         .rules-list {
             list-style: none;
         }
 
         .rules-list li {
             position: relative;
-            padding-right: 22px;
-            margin-bottom: 12px;
-            font-size: 0.95rem;
-            color: #e5e9f0;
+            padding-right: 26px;
+            margin-bottom: 14px;
+            font-size: 0.96rem;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.04);
+            padding-top: 8px;
+            padding-bottom: 8px;
+            padding-left: 10px;
+            border-radius: 8px;
+            border-right: 3px solid var(--k-gold);
         }
 
         .rules-list li::before {
-            content: "♟";
-            color: var(--gold);
-            font-size: 1.1rem;
+            content: "♚";
+            color: var(--k-gold-bright);
+            font-size: 1.15rem;
             position: absolute;
-            right: 0;
-            top: 0px;
+            right: 6px;
+            top: 8px;
         }
 
+        .rules-list strong {
+            color: var(--k-gold-bright);
+        }
+
+        /* بەشی دیسکۆرد */
         .discord-step {
-            background: rgba(88, 101, 242, 0.15);
-            border: 1px solid rgba(88, 101, 242, 0.45);
-            border-radius: 12px;
-            padding: 18px;
+            background: linear-gradient(145deg, rgba(88, 101, 242, 0.28), rgba(20, 25, 45, 0.92));
+            border: 2px solid #7289da;
+            border-radius: 14px;
+            padding: 20px;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.3);
         }
 
         .discord-btn {
             display: inline-block;
-            background-color: var(--discord);
+            background: linear-gradient(135deg, #5865F2, #404EED);
             color: white;
             text-decoration: none;
-            font-weight: 700;
-            padding: 12px 24px;
-            border-radius: 8px;
+            font-weight: 800;
+            padding: 13px 26px;
+            border-radius: 10px;
             margin-top: 12px;
             transition: 0.2s;
             cursor: pointer;
-            border: none;
-            font-size: 1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 1.02rem;
+            box-shadow: 0 5px 15px rgba(88, 101, 242, 0.5);
         }
 
         .discord-btn:hover {
-            background-color: var(--discord-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(88, 101, 242, 0.7);
         }
 
         .verify-checkbox {
@@ -270,19 +315,20 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            background: rgba(12, 15, 22, 0.9);
+            background: rgba(10, 14, 22, 0.95);
             padding: 12px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            border: 2px solid var(--success);
         }
 
         .verify-checkbox input {
-            width: 20px;
-            height: 20px;
+            width: 22px;
+            height: 22px;
             accent-color: var(--success);
             cursor: pointer;
         }
 
+        /* فۆڕم */
         .form-section {
             opacity: 0.45;
             pointer-events: none;
@@ -301,128 +347,137 @@
         .form-group label {
             display: block;
             margin-bottom: 6px;
-            font-weight: 600;
-            font-size: 0.95rem;
+            font-weight: 700;
+            font-size: 0.96rem;
+            color: #ffffff;
         }
 
         .form-group input {
             width: 100%;
-            padding: 12px 14px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            background-color: rgba(12, 15, 22, 0.9);
+            padding: 13px 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 204, 0, 0.35);
+            background-color: rgba(8, 10, 16, 0.95);
             color: white;
             font-size: 1rem;
             outline: none;
+            transition: 0.2s;
         }
 
         .form-group input:focus {
-            border-color: var(--gold);
+            border-color: var(--k-gold-bright);
+            box-shadow: 0 0 12px rgba(255, 204, 0, 0.4);
         }
 
         .submit-btn {
             width: 100%;
-            padding: 14px;
-            background-color: var(--gold);
-            color: #000;
-            font-weight: 800;
-            font-size: 1.05rem;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #000000;
+            font-weight: 900;
+            font-size: 1.1rem;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             transition: 0.2s;
             margin-top: 10px;
+            box-shadow: 0 5px 20px rgba(255, 204, 0, 0.5);
         }
 
         .submit-btn:hover {
-            background-color: var(--gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 204, 0, 0.75);
         }
 
         .submit-btn:disabled {
-            background-color: #555;
+            background: #555;
             color: #999;
+            box-shadow: none;
             cursor: not-allowed;
         }
 
         .alert {
-            padding: 14px;
-            border-radius: 8px;
-            margin-top: 15px;
-            font-size: 0.95rem;
-            font-weight: 600;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 16px;
+            font-size: 0.96rem;
+            font-weight: 700;
             display: none;
         }
 
         .alert.error {
-            background-color: rgba(255, 77, 77, 0.2);
-            border: 1px solid var(--danger);
+            background-color: rgba(230, 30, 37, 0.25);
+            border: 2px solid var(--danger);
             color: #ff9999;
         }
 
         .alert.success {
-            background-color: rgba(46, 204, 113, 0.2);
-            border: 1px solid var(--success);
-            color: #70f5a3;
+            background-color: rgba(29, 154, 72, 0.28);
+            border: 2px solid var(--success);
+            color: #80ffb3;
         }
 
         footer {
             text-align: center;
             padding: 20px;
-            background: rgba(18, 21, 29, 0.88);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
+            background: rgba(11, 14, 22, 0.92);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--k-gold);
+            border-radius: 16px;
             margin-top: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.8);
         }
 
         footer h3 {
-            color: var(--gold);
-            font-size: 1rem;
+            color: var(--k-gold-bright);
+            font-size: 1.05rem;
+            font-weight: 800;
             margin-bottom: 8px;
         }
 
         .referees {
             display: flex;
             justify-content: center;
-            gap: 20px;
-            font-weight: 700;
-            font-size: 0.95rem;
+            gap: 24px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #ffffff;
         }
     </style>
 </head>
 <body>
 
-<!-- چینەکانی باگراوند: ئاڵای کوردستان + تەختە و پارچەکانی شەترەنج -->
-<div class="bg-artwork"></div>
+<!-- چینەکانی باگراوندی زەق: ئاڵای کوردستان + تەختەی شەترەنج + خۆرە زێڕینەکە -->
+<div class="bg-kurdistan-flag"></div>
 <div class="bg-chessboard"></div>
-<div class="chess-watermark cw-top-right">♔</div>
-<div class="chess-watermark cw-bottom-left">♞</div>
+<div class="chess-piece-bg cp-1">♔</div>
+<div class="chess-piece-bg cp-2">♞</div>
 
 <!-- خۆری ئاڵای کوردستان (٢١ تیشک) -->
 <svg class="bg-kurdistan-sun" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <g fill="#f5b942">
-        <polygon points="100,5 106,62 94,62" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(17.14 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(34.28 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(51.42 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(68.57 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(85.71 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(102.85 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(120 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(137.14 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(154.28 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(171.42 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(188.57 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(205.71 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(222.85 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(240 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(257.14 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(274.28 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(291.42 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(308.57 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(325.71 100 100)" />
-        <polygon points="100,5 106,62 94,62" transform="rotate(342.85 100 100)" />
-        <circle cx="100" cy="100" r="42" />
+    <g fill="#ffcc00">
+        <polygon points="100,2 107,60 93,60" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(17.14 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(34.28 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(51.42 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(68.57 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(85.71 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(102.85 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(120 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(137.14 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(154.28 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(171.42 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(188.57 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(205.71 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(222.85 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(240 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(257.14 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(274.28 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(291.42 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(308.57 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(325.71 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(342.85 100 100)" />
+        <circle cx="100" cy="100" r="44" />
     </g>
 </svg>
 
@@ -470,13 +525,13 @@
         <div class="card-title" id="formTitle">📝 فۆڕمی ناوتۆمارکردن</div>
         
         <div class="discord-step">
-            <div id="discordWarn" style="font-weight: 700; color: #fff; margin-bottom: 5px;">⚠️ مەرجی سەرەکی بەشداریکردن</div>
-            <p id="discordDesc" style="font-size: 0.9rem; color: #d8dee9;">پێش پڕکردنەوەی فۆڕمەکە، پێویستە سەرەتا جۆینی سێرڤەری دیسکۆرد ببیت.</p>
+            <div id="discordWarn" style="font-weight: 800; color: #ffcc00; margin-bottom: 5px; font-size: 1.05rem;">⚠️ مەرجی سەرەکی بەشداریکردن</div>
+            <p id="discordDesc" style="font-size: 0.95rem; color: #ffffff;">پێش پڕکردنەوەی فۆڕمەکە، پێویستە سەرەتا جۆینی سێرڤەری دیسکۆرد ببیت.</p>
             <a href="https://discord.gg/4Q6EVtEpfh" target="_blank" id="discordBtn" class="discord-btn">١. کلیک لێرە بکە بۆ جۆینکردنی دیسکۆرد</a>
             
             <div class="verify-checkbox" id="verifyBox">
                 <input type="checkbox" id="joinedDiscordCheckbox">
-                <label id="discordCheckLabel" for="joinedDiscordCheckbox" style="cursor: pointer; font-weight: 700; color: var(--success);">بەڵێ، جۆینی سێرڤەری دیسکۆرد بووم</label>
+                <label id="discordCheckLabel" for="joinedDiscordCheckbox" style="cursor: pointer; font-weight: 800; color: var(--success);">بەڵێ، جۆینی سێرڤەری دیسکۆرد بووم</label>
             </div>
         </div>
 
@@ -526,7 +581,7 @@
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyACCL4vfHLVG8Ky_RobFmvrCvW4uigtzJk",
@@ -581,6 +636,7 @@
             ref1: "• ڕێکار یوسف",
             ref2: "• کاپتن چێس",
             errDiscord: "تکایە سەرەتا جۆینی دیسکۆرد ببە و سەحەکە دابنێ!",
+            errDuplicate: "ئەم ئەکاونتەی Chess.com پێشتر تۆمارکراوە! ناکرێت دووجار ناو تۆمار بکرێت.",
             errNotFound: "ئەم ناوی ئەکاونتە لە Chess.com بوونی نییە! تکایە دڵنیابەرەوە لە ڕاستی ناوەکە.",
             errClosed: "ئەم ئەکاونتە لە Chess.com داخراوە یان Ban کراوە و ناتوانێت بەشداربێت.",
             errAgeAcc: "ببورە! تەمەنی ئەکاونتەکەت لە ٣ مانگ کەمترە. بەپێی یاساکان ناتوانیت بەشداربیت.",
@@ -626,6 +682,7 @@
             ref1: "• ريكار يوسف",
             ref2: "• كابتن جيس",
             errDiscord: "يرجى الانضمام إلى سيرفر الديسكورد أولاً وتفعيل علامة الصح!",
+            errDuplicate: "هذا الحساب مسجل مسبقاً في البطولة! لا يمكن التسجيل مرتين.",
             errNotFound: "اسم الحساب هذا غير موجود في Chess.com! يرجى التأكد من كتابة الاسم بشكل صحيح.",
             errClosed: "هذا الحساب مغلق أو محظور (Ban) في Chess.com ولا يمكنه المشاركة.",
             errAgeAcc: "عذراً! عمر حسابك أقل من ٣ أشهر، وحسب القوانين لا يمكنك المشاركة.",
@@ -724,6 +781,13 @@
         submitBtn.textContent = t.checkingBtn;
 
         try {
+            // پشکنین بۆ ئەوەی هەمان ئەکاونت دووجار تۆمار نەکرێت
+            const dupQuery = query(collection(db, "players"), where("chessUsername", "==", chessUsername));
+            const dupSnap = await getDocs(dupQuery);
+            if (!dupSnap.empty) {
+                throw new Error(t.errDuplicate);
+            }
+
             const profileRes = await fetch(`https://api.chess.com/pub/player/${chessUsername}`);
             if (!profileRes.ok) {
                 throw new Error(t.errNotFound);
