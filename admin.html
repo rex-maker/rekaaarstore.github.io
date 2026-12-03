@@ -21,6 +21,7 @@
         tr:hover { background: #1c2029; }
         a.chess-link { color: #58a6ff; text-decoration: none; font-weight: 700; }
         .del-btn { background: #ff4d4d; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .refresh-btn { background: #2ecc71; color: #000; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; margin-right: 10px; }
     </style>
 </head>
 <body>
@@ -38,7 +39,10 @@
             <h1 style="color: #f5b942; font-size: 1.5rem;">📋 لیستی یاریزانە تۆمارکراوەکان</h1>
             <p style="color: #a0a8b8; font-size: 0.9rem;">سەرپەرشتی: ڕێکار یوسف & کاپتن چێس</p>
         </div>
-        <div class="stats" id="totalCount">کۆی یاریزانان: 0</div>
+        <div>
+            <span class="stats" id="totalCount">کۆی یاریزانان: 0</span>
+            <button class="refresh-btn" onclick="loadPlayers()">🔄 نوێکردنەوە</button>
+        </div>
     </div>
 
     <div style="overflow-x: auto;">
@@ -63,7 +67,7 @@
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, getDocs, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyACCL4vfHLVG8Ky_RobFmvrCvW4uigtzJk",
@@ -78,51 +82,57 @@
     const db = getFirestore(app);
 
     window.checkLogin = function() {
-        const pass = document.getElementById('adminPass').value;
+        const pass = document.getElementById('adminPass').value.trim();
         if (pass === "rekar2026") {
             document.getElementById('loginBox').style.display = 'none';
             document.getElementById('dashboard').style.display = 'block';
-            loadPlayers();
+            window.loadPlayers();
         } else {
             alert("وشەی نهێنی هەڵەیە!");
         }
     };
 
-    async function loadPlayers() {
+    window.loadPlayers = async function() {
         const tbody = document.getElementById('playersTableBody');
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">چاوەڕوان بە...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">چاوەڕوان بە، خەریکی هێنانی ناوەکانە...</td></tr>';
 
-        const q = query(collection(db, "players"), orderBy("registeredAt", "desc"));
-        const querySnapshot = await getDocs(q);
-        
-        tbody.innerHTML = '';
-        let count = 0;
+        try {
+            const querySnapshot = await getDocs(collection(db, "players"));
+            tbody.innerHTML = '';
+            let count = 0;
 
-        querySnapshot.forEach((document) => {
-            count++;
-            const data = document.data();
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td>${count}</td>
-                <td><strong>${data.fullName}</strong></td>
-                <td><a class="chess-link" href="https://www.chess.com/member/${data.chessUsername}" target="_blank">${data.chessUsername}</a></td>
-                <td>${data.rapidRating} / ${data.blitzRating}</td>
-                <td>${data.totalGames}</td>
-                <td>${data.age}</td>
-                <td dir="ltr">${data.discordUser}</td>
-                <td dir="ltr">${data.phone}</td>
-                <td><button class="del-btn" onclick="deletePlayer('${document.id}')">سڕینەوە</button></td>
-            `;
-            tbody.appendChild(tr);
-        });
+            querySnapshot.forEach((document) => {
+                count++;
+                const data = document.data();
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${count}</td>
+                    <td><strong>${data.fullName || '-'}</strong></td>
+                    <td><a class="chess-link" href="https://www.chess.com/member/${data.chessUsername}" target="_blank">${data.chessUsername || '-'}</a></td>
+                    <td>${data.rapidRating || '-'} / ${data.blitzRating || '-'}</td>
+                    <td>${data.totalGames || '-'}</td>
+                    <td>${data.age || '-'}</td>
+                    <td dir="ltr">${data.discordUser || '-'}</td>
+                    <td dir="ltr">${data.phone || '-'}</td>
+                    <td><button class="del-btn" onclick="deletePlayer('${document.id}')">سڕینەوە</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
 
-        document.getElementById('totalCount').textContent = `کۆی یاریزانان: ${count}`;
-    }
+            if (count === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#a0a8b8;">هێشتا هیچ یاریزانێک تۆمار نەکراوە.</td></tr>';
+            }
+
+            document.getElementById('totalCount').textContent = `کۆی یاریزانان: ${count}`;
+        } catch (error) {
+            tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#ff4d4d;">هەڵە لە پەیوەندیکردن بە داتابەیس: ${error.message}</td></tr>`;
+        }
+    };
 
     window.deletePlayer = async function(id) {
         if (confirm("دڵنیایت لە سڕینەوەی ئەم یاریزانە؟")) {
             await deleteDoc(doc(db, "players", id));
-            loadPlayers();
+            window.loadPlayers();
         }
     };
 </script>
