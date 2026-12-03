@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
@@ -9,15 +7,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0f1115;
-            --card-bg: #181b22;
+            --bg-dark: #0b0d12;
+            --card-bg: rgba(18, 21, 29, 0.86);
             --gold: #f5b942;
             --gold-hover: #e0a32b;
             --discord: #5865F2;
             --discord-hover: #4752C4;
             --text-main: #ffffff;
-            --text-muted: #a0a8b8;
-            --border-color: #2a2f3d;
+            --text-muted: #b0b8c8;
+            --border-color: rgba(245, 185, 66, 0.25);
             --danger: #ff4d4d;
             --success: #2ecc71;
         }
@@ -34,11 +32,82 @@
             color: var(--text-main);
             line-height: 1.7;
             padding: 20px 15px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
         }
+
+        /* باگراوندی ئاڵای کوردستان و تەختەی شەترەنج */
+        .bg-artwork {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            /* سێ ڕەنگەکەی ئاڵای کوردستان بە شێوەی سێبەری تاریک و مۆدێرن */
+            background: linear-gradient(
+                180deg,
+                rgba(218, 37, 29, 0.28) 0%,
+                rgba(218, 37, 29, 0.16) 30%,
+                rgba(255, 255, 255, 0.10) 45%,
+                rgba(255, 255, 255, 0.10) 55%,
+                rgba(39, 142, 67, 0.18) 70%,
+                rgba(39, 142, 67, 0.30) 100%
+            );
+        }
+
+        /* نەخشی چوارگۆشەی تەختەی شەترەنج لە باگراوند */
+        .bg-chessboard {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.08;
+            background-image: 
+                linear-gradient(45deg, #ffffff 25%, transparent 25%), 
+                linear-gradient(-45deg, #ffffff 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #ffffff 75%), 
+                linear-gradient(-45deg, transparent 75%, #ffffff 75%);
+            background-size: 70px 70px;
+            background-position: 0 0, 0 35px, 35px -35px, -35px 0px;
+        }
+
+        /* خۆرە زێڕینەکەی ئاڵای کوردستان لە ناوەڕاست */
+        .bg-kurdistan-sun {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 340px;
+            height: 340px;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.22;
+            filter: drop-shadow(0 0 35px rgba(245, 185, 66, 0.6));
+        }
+
+        /* پارچە شەترەنجەکان لە گۆشەکاندا */
+        .chess-watermark {
+            position: fixed;
+            z-index: -1;
+            pointer-events: none;
+            font-size: 160px;
+            color: rgba(255, 255, 255, 0.06);
+            user-select: none;
+        }
+        .cw-top-right { top: 20px; right: 15px; transform: rotate(12deg); }
+        .cw-bottom-left { bottom: 20px; left: 15px; transform: rotate(-12deg); }
 
         .container {
             max-width: 650px;
             margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
 
         .lang-switcher {
@@ -52,28 +121,31 @@
             background-color: var(--card-bg);
             color: var(--text-muted);
             border: 1px solid var(--border-color);
-            padding: 8px 20px;
+            padding: 8px 22px;
             border-radius: 20px;
             font-weight: 700;
             font-size: 0.9rem;
             cursor: pointer;
             transition: 0.2s;
+            backdrop-filter: blur(8px);
         }
 
         .lang-btn.active {
             background-color: var(--gold);
             color: #000;
             border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(245, 185, 66, 0.4);
         }
 
         header {
             text-align: center;
             padding: 25px 15px;
-            background: linear-gradient(145deg, #1e222b, #14171d);
+            background: rgba(20, 24, 33, 0.88);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border-color);
             border-radius: 16px;
             margin-bottom: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
         header h1 {
@@ -81,6 +153,7 @@
             font-size: 1.7rem;
             font-weight: 800;
             margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
         }
 
         header p {
@@ -90,10 +163,12 @@
 
         .card {
             background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border-color);
             border-radius: 14px;
             padding: 20px;
             margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
         }
 
         .card-title {
@@ -104,7 +179,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             padding-bottom: 10px;
         }
 
@@ -115,8 +190,8 @@
         }
 
         .prize-box {
-            background: #12151b;
-            border: 1px solid #2c3240;
+            background: rgba(12, 15, 22, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 10px;
             padding: 15px;
             text-align: center;
@@ -124,7 +199,7 @@
 
         .prize-box.first {
             border-color: var(--gold);
-            background: rgba(245, 185, 66, 0.08);
+            background: rgba(245, 185, 66, 0.12);
         }
 
         .prize-rank {
@@ -149,22 +224,21 @@
             padding-right: 22px;
             margin-bottom: 12px;
             font-size: 0.95rem;
-            color: #d8dee9;
+            color: #e5e9f0;
         }
 
         .rules-list li::before {
-            content: "•";
+            content: "♟";
             color: var(--gold);
-            font-weight: bold;
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             position: absolute;
             right: 0;
-            top: -4px;
+            top: 0px;
         }
 
         .discord-step {
-            background: rgba(88, 101, 242, 0.1);
-            border: 1px solid rgba(88, 101, 242, 0.4);
+            background: rgba(88, 101, 242, 0.15);
+            border: 1px solid rgba(88, 101, 242, 0.45);
             border-radius: 12px;
             padding: 18px;
             text-align: center;
@@ -196,10 +270,10 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            background: #12151b;
+            background: rgba(12, 15, 22, 0.9);
             padding: 12px;
             border-radius: 8px;
-            border: 1px solid var(--border-color);
+            border: 1px solid rgba(255, 255, 255, 0.15);
         }
 
         .verify-checkbox input {
@@ -235,8 +309,8 @@
             width: 100%;
             padding: 12px 14px;
             border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background-color: #12151b;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background-color: rgba(12, 15, 22, 0.9);
             color: white;
             font-size: 1rem;
             outline: none;
@@ -280,21 +354,22 @@
         }
 
         .alert.error {
-            background-color: rgba(255, 77, 77, 0.15);
+            background-color: rgba(255, 77, 77, 0.2);
             border: 1px solid var(--danger);
-            color: #ff8080;
+            color: #ff9999;
         }
 
         .alert.success {
-            background-color: rgba(46, 204, 113, 0.15);
+            background-color: rgba(46, 204, 113, 0.2);
             border: 1px solid var(--success);
-            color: #58e68c;
+            color: #70f5a3;
         }
 
         footer {
             text-align: center;
             padding: 20px;
-            background: #14171d;
+            background: rgba(18, 21, 29, 0.88);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border-color);
             border-radius: 14px;
             margin-top: 25px;
@@ -316,6 +391,40 @@
     </style>
 </head>
 <body>
+
+<!-- چینەکانی باگراوند: ئاڵای کوردستان + تەختە و پارچەکانی شەترەنج -->
+<div class="bg-artwork"></div>
+<div class="bg-chessboard"></div>
+<div class="chess-watermark cw-top-right">♔</div>
+<div class="chess-watermark cw-bottom-left">♞</div>
+
+<!-- خۆری ئاڵای کوردستان (٢١ تیشک) -->
+<svg class="bg-kurdistan-sun" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#f5b942">
+        <polygon points="100,5 106,62 94,62" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(17.14 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(34.28 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(51.42 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(68.57 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(85.71 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(102.85 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(120 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(137.14 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(154.28 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(171.42 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(188.57 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(205.71 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(222.85 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(240 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(257.14 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(274.28 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(291.42 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(308.57 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(325.71 100 100)" />
+        <polygon points="100,5 106,62 94,62" transform="rotate(342.85 100 100)" />
+        <circle cx="100" cy="100" r="42" />
+    </g>
+</svg>
 
 <div class="container">
     <div class="lang-switcher">
