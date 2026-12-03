@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تۆرنەمێنتی گەورەی شەترەنجی ئۆنلاین</title>
+    <title>تۆرنەمێنتی گەورەی شەترەنجی ئۆنلاین | بطولة الشطرنج الكبرى</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -39,6 +39,31 @@
             margin: 0 auto;
         }
 
+        .lang-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .lang-btn {
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .lang-btn.active {
+            background-color: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+        }
+
         header {
             text-align: center;
             padding: 25px 15px;
@@ -51,7 +76,7 @@
 
         header h1 {
             color: var(--gold);
-            font-size: 1.8rem;
+            font-size: 1.7rem;
             font-weight: 800;
             margin-bottom: 8px;
         }
@@ -291,32 +316,37 @@
 <body>
 
 <div class="container">
+    <div class="lang-switcher">
+        <button type="button" class="lang-btn active" id="btnKu" onclick="setLanguage('ku')">کوردی</button>
+        <button type="button" class="lang-btn" id="btnAr" onclick="setLanguage('ar')">العربية</button>
+    </div>
+
     <header>
-        <h1>🏆 تۆرنەمێنتی گەورەی شەترەنجی ئۆنلاین</h1>
-        <p>بەشداریبکە و لێهاتوویی خۆت بسەلمێنە بۆ بەدەستهێنانی خەڵاتی کاش و ئەندامێتی دیامۆند!</p>
+        <h1 id="headerTitle">🏆 تۆرنەمێنتی گەورەی شەترەنجی ئۆنلاین</h1>
+        <p id="headerSub">بەشداریبکە و لێهاتوویی خۆت بسەلمێنە بۆ بەدەستهێنانی خەڵاتی کاش و ئەندامێتی دیامۆند!</p>
     </header>
 
     <div class="card">
-        <div class="card-title">💰 خەڵاتەکانی تۆرنەمێنت</div>
+        <div class="card-title" id="prizesTitle">💰 خەڵاتەکانی تۆرنەمێنت</div>
         <div class="prizes-grid">
             <div class="prize-box first">
-                <div class="prize-rank">🥇 پلەی یەکەم</div>
-                <div class="prize-value">50,000 دینار</div>
+                <div class="prize-rank" id="rank1">🥇 پلەی یەکەم</div>
+                <div class="prize-value" id="val1">50,000 دینار</div>
             </div>
             <div class="prize-box">
-                <div class="prize-rank">🥈 پلەی دووەم</div>
-                <div class="prize-value">25,000 دینار</div>
+                <div class="prize-rank" id="rank2">🥈 پلەی دووەم</div>
+                <div class="prize-value" id="val2">25,000 دینار</div>
             </div>
             <div class="prize-box">
-                <div class="prize-rank">🏅 پلەی ٣ تا ٨</div>
-                <div class="prize-value">Diamond (١ ساڵ)</div>
+                <div class="prize-rank" id="rank3">🏅 پلەی ٣ تا ٨</div>
+                <div class="prize-value" id="val3">Diamond (١ ساڵ)</div>
             </div>
         </div>
     </div>
 
     <div class="card">
-        <div class="card-title">📜 مەرج و یاساکانی بەشداریکردن</div>
-        <ul class="rules-list">
+        <div class="card-title" id="rulesTitle">📜 مەرج و یاساکانی بەشداریکردن</div>
+        <ul class="rules-list" id="rulesList">
             <li><strong>مەرجی ئەکاونتی Chess.com:</strong> دەبێت تەمەنی ئەکاونتەکەت لە <strong>٣ مانگ کەمتر نەبێت</strong> و بەلایەنی کەمەوە <strong>٥٠ یاری</strong> تێدا کرابێت.</li>
             <li><strong>قەدەغەبوونی غەش (Anti-Cheat):</strong> بەکارهێنانی هەر جۆرە بەرنامەیەک یان هاوکارییەکی دەرەکی بە تەواوی قەدەغەیە.</li>
             <li><strong>چاودێری قۆناغەکانی کۆتایی:</strong> یاریزانانی قۆناغی کۆتایی پێویستە لە دیسکۆرد بەشداربن و شاشە و کامێرا بکەنەوە.</li>
@@ -325,43 +355,43 @@
     </div>
 
     <div class="card">
-        <div class="card-title">📝 فۆڕمی ناوتۆمارکردن</div>
+        <div class="card-title" id="formTitle">📝 فۆڕمی ناوتۆمارکردن</div>
         
         <div class="discord-step">
-            <div style="font-weight: 700; color: #fff; margin-bottom: 5px;">⚠️ مەرجی سەرەکی بەشداریکردن</div>
-            <p style="font-size: 0.9rem; color: #d8dee9;">پێش پڕکردنەوەی فۆڕمەکە، پێویستە سەرەتا جۆینی سێرڤەری دیسکۆرد ببیت.</p>
+            <div id="discordWarn" style="font-weight: 700; color: #fff; margin-bottom: 5px;">⚠️ مەرجی سەرەکی بەشداریکردن</div>
+            <p id="discordDesc" style="font-size: 0.9rem; color: #d8dee9;">پێش پڕکردنەوەی فۆڕمەکە، پێویستە سەرەتا جۆینی سێرڤەری دیسکۆرد ببیت.</p>
             <a href="https://discord.gg/4Q6EVtEpfh" target="_blank" id="discordBtn" class="discord-btn">١. کلیک لێرە بکە بۆ جۆینکردنی دیسکۆرد</a>
             
             <div class="verify-checkbox" id="verifyBox">
                 <input type="checkbox" id="joinedDiscordCheckbox">
-                <label for="joinedDiscordCheckbox" style="cursor: pointer; font-weight: 700; color: var(--success);">بەڵێ، جۆینی سێرڤەری دیسکۆرد بووم</label>
+                <label id="discordCheckLabel" for="joinedDiscordCheckbox" style="cursor: pointer; font-weight: 700; color: var(--success);">بەڵێ، جۆینی سێرڤەری دیسکۆرد بووم</label>
             </div>
         </div>
 
         <div class="form-section" id="formContainer">
             <form id="registrationForm">
                 <div class="form-group">
-                    <label>ناوی سیانی:</label>
+                    <label id="lblName">ناوی سیانی:</label>
                     <input type="text" id="fullName" placeholder="نموونە: ئارام ئەحمەد محمود" required>
                 </div>
 
                 <div class="form-group">
-                    <label>ناوی ئەکاونتی Chess.com (ئەو ئەکاونتەی یاری پێدەکەیت):</label>
+                    <label id="lblChess">ناوی ئەکاونتی Chess.com (ئەو ئەکاونتەی یاری پێدەکەیت):</label>
                     <input type="text" id="chessUsername" placeholder="نموونە: MagnusCarlsen" required dir="ltr">
                 </div>
 
                 <div class="form-group">
-                    <label>تەمەن:</label>
+                    <label id="lblAge">تەمەن:</label>
                     <input type="number" id="age" min="10" max="90" placeholder="نموونە: 22" required>
                 </div>
 
                 <div class="form-group">
-                    <label>ژمارە تەلەفۆن (واتسئەپ / تێلیگرام):</label>
+                    <label id="lblPhone">ژمارە تەلەفۆن (واتسئەپ / تێلیگرام):</label>
                     <input type="tel" id="phone" placeholder="0770XXXXXXX" required dir="ltr">
                 </div>
 
                 <div class="form-group">
-                    <label>ناوی ئەکاونتی دیسکۆردەکەت:</label>
+                    <label id="lblDiscordUser">ناوی ئەکاونتی دیسکۆردەکەت:</label>
                     <input type="text" id="discordUser" placeholder="نموونە: aram_chess" required dir="ltr">
                 </div>
 
@@ -374,10 +404,10 @@
     </div>
 
     <footer>
-        <h3>👨‍⚖️ لیژنەی ناوبژیوانان</h3>
+        <h3 id="refTitle">👨‍⚖️ لیژنەی ناوبژیوانان</h3>
         <div class="referees">
-            <span>• ڕێکار یوسف</span>
-            <span>• کاپتن چێس</span>
+            <span id="ref1">• ڕێکار یوسف</span>
+            <span id="ref2">• کاپتن چێس</span>
         </div>
     </footer>
 </div>
@@ -397,6 +427,137 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+
+    let currentLang = 'ku';
+
+    const translations = {
+        ku: {
+            headerTitle: "🏆 تۆرنەمێنتی گەورەی شەترەنجی ئۆنلاین",
+            headerSub: "بەشداریبکە و لێهاتوویی خۆت بسەلمێنە بۆ بەدەستهێنانی خەڵاتی کاش و ئەندامێتی دیامۆند!",
+            prizesTitle: "💰 خەڵاتەکانی تۆرنەمێنت",
+            rank1: "🥇 پلەی یەکەم",
+            val1: "50,000 دینار",
+            rank2: "🥈 پلەی دووەم",
+            val2: "25,000 دینار",
+            rank3: "🏅 پلەی ٣ تا ٨",
+            val3: "Diamond (١ ساڵ)",
+            rulesTitle: "📜 مەرج و یاساکانی بەشداریکردن",
+            rulesHTML: `
+                <li><strong>مەرجی ئەکاونتی Chess.com:</strong> دەبێت تەمەنی ئەکاونتەکەت لە <strong>٣ مانگ کەمتر نەبێت</strong> و بەلایەنی کەمەوە <strong>٥٠ یاری</strong> تێدا کرابێت.</li>
+                <li><strong>قەدەغەبوونی غەش (Anti-Cheat):</strong> بەکارهێنانی هەر جۆرە بەرنامەیەک یان هاوکارییەکی دەرەکی بە تەواوی قەدەغەیە.</li>
+                <li><strong>چاودێری قۆناغەکانی کۆتایی:</strong> یاریزانانی قۆناغی کۆتایی پێویستە لە دیسکۆرد بەشداربن و شاشە و کامێرا بکەنەوە.</li>
+                <li><strong>بڕیاری ناوبژیوانان:</strong> هەر یاریزانێک بکرێتە Ban یان ئامادەی پشکنینی کامێرا نەبێت، دووردەخرێتەوە و بڕیاری لیژنە کۆتاییە.</li>
+            `,
+            formTitle: "📝 فۆڕمی ناوتۆمارکردن",
+            discordWarn: "⚠️ مەرجی سەرەکی بەشداریکردن",
+            discordDesc: "پێش پڕکردنەوەی فۆڕمەکە، پێویستە سەرەتا جۆینی سێرڤەری دیسکۆرد ببیت.",
+            discordBtn: "١. کلیک لێرە بکە بۆ جۆینکردنی دیسکۆرد",
+            discordCheckLabel: "بەڵێ، جۆینی سێرڤەری دیسکۆرد بووم",
+            lblName: "ناوی سیانی:",
+            phName: "نموونە: ئارام ئەحمەد محمود",
+            lblChess: "ناوی ئەکاونتی Chess.com (ئەو ئەکاونتەی یاری پێدەکەیت):",
+            phChess: "نموونە: MagnusCarlsen",
+            lblAge: "تەمەن:",
+            phAge: "نموونە: 22",
+            lblPhone: "ژمارە تەلەفۆن (واتسئەپ / تێلیگرام):",
+            lblDiscordUser: "ناوی ئەکاونتی دیسکۆردەکەت:",
+            phDiscordUser: "نموونە: aram_chess",
+            submitBtn: "تۆمارکردنی زانیارییەکان",
+            checkingBtn: "چاوەڕوان بە، خەریکی پشکنینی ئەکاونتی Chess.comـەکەتە...",
+            refTitle: "👨‍⚖️ لیژنەی ناوبژیوانان",
+            ref1: "• ڕێکار یوسف",
+            ref2: "• کاپتن چێس",
+            errDiscord: "تکایە سەرەتا جۆینی دیسکۆرد ببە و سەحەکە دابنێ!",
+            errNotFound: "ئەم ناوی ئەکاونتە لە Chess.com بوونی نییە! تکایە دڵنیابەرەوە لە ڕاستی ناوەکە.",
+            errClosed: "ئەم ئەکاونتە لە Chess.com داخراوە یان Ban کراوە و ناتوانێت بەشداربێت.",
+            errAgeAcc: "ببورە! تەمەنی ئەکاونتەکەت لە ٣ مانگ کەمترە. بەپێی یاساکان ناتوانیت بەشداربیت.",
+            errGames: (g) => `ببورە! کۆی یارییەکانی ئەکاونتەکەت (${g} یارییە)، بەپێی یاساکان دەبێت لانیکەم ٥٠ یاریت کردبێت.`,
+            errGeneral: "هەڵەیەک ڕوویدا لە کاتی پشکنین، تکایە دووبارە هەوڵبدەرەوە.",
+            successMsg: (name, rapid, games) => `✅ پیرۆزە <strong>${name}</strong>! ناوەکەت بە سەرکەوتوویی تۆمارکرا.<br>ڕەیتینگی ڕاپید: ${rapid} | کۆی یارییەکان: ${games}`
+        },
+        ar: {
+            headerTitle: "🏆 بطولة الشطرنج الكبرى أونلاين",
+            headerSub: "شارك وأثبت مهاراتك للفوز بجوائز نقدية وعضويات دايموند!",
+            prizesTitle: "💰 جوائز البطولة",
+            rank1: "🥇 المركز الأول",
+            val1: "50,000 دينار عراقي",
+            rank2: "🥈 المركز الثاني",
+            val2: "25,000 دينار عراقي",
+            rank3: "🏅 المراكز من ٣ إلى ٨",
+            val3: "عضوية Diamond (سنة كاملة)",
+            rulesTitle: "📜 شروط وقوانين المشاركة",
+            rulesHTML: `
+                <li><strong>شرط حساب Chess.com:</strong> يجب أن لا يقل عمر حسابك عن <strong>٣ أشهر</strong> وأن يكون قد لُعب فيه <strong>٥٠ مباراة</strong> على الأقل.</li>
+                <li><strong>منع الغش (Anti-Cheat):</strong> يُمنع منعاً باتاً استخدام أي برامج مساعدة أو محركات شطرنج أثناء اللعب.</li>
+                <li><strong>مراقبة الأدوار النهائية:</strong> يُشترط على المتأهلين للأدوار النهائية التواجد في الديسكورد وفتح مشاركة الشاشة والكاميرا.</li>
+                <li><strong>قرارات الحكام:</strong> أي لاعب يتعرض للحظر (Ban) أو يرفض فحص الكاميرا يتم استبعاده فوراً، وقرار اللجنة نهائي.</li>
+            `,
+            formTitle: "📝 استمارة التسجيل",
+            discordWarn: "⚠️ شرط أساسي للمشاركة",
+            discordDesc: "قبل ملء الاستمارة، يجب عليك أولاً الانضمام إلى سيرفر الديسكورد الخاص بالبطولة.",
+            discordBtn: "١. اضغط هنا للانضمام إلى الديسكورد",
+            discordCheckLabel: "نعم، لقد انضممت إلى سيرفر الديسكورد",
+            lblName: "الاسم الثلاثي:",
+            phName: "مثال: علي محمد جاسم",
+            lblChess: "اسم حسابك في Chess.com (الحساب الذي ستلعب به):",
+            phChess: "مثال: MagnusCarlsen",
+            lblAge: "العمر:",
+            phAge: "مثال: 22",
+            lblPhone: "رقم الهاتف (واتساب / تيليجرام):",
+            lblDiscordUser: "اسم حسابك في الديسكورد:",
+            phDiscordUser: "مثال: ali_chess",
+            submitBtn: "تسجيل المعلومات",
+            checkingBtn: "يرجى الانتظار، جاري فحص حسابك في Chess.com...",
+            refTitle: "👨‍⚖️ لجنة الحكام",
+            ref1: "• ريكار يوسف",
+            ref2: "• كابتن جيس",
+            errDiscord: "يرجى الانضمام إلى سيرفر الديسكورد أولاً وتفعيل علامة الصح!",
+            errNotFound: "اسم الحساب هذا غير موجود في Chess.com! يرجى التأكد من كتابة الاسم بشكل صحيح.",
+            errClosed: "هذا الحساب مغلق أو محظور (Ban) في Chess.com ولا يمكنه المشاركة.",
+            errAgeAcc: "عذراً! عمر حسابك أقل من ٣ أشهر، وحسب القوانين لا يمكنك المشاركة.",
+            errGames: (g) => `عذراً! مجموع مباريات حسابك هو (${g} مباراة)، وحسب القوانين يجب أن يكون لديك ٥٠ مباراة على الأقل.`,
+            errGeneral: "حدث خطأ أثناء الفحص، يرجى المحاولة مرة أخرى.",
+            successMsg: (name, rapid, games) => `✅ مبروك <strong>${name}</strong>! تم تسجيل اسمك بنجاح.<br>تقييم الرابيد: ${rapid} | مجموع المباريات: ${games}`
+        }
+    };
+
+    window.setLanguage = function(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+
+        document.getElementById('btnKu').classList.toggle('active', lang === 'ku');
+        document.getElementById('btnAr').classList.toggle('active', lang === 'ar');
+
+        document.getElementById('headerTitle').textContent = t.headerTitle;
+        document.getElementById('headerSub').textContent = t.headerSub;
+        document.getElementById('prizesTitle').textContent = t.prizesTitle;
+        document.getElementById('rank1').textContent = t.rank1;
+        document.getElementById('val1').textContent = t.val1;
+        document.getElementById('rank2').textContent = t.rank2;
+        document.getElementById('val2').textContent = t.val2;
+        document.getElementById('rank3').textContent = t.rank3;
+        document.getElementById('val3').textContent = t.val3;
+        document.getElementById('rulesTitle').textContent = t.rulesTitle;
+        document.getElementById('rulesList').innerHTML = t.rulesHTML;
+        document.getElementById('formTitle').textContent = t.formTitle;
+        document.getElementById('discordWarn').textContent = t.discordWarn;
+        document.getElementById('discordDesc').textContent = t.discordDesc;
+        document.getElementById('discordBtn').textContent = t.discordBtn;
+        document.getElementById('discordCheckLabel').textContent = t.discordCheckLabel;
+        document.getElementById('lblName').textContent = t.lblName;
+        document.getElementById('fullName').placeholder = t.phName;
+        document.getElementById('lblChess').textContent = t.lblChess;
+        document.getElementById('chessUsername').placeholder = t.phChess;
+        document.getElementById('lblAge').textContent = t.lblAge;
+        document.getElementById('age').placeholder = t.phAge;
+        document.getElementById('lblPhone').textContent = t.lblPhone;
+        document.getElementById('lblDiscordUser').textContent = t.lblDiscordUser;
+        document.getElementById('discordUser').placeholder = t.phDiscordUser;
+        document.getElementById('submitBtn').textContent = t.submitBtn;
+        document.getElementById('refTitle').textContent = t.refTitle;
+        document.getElementById('ref1').textContent = t.ref1;
+        document.getElementById('ref2').textContent = t.ref2;
+    };
 
     let clickedDiscord = false;
     const discordBtn = document.getElementById('discordBtn');
@@ -430,11 +591,12 @@
 
     regForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const t = translations[currentLang];
         errorAlert.style.display = 'none';
         successAlert.style.display = 'none';
 
         if (!clickedDiscord || !joinedCheckbox.checked) {
-            showError("تکایە سەرەتا جۆینی دیسکۆرد ببە و سەحەکە دابنێ!");
+            showError(t.errDiscord);
             return;
         }
 
@@ -445,23 +607,23 @@
         const discordUser = document.getElementById('discordUser').value.trim();
 
         submitBtn.disabled = true;
-        submitBtn.textContent = "چاوەڕوان بە، خەریکی پشکنینی ئەکاونتی Chess.comـەکەتە...";
+        submitBtn.textContent = t.checkingBtn;
 
         try {
             const profileRes = await fetch(`https://api.chess.com/pub/player/${chessUsername}`);
             if (!profileRes.ok) {
-                throw new Error("ئەم ناوی ئەکاونتە لە Chess.com بوونی نییە! تکایە دڵنیابەرەوە لە ڕاستی ناوەکە.");
+                throw new Error(t.errNotFound);
             }
             const profileData = await profileRes.json();
 
             if (profileData.status && profileData.status.includes("closed")) {
-                throw new Error("ئەم ئەکاونتە لە Chess.com داخراوە یان Ban کراوە و ناتوانێت بەشداربێت.");
+                throw new Error(t.errClosed);
             }
 
             const joinedTimestamp = profileData.joined * 1000;
             const ninetyDaysInMs = 90 * 24 * 60 * 60 * 1000;
             if ((Date.now() - joinedTimestamp) < ninetyDaysInMs) {
-                throw new Error("ببورە! تەمەنی ئەکاونتەکەت لە ٣ مانگ کەمترە. بەپێی یاساکان ناتوانیت بەشداربیت.");
+                throw new Error(t.errAgeAcc);
             }
 
             const statsRes = await fetch(`https://api.chess.com/pub/player/${chessUsername}/stats`);
@@ -486,7 +648,7 @@
             }
 
             if (totalGames < 50) {
-                throw new Error(`ببورە! کۆی یارییەکانی ئەکاونتەکەت (${totalGames} یارییە)، بەپێی یاساکان دەبێت لانیکەم ٥٠ یاریت کردبێت.`);
+                throw new Error(t.errGames(totalGames));
             }
 
             await addDoc(collection(db, "players"), {
@@ -503,17 +665,17 @@
                 registeredAt: serverTimestamp()
             });
 
-            successAlert.innerHTML = `✅ پیرۆزە <strong>${fullName}</strong>! ناوەکەت بە سەرکەوتوویی تۆمارکرا.<br>ڕەیتینگی ڕاپید: ${rapidRating} | کۆی یارییەکان: ${totalGames}`;
+            successAlert.innerHTML = t.successMsg(fullName, rapidRating, totalGames);
             successAlert.style.display = 'block';
             regForm.reset();
             formContainer.classList.remove('active');
             joinedCheckbox.checked = false;
 
         } catch (err) {
-            showError(err.message || "هەڵەیەک ڕوویدا لە کاتی پشکنین، تکایە دووبارە هەوڵبدەرەوە.");
+            showError(err.message || t.errGeneral);
         } finally {
             submitBtn.disabled = false;
-            submitBtn.textContent = "تۆمارکردنی زانیارییەکان";
+            submitBtn.textContent = t.submitBtn;
         }
     });
 </script>
