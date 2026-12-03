@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبۆردی ئەدمین - لیژنەی ناوبژیوانان</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f1115;
+            --card-bg: #181b22;
+            --gold: #f5b942;
+            --text-main: #ffffff;
+            --text-muted: #a0a8b8;
+            --border-color: #2a2f3d;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --chess-green: #81b64c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .login-box {
+            max-width: 400px;
+            margin: 100px auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .login-box h2 { color: var(--gold); margin-bottom: 15px; }
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: #101318;
+            color: white;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-gold { background: var(--gold); color: #000; width: 100%; }
+        .btn-delete { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid var(--danger); padding: 6px 12px; }
+        .btn-delete:hover { background: var(--danger); color: white; }
+
+        #dashboard { display: none; }
+
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 20px 25px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-bar h1 { color: var(--gold); font-size: 1.5rem; }
+        .count-badge {
+            background: rgba(245, 185, 66, 0.15);
+            color: var(--gold);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            border: 1px solid var(--gold);
+        }
+
+        .table-wrapper {
+            background: var(--card-bg);
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 14px;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        th {
+            background: #20242e;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+        .chess-link {
+            color: var(--chess-green);
+            text-decoration: none;
+            font-weight: 700;
+            background: rgba(129, 182, 76, 0.12);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .chess-link:hover { text-decoration: underline; }
+
+        .badge-ok {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .badge-warn {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .rating-pill {
+            display: inline-block;
+            background: #252a36;
+            padding: 3px 8px;
+            border-radius: 5px;
+            margin-left: 4px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="loginScreen" class="login-box">
+        <h2>🔒 پەڕەی ناوبژیوانان</h2>
+        <p style="color: var(--text-muted); margin-bottom: 15px;">تکایە وشەی نهێنی بنووسە بۆ بینینی لیستی یاریزانان</p>
+        <input type="password" id="adminPass" placeholder="وشەی نهێنی...">
+        <button class="btn btn-gold" onclick="checkLogin()">چوونەژوورەوە</button>
+        <p id="loginError" style="color: #ff6b6b; margin-top: 10px; display: none;">وشەی نهێنی هەڵەیە!</p>
+    </div>
+
+    <div id="dashboard">
+        <div class="header-bar">
+            <div>
+                <h1>📋 لیستی یاریزانە تۆمارکراوەکان و زانیاری Chess.com</h1>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">ئەکاونتە نوێیەکان (کەمتر لە ٣ مانگ یان کەمتر لە ٥٠ یاری) بە سوور دیاریکراون</p>
+            </div>
+            <div class="count-badge">کۆی بەشداربووان: <span id="playerCount">0</span></div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>ناوی سیانی</th>
+                        <th>ئەکاونتی چێس</th>
+                        <th>ڕەیتینگ (Blitz / Rapid)</th>
+                        <th>بەرواری دروستکردن (تەمەن)</th>
+                        <th>کۆی یارییەکان</th>
+                        <th>تەمەن</th>
+                        <th>تەلەفون</th>
+                        <th>دیسکۆرد</th>
+                        <th>کردار</th>
+                    </tr>
+                </thead>
+                <tbody id="playersTableBody">
+                    <tr><td colspan="10" style="text-align:center;">چاوەڕوان بە، داتاکان باردەبن...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, query, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ⚠️ هەمان زانیارییەکانی Firebaseـی خۆت لێرەش دابنێ
+    const firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT_ID.appspot.com",
+        messagingSenderId: "YOUR_SENDER_ID",
+        appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const ADMIN_PASSWORD = "rekar2026";
+
+    window.checkLogin = function() {
+        const input = document.getElementById('adminPass').value;
+        if (input === ADMIN_PASSWORD) {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            loadPlayers();
+        } else {
+            document.getElementById('loginError').style.display = 'block';
+        }
+    };
+
+    document.getElementById('adminPass').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') window.checkLogin();
+    });
+
+    function loadPlayers() {
+        const q = query(collection(db, "players"), orderBy("registeredAt", "desc"));
+        
+        onSnapshot(q, (snapshot) => {
+            const tbody = document.getElementById('playersTableBody');
+            const countSpan = document.getElementById('playerCount');
+            countSpan.textContent = snapshot.size;
+
+            if (snapshot.empty) {
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:#a0a8b8;">هێشتا هیچ یاریزانێک خۆی تۆمار نەکردووە.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            let index = 1;
+
+            snapshot.forEach((docSnap) => {
+                const d = docSnap.data();
+                const ageMonths = d.accountAgeMonths ?? 0;
+                const totalGames = d.totalGames ?? 0;
+
+                const isAgeValid = ageMonths >= 3;
+                const isGamesValid = totalGames >= 50;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index++}</td>
+                    <td><strong>${d.fullName}</strong></td>
+                    <td>
+                        <a href="https://www.chess.com/member/${encodeURIComponent(d.chessUsername)}" target="_blank" class="chess-link">
+                            ♟ ${d.chessUsername} ↗
+                        </a>
+                    </td>
+                    <td>
+                        <span class="rating-pill" title="Blitz">⚡ ${d.blitzRating || 'بێ ڕەیتینگ'}</span>
+                        <span class="rating-pill" title="Rapid">⏱ ${d.rapidRating || 'بێ ڕەیتینگ'}</span>
+                    </td>
+                    <td>
+                        <span class="${isAgeValid ? 'badge-ok' : 'badge-warn'}">
+                            ${d.joinedDate || 'نەزانراو'} (${ageMonths} مانگ) ${!isAgeValid ? '⚠️' : '✓'}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="${isGamesValid ? 'badge-ok' : 'badge-warn'}">
+                            ${totalGames} یاری ${!isGamesValid ? '⚠️' : '✓'}
+                        </span>
+                    </td>
+                    <td>${d.age} ساڵ</td>
+                    <td dir="ltr" style="text-align:right;">${d.phone}</td>
+                    <td>${d.discordUser}</td>
+                    <td>
+                        <button class="btn btn-delete" onclick="deletePlayer('${docSnap.id}', '${d.fullName}')">سڕینەوە</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        });
+    }
+
+    window.deletePlayer = async function(id, name) {
+        if (confirm(`دڵنیایت دەتەوێت یاریزان (${name}) بسڕیتەوە؟`)) {
+            await deleteDoc(doc(db, "players", id));
+        }
+    };
+</script>
+
+</body>
+</html>
