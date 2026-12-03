@@ -36,7 +36,6 @@
             overflow-x: hidden;
         }
 
-        /* باگراوندی زەق و درەوشاوەی ئاڵای کوردستان */
         .bg-kurdistan-flag {
             position: fixed;
             top: 0;
@@ -57,7 +56,6 @@
             );
         }
 
-        /* تەختەی شەترەنجی زەق لەسەر ئاڵاکە */
         .bg-chessboard {
             position: fixed;
             top: 0;
@@ -76,7 +74,6 @@
             background-position: 0 0, 0 32px, 32px -32px, -32px 0px;
         }
 
-        /* خۆرە زێڕینە زەقەکەی کوردستان بە جووڵەی خولانەوەی هێواش */
         .bg-kurdistan-sun {
             position: fixed;
             top: 50%;
@@ -97,7 +94,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* پارچە شەترەنجە زەقەکان لە باگراوند */
         .chess-piece-bg {
             position: fixed;
             z-index: -1;
@@ -117,7 +113,6 @@
             z-index: 1;
         }
 
-        /* دوگمەی گۆڕینی زمان */
         .lang-switcher {
             display: flex;
             justify-content: center;
@@ -145,7 +140,6 @@
             transform: scale(1.05);
         }
 
-        /* سەرپەڕە (Header) بە چوارچێوەی زەق */
         header {
             text-align: center;
             padding: 28px 18px;
@@ -158,7 +152,6 @@
             overflow: hidden;
         }
 
-        /* هێڵی ڕەنگاوڕەنگی ئاڵای کوردستان لە سەرەوەی سەرپەڕە */
         header::before {
             content: "";
             position: absolute;
@@ -185,7 +178,6 @@
             font-weight: 600;
         }
 
-        /* کارتەکان */
         .card {
             background-color: var(--card-bg);
             backdrop-filter: blur(12px);
@@ -209,7 +201,6 @@
             text-shadow: 0 2px 8px rgba(0,0,0,0.8);
         }
 
-        /* خەڵاتەکان بە ڕەنگی زەق */
         .prizes-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -245,7 +236,6 @@
             text-shadow: 0 0 10px rgba(255, 204, 0, 0.4);
         }
 
-        /* لیستی مەرجەکان */
         .rules-list {
             list-style: none;
         }
@@ -277,7 +267,6 @@
             color: var(--k-gold-bright);
         }
 
-        /* بەشی دیسکۆرد */
         .discord-step {
             background: linear-gradient(145deg, rgba(88, 101, 242, 0.28), rgba(20, 25, 45, 0.92));
             border: 2px solid #7289da;
@@ -304,11 +293,6 @@
             box-shadow: 0 5px 15px rgba(88, 101, 242, 0.5);
         }
 
-        .discord-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(88, 101, 242, 0.7);
-        }
-
         .verify-checkbox {
             margin-top: 15px;
             display: none;
@@ -328,7 +312,6 @@
             cursor: pointer;
         }
 
-        /* فۆڕم */
         .form-section {
             opacity: 0.45;
             pointer-events: none;
@@ -382,11 +365,6 @@
             transition: 0.2s;
             margin-top: 10px;
             box-shadow: 0 5px 20px rgba(255, 204, 0, 0.5);
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 204, 0, 0.75);
         }
 
         .submit-btn:disabled {
@@ -447,13 +425,11 @@
 </head>
 <body>
 
-<!-- چینەکانی باگراوندی زەق: ئاڵای کوردستان + تەختەی شەترەنج + خۆرە زێڕینەکە -->
 <div class="bg-kurdistan-flag"></div>
 <div class="bg-chessboard"></div>
 <div class="chess-piece-bg cp-1">♔</div>
 <div class="chess-piece-bg cp-2">♞</div>
 
-<!-- خۆری ئاڵای کوردستان (٢١ تیشک) -->
 <svg class="bg-kurdistan-sun" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
     <g fill="#ffcc00">
         <polygon points="100,2 107,60 93,60" />
@@ -631,7 +607,7 @@
             lblDiscordUser: "ناوی ئەکاونتی دیسکۆردەکەت:",
             phDiscordUser: "نموونە: aram_chess",
             submitBtn: "تۆمارکردنی زانیارییەکان",
-            checkingBtn: "چاوەڕوان بە، خەریکی پشکنینی ئەکاونتی Chess.comـەکەتە...",
+            checkingBtn: "چاوەڕوان بە، خەریکی تۆمارکردنە...",
             refTitle: "👨‍⚖️ لیژنەی ناوبژیوانان",
             ref1: "• ڕێکار یوسف",
             ref2: "• کاپتن چێس",
@@ -641,7 +617,7 @@
             errClosed: "ئەم ئەکاونتە لە Chess.com داخراوە یان Ban کراوە و ناتوانێت بەشداربێت.",
             errAgeAcc: "ببورە! تەمەنی ئەکاونتەکەت لە ٣ مانگ کەمترە. بەپێی یاساکان ناتوانیت بەشداربیت.",
             errGames: (g) => `ببورە! کۆی یارییەکانی ئەکاونتەکەت (${g} یارییە)، بەپێی یاساکان دەبێت لانیکەم ١٠٠ یاریت کردبێت.`,
-            errGeneral: "هەڵەیەک ڕوویدا لە کاتی پشکنین، تکایە دووبارە هەوڵبدەرەوە.",
+            errGeneral: "هەڵەیەک ڕوویدا لە کاتی تۆمارکردن، تکایە دووبارە هەوڵبدەرەوە.",
             successMsg: (name, blitz, games) => `✅ پیرۆزە <strong>${name}</strong>! ناوەکەت بە سەرکەوتوویی تۆمارکرا.<br>ڕەیتینگی بڵیتز: ${blitz} | کۆی یارییەکان: ${games}`
         },
         ar: {
@@ -677,7 +653,7 @@
             lblDiscordUser: "اسم حسابك في الديسكورد:",
             phDiscordUser: "مثال: ali_chess",
             submitBtn: "تسجيل المعلومات",
-            checkingBtn: "يرجى الانتظار، جاري فحص حسابك في Chess.com...",
+            checkingBtn: "يرجى الانتظار، جاري التسجيل...",
             refTitle: "👨‍⚖️ لجنة الحكام",
             ref1: "• ريكار يوسف",
             ref2: "• كابتن جيس",
@@ -687,7 +663,7 @@
             errClosed: "هذا الحساب مغلق أو محظور (Ban) في Chess.com ولا يمكنه المشاركة.",
             errAgeAcc: "عذراً! عمر حسابك أقل من ٣ أشهر، وحسب القوانين لا يمكنك المشاركة.",
             errGames: (g) => `عذراً! مجموع مباريات حسابك هو (${g} مباراة)، وحسب القوانين يجب أن يكون لديك ١٠٠ مباراة على الأقل.`,
-            errGeneral: "حدث خطأ أثناء الفحص، يرجى المحاولة مرة أخرى.",
+            errGeneral: "حدث خطأ أثناء التسجيل، يرجى المحاولة مرة أخرى.",
             successMsg: (name, blitz, games) => `✅ مبروك <strong>${name}</strong>! تم تسجيل اسمك بنجاح.<br>تقييم البليتز: ${blitz} | مجموع المباريات: ${games}`
         }
     };
@@ -781,52 +757,58 @@
         submitBtn.textContent = t.checkingBtn;
 
         try {
-            // پشکنین بۆ ئەوەی هەمان ئەکاونت دووجار تۆمار نەکرێت
             const dupQuery = query(collection(db, "players"), where("chessUsername", "==", chessUsername));
             const dupSnap = await getDocs(dupQuery);
             if (!dupSnap.empty) {
                 throw new Error(t.errDuplicate);
             }
 
-            const profileRes = await fetch(`https://api.chess.com/pub/player/${chessUsername}`);
-            if (!profileRes.ok) {
-                throw new Error(t.errNotFound);
-            }
-            const profileData = await profileRes.json();
+            let rapidRating = "پشکنین ماوە";
+            let blitzRating = "پشکنین ماوە";
+            let bulletRating = "پشکنین ماوە";
+            let totalGames = "پشکنین ماوە";
+            let accountCreated = "پشکنین ماوە";
 
-            if (profileData.status && profileData.status.includes("closed")) {
-                throw new Error(t.errClosed);
-            }
+            try {
+                const profileRes = await fetch(`https://api.chess.com/pub/player/${chessUsername}`);
+                if (profileRes.status === 404) {
+                    throw new Error(t.errNotFound);
+                }
+                if (profileRes.ok) {
+                    const profileData = await profileRes.json();
+                    if (profileData.status && profileData.status.includes("closed")) {
+                        throw new Error(t.errClosed);
+                    }
+                    const joinedTimestamp = profileData.joined * 1000;
+                    const ninetyDaysInMs = 90 * 24 * 60 * 60 * 1000;
+                    if ((Date.now() - joinedTimestamp) < ninetyDaysInMs) {
+                        throw new Error(t.errAgeAcc);
+                    }
+                    accountCreated = new Date(joinedTimestamp).toLocaleDateString('en-GB');
 
-            const joinedTimestamp = profileData.joined * 1000;
-            const ninetyDaysInMs = 90 * 24 * 60 * 60 * 1000;
-            if ((Date.now() - joinedTimestamp) < ninetyDaysInMs) {
-                throw new Error(t.errAgeAcc);
-            }
+                    const statsRes = await fetch(`https://api.chess.com/pub/player/${chessUsername}/stats`);
+                    if (statsRes.ok) {
+                        const statsData = await statsRes.json();
+                        let gCount = 0;
+                        rapidRating = statsData.chess_rapid ? statsData.chess_rapid.last.rating : "نییە";
+                        blitzRating = statsData.chess_blitz ? statsData.chess_blitz.last.rating : "نییە";
+                        bulletRating = statsData.chess_bullet ? statsData.chess_bullet.last.rating : "نییە";
 
-            const statsRes = await fetch(`https://api.chess.com/pub/player/${chessUsername}/stats`);
-            const statsData = await statsRes.json();
+                        if (statsData.chess_rapid) gCount += (statsData.chess_rapid.record.win + statsData.chess_rapid.record.loss + statsData.chess_rapid.record.draw);
+                        if (statsData.chess_blitz) gCount += (statsData.chess_blitz.record.win + statsData.chess_blitz.record.loss + statsData.chess_blitz.record.draw);
+                        if (statsData.chess_bullet) gCount += (statsData.chess_bullet.record.win + statsData.chess_bullet.record.loss + statsData.chess_bullet.record.draw);
 
-            let totalGames = 0;
-            let rapidRating = "نییە";
-            let blitzRating = "نییە";
-            let bulletRating = "نییە";
-
-            if (statsData.chess_rapid) {
-                rapidRating = statsData.chess_rapid.last.rating;
-                totalGames += (statsData.chess_rapid.record.win + statsData.chess_rapid.record.loss + statsData.chess_rapid.record.draw);
-            }
-            if (statsData.chess_blitz) {
-                blitzRating = statsData.chess_blitz.last.rating;
-                totalGames += (statsData.chess_blitz.record.win + statsData.chess_blitz.record.loss + statsData.chess_blitz.record.draw);
-            }
-            if (statsData.chess_bullet) {
-                bulletRating = statsData.chess_bullet.last.rating;
-                totalGames += (statsData.chess_bullet.record.win + statsData.chess_bullet.record.loss + statsData.chess_bullet.record.draw);
-            }
-
-            if (totalGames < 100) {
-                throw new Error(t.errGames(totalGames));
+                        if (gCount < 100) {
+                            throw new Error(t.errGames(gCount));
+                        }
+                        totalGames = gCount;
+                    }
+                }
+            } catch (apiErr) {
+                if (apiErr.message === t.errNotFound || apiErr.message === t.errClosed || apiErr.message === t.errAgeAcc || apiErr.message.includes("١٠٠")) {
+                    throw apiErr;
+                }
+                console.warn("Chess.com API unreachable, saving for manual review:", apiErr);
             }
 
             await addDoc(collection(db, "players"), {
@@ -839,7 +821,7 @@
                 blitzRating: blitzRating,
                 bulletRating: bulletRating,
                 totalGames: totalGames,
-                accountCreated: new Date(joinedTimestamp).toLocaleDateString('en-GB'),
+                accountCreated: accountCreated,
                 registeredAt: serverTimestamp()
             });
 
