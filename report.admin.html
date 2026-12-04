@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبۆردی ڕیپۆرتەکان | لیژنەی ناوبژیوانان</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Arabic', sans-serif; }
+        body { background-color: #0b0d12; color: #fff; padding: 20px; min-height: 100vh; }
+        .container { max-width: 1150px; margin: 0 auto; }
+        
+        .login-box {
+            max-width: 400px;
+            margin: 100px auto;
+            background: #161922;
+            padding: 30px;
+            border-radius: 16px;
+            border: 2px solid #ff3b3b;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(255, 59, 59, 0.25);
+        }
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #2e3446;
+            background: #0f1117;
+            color: #fff;
+            text-align: center;
+            font-size: 1rem;
+            outline: none;
+        }
+        .login-box input:focus { border-color: #ff3b3b; }
+        .btn {
+            background: linear-gradient(135deg, #ff3b3b, #c70000);
+            color: #fff;
+            font-weight: 800;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .dashboard { display: none; }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #161922;
+            padding: 20px;
+            border-radius: 14px;
+            border: 2px solid #ff3b3b;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .stats { font-size: 1.1rem; color: #ff6b6b; font-weight: 800; }
+        .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .refresh-btn {
+            background: #00e676;
+            color: #000;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 800;
+        }
+        .nav-btn {
+            background: #ffcc00;
+            color: #000;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #161922;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #2a2f3d;
+        }
+        th, td {
+            padding: 14px;
+            text-align: right;
+            border-bottom: 1px solid #2a2f3d;
+            font-size: 0.92rem;
+            vertical-align: middle;
+        }
+        th { background: #1f2430; color: #ffcc00; font-weight: 800; }
+        tr:hover { background: #1c202b; }
+
+        a.chess-link { color: #58a6ff; text-decoration: none; font-weight: 700; }
+        a.accused-link { color: #ff6b6b; text-decoration: none; font-weight: 800; }
+        a.game-btn {
+            display: inline-block;
+            background: rgba(88, 166, 255, 0.15);
+            border: 1px solid #58a6ff;
+            color: #58a6ff;
+            padding: 5px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reason-badge {
+            display: inline-block;
+            background: rgba(255, 59, 59, 0.2);
+            border: 1px solid #ff3b3b;
+            color: #ff9999;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .del-btn {
+            background: #ff3b3b;
+            color: white;
+            border: none;
+            padding: 7px 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .del-btn:hover { background: #d62828; }
+    </style>
+</head>
+<body>
+
+<div class="login-box" id="loginBox">
+    <h2 style="color: #ff5c5c;">🚨 داشبۆردی ڕیپۆرتەکان</h2>
+    <p style="color: #a0a8b8; font-size: 0.9rem; margin-top: 6px;">تایبەت بە لیژنەی ناوبژیوانان (پشکنینی غەش و سەرپێچی)</p>
+    <form id="loginForm">
+        <input type="password" id="adminPass" placeholder="وشەی نهێنی بنووسە..." required>
+        <button type="submit" class="btn">چوونەژوورەوە</button>
+    </form>
+</div>
+
+<div class="container dashboard" id="dashboard">
+    <div class="header">
+        <div>
+            <h1 style="color: #ff5c5c; font-size: 1.5rem;">🚨 لیستی ڕیپۆرتە نێردراوەکان</h1>
+            <p style="color: #a0a8b8; font-size: 0.9rem;">سەرپەرشتی: ڕێکار یوسف & کاپتن چێس</p>
+        </div>
+        <div class="actions">
+            <span class="stats" id="totalReports">کۆی ڕیپۆرتەکان: 0</span>
+            <button type="button" class="refresh-btn" id="refreshBtn">🔄 نوێکردنەوە</button>
+            <a href="admin.html" class="nav-btn">📋 لیستی یاریزانان</a>
+        </div>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>ڕیپۆرتکەر (Reporter)</th>
+                    <th>تۆمەتبار (Accused)</th>
+                    <th>جۆری سەرپێچی</th>
+                    <th>لینکی یارییەکە</th>
+                    <th>ڕوونکردنەوەی یاریزان</th>
+                    <th>کردار</th>
+                </tr>
+            </thead>
+            <tbody id="reportsTableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyACCL4vfHLVG8Ky_RobFmvrCvW4uigtzJk",
+        authDomain: "rekar-store.firebaseapp.com",
+        projectId: "rekar-store",
+        storageBucket: "rekar-store.firebasestorage.app",
+        messagingSenderId: "688008496041",
+        appId: "1:688008496041:web:0423656ffab7957f507ab8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const loginForm = document.getElementById('loginForm');
+    const refreshBtn = document.getElementById('refreshBtn');
+
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pass = document.getElementById('adminPass').value.trim();
+        if (pass === "rekar2026") {
+            document.getElementById('loginBox').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            loadReports();
+        } else {
+            alert("وشەی نهێنی هەڵەیە!");
+        }
+    });
+
+    refreshBtn.addEventListener('click', loadReports);
+
+    async function loadReports() {
+        const tbody = document.getElementById('reportsTableBody');
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">چاوەڕوان بە، خەریکی هێنانی ڕیپۆرتەکانە...</td></tr>';
+
+        try {
+            const querySnapshot = await getDocs(collection(db, "reports"));
+            tbody.innerHTML = '';
+            let count = 0;
+
+            querySnapshot.forEach((docItem) => {
+                count++;
+                const data = docItem.data();
+                const linkHTML = (data.gameLink && data.gameLink !== "نییە")
+                    ? `<a class="game-btn" href="${data.gameLink}" target="_blank">♟ بینینی یاری</a>`
+                    : '<span style="color:#777;">دانەنراوە</span>';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${count}</td>
+                    <td><a class="chess-link" href="https://www.chess.com/member/${data.reporterChess}" target="_blank">${data.reporterChess || '-'}</a></td>
+                    <td><a class="accused-link" href="https://www.chess.com/member/${data.accusedChess}" target="_blank">${data.accusedChess || '-'}</a></td>
+                    <td><span class="reason-badge">${data.reason || '-'}</span></td>
+                    <td>${linkHTML}</td>
+                    <td style="max-width: 300px; line-height: 1.5;">${data.details || '-'}</td>
+                    <td><button class="del-btn" data-id="${docItem.id}">سڕینەوە</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.querySelectorAll('.del-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    if (confirm("دڵنیایت لە سڕینەوەی ئەم ڕیپۆرتە؟")) {
+                        await deleteDoc(doc(db, "reports", btn.getAttribute('data-id')));
+                        loadReports();
+                    }
+                });
+            });
+
+            if (count === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#a0a8b8; padding: 25px;">هیچ ڕیپۆرتێک تۆمار نەکراوە.</td></tr>';
+            }
+
+            document.getElementById('totalReports').textContent = `کۆی ڕیپۆرتەکان: ${count}`;
+        } catch (error) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#ff4d4d; padding: 20px;">هەڵەی پەیوەندی بە Firebase: ${error.message}</td></tr>`;
+        }
+    }
+</script>
+
+</body>
+</html>
