@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurdish Chess | پلاتفۆرمی شەترەنجی کوردی</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- کتێبخانەی یاساکانی شەترەنج و تەختەی شەترەنج -->
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+
+    <style>
+        :root {
+            --bg-main: #302e2b;
+            --bg-sidebar: #262421;
+            --bg-panel: #21201d;
+            --bg-card: #2b2926;
+            --green-primary: #81b64c;
+            --green-hover: #96c863;
+            --green-shadow: #45753c;
+            --text-light: #ffffff;
+            --text-muted: #b0aea9;
+            --border-dark: #3d3b37;
+            --board-light: #ebecd0;
+            --board-dark: #739552;
+            --highlight: rgba(255, 255, 51, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* شریتی سەرەوە */
+        .navbar {
+            background-color: var(--bg-sidebar);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .logo span {
+            color: var(--green-primary);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background-color: var(--bg-card);
+            color: #fff;
+        }
+
+        .nav-tab.active {
+            border-bottom: 3px solid var(--green-primary);
+        }
+
+        /* بەشی سەرەکی */
+        .main-wrapper {
+            max-width: 1150px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* ناوچەی تەختەی شەترەنج */
+        .board-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .player-bar {
+            width: 100%;
+            max-width: 540px;
+            background-color: var(--bg-sidebar);
+            padding: 10px 16px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-dark);
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: var(--green-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: #000;
+        }
+
+        .avatar.bot {
+            background: #e6912c;
+        }
+
+        .player-name {
+            font-weight: 800;
+            font-size: 0.98rem;
+        }
+
+        .captured-pieces {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            min-height: 18px;
+        }
+
+        .clock {
+            background-color: var(--bg-panel);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 1.25rem;
+            font-weight: 900;
+            font-family: monospace;
+            color: var(--text-muted);
+            border: 1px solid var(--border-dark);
+            min-width: 95px;
+            text-align: center;
+        }
+
+        .clock.active {
+            background-color: #ffffff;
+            color: #000000;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+        }
+
+        .clock.low-time {
+            background-color: #d92b2b;
+            color: #ffffff;
+        }
+
+        #myBoard {
+            width: 100%;
+            max-width: 540px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        /* ڕەنگی چوارگۆشەکانی تەختە وەک Chess.com */
+        .white-1e1d7 { background-color: var(--board-light) !important; color: var(--board-dark) !important; }
+        .black-3c85d { background-color: var(--board-dark) !important; color: var(--board-light) !important; }
+
+        .highlight-sq {
+            box-shadow: inset 0 0 3px 3px rgba(255, 255, 0, 0.75);
+        }
+
+        /* پانێڵی کۆنترۆڵ لە لای چەپ */
+        .control-panel {
+            background-color: var(--bg-sidebar);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border-dark);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .panel-header {
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #fff;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .status-box {
+            background-color: var(--bg-panel);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.98rem;
+            color: var(--green-primary);
+            border: 1px solid var(--border-dark);
+        }
+
+        .setting-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .setting-group label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        select {
+            background-color: var(--bg-panel);
+            color: #fff;
+            border: 1px solid var(--border-dark);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            outline: none;
+            cursor: pointer;
+        }
+
+        select:focus {
+            border-color: var(--green-primary);
+        }
+
+        .btn-green {
+            background-color: var(--green-primary);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--green-shadow);
+            transition: 0.15s;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+        }
+
+        .btn-green:hover {
+            background-color: var(--green-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-green:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--green-shadow);
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card);
+            color: #fff;
+            border: 1px solid var(--border-dark);
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #383632;
+        }
+
+        /* تۆماری جووڵەکان */
+        .moves-box {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-dark);
+            border-radius: 10px;
+            height: 190px;
+            overflow-y: auto;
+            padding: 10px;
+            direction: ltr;
+        }
+
+        .moves-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            font-family: monospace;
+        }
+
+        .moves-table td {
+            padding: 4px 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .moves-table tr:nth-child(even) {
+            background-color: rgba(255,255,255,0.03);
+        }
+
+        .move-num {
+            color: var(--text-muted);
+            width: 35px;
+        }
+
+        /* بەشی پەزڵ */
+        .puzzle-info {
+            display: none;
+            background: rgba(129, 182, 76, 0.15);
+            border: 1px solid var(--green-primary);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .control-panel {
+                max-width: 540px;
+                margin: 0 auto;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">♟️ Kurdish<span>Chess</span></div>
+    <div class="nav-tabs">
+        <button class="nav-tab active" id="tabPlay" onclick="switchMode('play')">⚔️ یاریکردن</button>
+        <button class="nav-tab" id="tabPuzzle" onclick="switchMode('puzzle')">🧩 پەزڵی شەترەنج</button>
+    </div>
+</nav>
+
+<div class="main-wrapper">
+    <!-- تەختەی شەترەنج و یاریزانەکان -->
+    <div class="board-section">
+        <div class="player-bar">
+            <div class="player-info">
+                <div class="avatar bot" id="topAvatar">🤖</div>
+                <div>
+                    <div class="player-name" id="topName">کۆمپیوتەر (مامناوەند)</div>
+                    <div class="captured-pieces" id="topCaptured"></div>
+                </div>
+            </div>
+            <div class="clock" id="blackClock">03:00</div>
+        </div>
+
+        <div id="myBoard"></div>
+
+        <div class="player-bar">
+            <div class="player-info">
+                <div class="avatar">♔</div>
+                <div>
+                    <div class="player-name" id="bottomName">تۆ (یاریزانی سپی)</div>
+                    <div class="captured-pieces" id="bottomCaptured"></div>
+                </div>
+            </div>
+            <div class="clock active" id="whiteClock">03:00</div>
+        </div>
+    </div>
+
+    <!-- پانێڵی کۆنترۆڵ -->
+    <div class="control-panel">
+        <div class="panel-header" id="panelTitle">⚔️ یاری نوێ دەستپێبکە</div>
+
+        <div class="status-box" id="statusText">نۆرەی سپی یە بۆ جووڵە</div>
+
+        <!-- ڕێکخستنەکانی یاری -->
+        <div id="playSettings">
+            <div class="setting-group" style="margin-bottom: 12px;">
+                <label>جۆری یاری و ئاستی کۆمپیوتەر:</label>
+                <select id="gameModeSelect">
+                    <option value="bot-easy">🤖 دژی کۆمپیوتەر - ئاسان (800)</option>
+                    <option value="bot-medium" selected>🤖 دژی کۆمپیوتەر - مامناوەند (1400)</option>
+                    <option value="bot-hard">🤖 دژی کۆمپیوتەر - قورس (2000)</option>
+                    <option value="pvp">👥 دوو یاریزان (لەسەر هەمان شاشە)</option>
+                </select>
+            </div>
+
+            <div class="setting-group" style="margin-bottom: 14px;">
+                <label>کاتی یارییەکە:</label>
+                <select id="timeControlSelect">
+                    <option value="60">⚡ بووڵێت ١ خولەکی (1+0)</option>
+                    <option value="180" selected>🔥 بڵیتز ٣ خولەکی (3+0)</option>
+                    <option value="300">⏱️ بڵیتز ٥ خولەکی (5+0)</option>
+                    <option value="600">⏳ ڕاپید ١٠ خولەکی (10+0)</option>
+                </select>
+            </div>
+
+            <button class="btn-green" style="width: 100%;" onclick="startNewGame()">▶ دەستپێکردنی یاری نوێ</button>
+        </div>
+
+        <!-- بەشی پەزڵ -->
+        <div id="puzzleSettings" style="display: none;">
+            <div class="puzzle-info" style="display: block; margin-bottom: 12px;" id="puzzleDesc">
+                باشترین جووڵە بدۆزەرەوە بۆ بردنەوە!
+            </div>
+            <button class="btn-green" style="width: 100%;" onclick="loadNextPuzzle()">🧩 پەزڵی داهاتوو</button>
+        </div>
+
+        <div class="action-row">
+            <button class="btn-secondary" onclick="flipBoard()">🔄 هەڵگەڕاندنەوەی تەختە</button>
+            <button class="btn-secondary" onclick="undoMove()">↩️ گەڕاندنەوەی جووڵە</button>
+        </div>
+
+        <div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 700;">📜 تۆماری جووڵەکان (Moves):</div>
+            <div class="moves-box" id="movesBox">
+                <table class="moves-table" id="movesTable"></table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let board = null;
+    let game = new Chess();
+    let currentAppMode = 'play'; // 'play' or 'puzzle'
+    let gameMode = 'bot-medium';
+    let whiteTime = 180;
+    let blackTime = 180;
+    let timerInterval = null;
+    let gameActive = false;
+
+    // پەزڵە تەکتیکییەکان
+    const puzzles = [
+        {
+            fen: "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+            solution: ["Qxf7#"],
+            hint: "کش ومات لە ١ جووڵەدا (Scholar's Mate)!"
+        },
+        {
+            fen: "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+            solution: ["Rd8#"],
+            hint: "کش وماتی ڕیزی دواوە (Back Rank Mate)!"
+        },
+        {
+            fen: "r1b1k2r/ppppqppp/2n5/4p3/2B1n3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6",
+            solution: ["Re1"],
+            hint: "هێرش بکە سەر ئەسپە بێ پاسەوانەکەی ناوەڕاست!"
+        },
+        {
+            fen: "r2qk2r/ppp2ppp/2np1n2/2b1p1B1/2B1P1b1/2NP1N2/PPP2PPP/R2QK2R w KQkq - 4 7",
+            solution: ["Nd5"],
+            hint: "فشار بخەرە سەر ئەسپە بەستراوەکە (Pin)!"
+        }
+    ];
+    let currentPuzzleIndex = 0;
+
+    // دروستکردنی دەنگی سادە بە Web Audio API (بەبێ پێویستی بە فایلی دەرەکی)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playSound(type) {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'move') {
+            osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.08);
+        } else if (type === 'capture') {
+            osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.12);
+        } else if (type === 'check') {
+            osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.2);
+        }
+    }
+
+    // بەهای پارچەکان بۆ زیرەکی دەستکرد (AI)
+    const pieceValues = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+
+    function evaluateBoard(gameInstance) {
+        let totalEvaluation = 0;
+        const boardArr = gameInstance.board();
+        for (let i = 0; i < 8; i++) {
+            for (let j = 0; j < 8; j++) {
+                const piece = boardArr[i][j];
+                if (piece) {
+                    const val = pieceValues[piece.type];
+                    totalEvaluation += (piece.color === 'w' ? val : -val);
+                }
+            }
+        }
+        return totalEvaluation;
+    }
+
+    function minimax(gameInstance, depth, alpha, beta, isMaximisingPlayer) {
+        if (depth === 0 || gameInstance.game_over()) {
+            return -evaluateBoard(gameInstance);
+        }
+        const moves = gameInstance.moves();
+        if (isMaximisingPlayer) {
+            let bestVal = -99999;
+            for (let i = 0; i < moves.length; i++) {
+                gameInstance.move(moves[i]);
+                bestVal = Math.max(bestVal, minimax(gameInstance, depth - 1, alpha, beta, !isMaximisingPlayer));
+                gameInstance.undo();
+                alpha = Math.max(alpha, bestVal);
+                if (beta <= alpha) return bestVal;
+            }
+            return bestVal;
+        } else {
+            let bestVal = 99999;
+            for (let i = 0; i < moves.length; i++) {
+                gameInstance.move(moves[i]);
+                bestVal = Math.min(bestVal, minimax(gameInstance, depth - 1, alpha, beta, !isMaximisingPlayer));
+                gameInstance.undo();
+                beta = Math.min(beta, bestVal);
+                if (beta <= alpha) return bestVal;
+            }
+            return bestVal;
+        }
+    }
+
+    function makeBestBotMove() {
+        if (game.game_over() || !gameActive) return;
+
+        const possibleMoves = game.moves();
+        if (possibleMoves.length === 0) return;
+
+        let chosenMove = null;
+
+        if (gameMode === 'bot-easy') {
+            chosenMove = possibleMoves[Math.floor(Math.random() * possibleMoves.length)];
+        } else {
+            const depth = (gameMode === 'bot-hard') ? 3 : 2;
+            let bestMoveVal = -99999;
+            // تێکەڵکردنی جووڵەکان تا هەموو جارێک هەمان یاری دووبارە نەکاتەوە
+            possibleMoves.sort(() => Math.random() - 0.5);
+
+            for (let i = 0; i < possibleMoves.length; i++) {
+                game.move(possibleMoves[i]);
+                const boardVal = minimax(game, depth - 1, -100000, 100000, false);
+                game.undo();
+                if (boardVal > bestMoveVal) {
+                    bestMoveVal = boardVal;
+                    chosenMove = possibleMoves[i];
+                }
+            }
+        }
+
+        const moveObj = game.move(chosenMove);
+        board.position(game.fen());
+        handleMoveAudio(moveObj);
+        updateStatus();
+        renderMoveHistory();
+    }
+
+    function handleMoveAudio(move) {
+        if (!move) return;
+        if (game.in_check()) playSound('check');
+        else if (move.captured) playSound('capture');
+        else playSound('move');
+    }
+
+    function onDragStart(source, piece) {
+        if (game.game_over() || !gameActive) return false;
+        if (currentAppMode === 'puzzle' && piece.search(/^b/) !== -1) return false;
+        if (gameMode.startsWith('bot') && piece.search(/^b/) !== -1) return false;
+        if ((game.turn() === 'w' && piece.search(/^b/) !== -1) ||
+            (game.turn() === 'b' && piece.search(/^w/) !== -1)) {
+            return false;
+        }
+    }
+
+    function onDrop(source, target) {
+        const move = game.move({
+            from: source,
+            to: target,
+            promotion: 'q' // گۆڕینی سەرباز بۆ وەزیر
+        });
+
+        if (move === null) return 'snapback';
+
+        handleMoveAudio(move);
+        renderMoveHistory();
+
+        if (currentAppMode === 'puzzle') {
+            checkPuzzleMove(move);
+            return;
+        }
+
+        updateStatus();
+
+        if (gameMode.startsWith('bot') && !game.game_over()) {
+            window.setTimeout(makeBestBotMove, 350);
+        }
+    }
+
+    function onSnapEnd() {
+        board.position(game.fen());
+    }
+
+    function checkPuzzleMove(move) {
+        const currentPuz = puzzles[currentPuzzleIndex];
+        if (currentPuz.solution.includes(move.san)) {
+            document.getElementById('statusText').innerHTML = "✅ ئافەرین! جووڵە ڕاستەکەت دۆزییەوە!";
+            document.getElementById('statusText').style.color = "#81b64c";
+            gameActive = false;
+        } else {
+            document.getElementById('statusText').innerHTML = "❌ جووڵەکە هەڵەیە! دووبارە هەوڵبدەرەوە.";
+            document.getElementById('statusText').style.color = "#ff5c5c";
+            setTimeout(() => {
+                game.undo();
+                board.position(game.fen());
+                renderMoveHistory();
+            }, 600);
+        }
+    }
+
+    function updateStatus() {
+        const statusEl = document.getElementById('statusText');
+        statusEl.style.color = "#81b64c";
+
+        let moveColor = (game.turn() === 'w') ? 'سپی' : 'ڕەش';
+
+        if (game.in_checkmate()) {
+            statusEl.innerHTML = `🏆 کش ومات! یاریزانی ${moveColor === 'سپی' ? 'ڕەش' : 'سپی'} بردییەوە!`;
+            statusEl.style.color = "#ffcc00";
+            stopTimer();
+            gameActive = false;
+        } else if (game.in_draw()) {
+            statusEl.innerHTML = "🤝 یارییەکە بە یەکسانبوون (Draw) کۆتایی هات!";
+            stopTimer();
+            gameActive = false;
+        } else {
+            let text = `نۆرەی ${moveColor} یە بۆ جووڵە`;
+            if (game.in_check()) {
+                text += " ⚠️ (کش!)";
+                statusEl.style.color = "#ff5c5c";
+            }
+            statusEl.innerHTML = text;
+        }
+
+        // نوێکردنەوەی ڕەنگی کاتژمێرەکان
+        document.getElementById('whiteClock').classList.toggle('active', game.turn() === 'w' && gameActive);
+        document.getElementById('blackClock').classList.toggle('active', game.turn() === 'b' && gameActive);
+    }
+
+    function renderMoveHistory() {
+        const history = game.history();
+        const table = document.getElementById('movesTable');
+        table.innerHTML = '';
+
+        for (let i = 0; i < history.length; i += 2) {
+            const moveNum = (i / 2) + 1;
+            const whiteMove = history[i] || '';
+            const blackMove = history[i + 1] || '';
+            const row = `<tr>
+                <td class="move-num">${moveNum}.</td>
+                <td>${whiteMove}</td>
+                <td>${blackMove}</td>
+            </tr>`;
+            table.innerHTML += row;
+        }
+        const box = document.getElementById('movesBox');
+        box.scrollTop = box.scrollHeight;
+    }
+
+    // سیستەمی کاتژمێر
+    function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updateClockDisplay() {
+        const wEl = document.getElementById('whiteClock');
+        const bEl = document.getElementById('blackClock');
+        wEl.textContent = formatTime(whiteTime);
+        bEl.textContent = formatTime(blackTime);
+        wEl.classList.toggle('low-time', whiteTime <= 15);
+        bEl.classList.toggle('low-time', blackTime <= 15);
+    }
+
+    function startTimer() {
+        stopTimer();
+        timerInterval = setInterval(() => {
+            if (!gameActive || currentAppMode === 'puzzle') return;
+
+            if (game.turn() === 'w') {
+                whiteTime--;
+                if (whiteTime <= 0) {
+                    whiteTime = 0;
+                    gameActive = false;
+                    stopTimer();
+                    document.getElementById('statusText').innerHTML = "⏰ کاتی سپی تەواو بوو! ڕەش بردییەوە.";
+                }
+            } else {
+                blackTime--;
+                if (blackTime <= 0) {
+                    blackTime = 0;
+                    gameActive = false;
+                    stopTimer();
+                    document.getElementById('statusText').innerHTML = "⏰ کاتی ڕەش تەواو بوو! سپی بردییەوە.";
+                }
+            }
+            updateClockDisplay();
+        }, 1000);
+    }
+
+    function stopTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+    }
+
+    window.startNewGame = function() {
+        gameMode = document.getElementById('gameModeSelect').value;
+        const selectedTime = parseInt(document.getElementById('timeControlSelect').value);
+
+        const modeNames = {
+            'bot-easy': '🤖 کۆمپیوتەر (ئاسان)',
+            'bot-medium': '🤖 کۆمپیوتەر (مامناوەند)',
+            'bot-hard': '🤖 کۆمپیوتەر (قورس)',
+            'pvp': '👤 یاریزانی دووەم (ڕەش)'
+        };
+
+        document.getElementById('topName').textContent = modeNames[gameMode];
+        document.getElementById('topAvatar').textContent = gameMode === 'pvp' ? '♚' : '🤖';
+
+        game.reset();
+        board.orientation('white');
+        board.start();
+        whiteTime = selectedTime;
+        blackTime = selectedTime;
+        gameActive = true;
+        updateClockDisplay();
+        updateStatus();
+        renderMoveHistory();
+        startTimer();
+    };
+
+    window.switchMode = function(mode) {
+        currentAppMode = mode;
+        document.getElementById('tabPlay').classList.toggle('active', mode === 'play');
+        document.getElementById('tabPuzzle').classList.toggle('active', mode === 'puzzle');
+
+        if (mode === 'play') {
+            document.getElementById('panelTitle').textContent = "⚔️ یاری نوێ دەستپێبکە";
+            document.getElementById('playSettings').style.display = 'block';
+            document.getElementById('puzzleSettings').style.display = 'none';
+            startNewGame();
+        } else {
+            stopTimer();
+            document.getElementById('panelTitle').textContent = "🧩 پەزڵی تەکتیکی";
+            document.getElementById('playSettings').style.display = 'none';
+            document.getElementById('puzzleSettings').style.display = 'block';
+            document.getElementById('topName').textContent = "🧩 پەزڵی ڕاهێنان";
+            loadNextPuzzle();
+        }
+    };
+
+    window.loadNextPuzzle = function() {
+        const puz = puzzles[currentPuzzleIndex];
+        game.load(puz.fen);
+        board.orientation('white');
+        board.position(puz.fen);
+        gameActive = true;
+        document.getElementById('puzzleDesc').textContent = "💡 ئامۆژگاری: " + puz.hint;
+        document.getElementById('statusText').textContent = "باشترین جووڵە بۆ سپی بدۆزەرەوە!";
+        document.getElementById('statusText').style.color = "#81b64c";
+        renderMoveHistory();
+        currentPuzzleIndex = (currentPuzzleIndex + 1) % puzzles.length;
+    };
+
+    window.flipBoard = function() {
+        board.flip();
+    };
+
+    window.undoMove = function() {
+        if (currentAppMode === 'puzzle') return;
+        game.undo();
+        if (gameMode.startsWith('bot')) game.undo();
+        board.position(game.fen());
+        updateStatus();
+        renderMoveHistory();
+    };
+
+    // دەستپێکردنی تەختەکە لە سەرەتاوە
+    const config = {
+        draggable: true,
+        position: 'start',
+        pieceTheme: 'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png',
+        onDragStart: onDragStart,
+        onDrop: onDrop,
+        onSnapEnd: onSnapEnd
+    };
+    board = Chessboard('myBoard', config);
+    $(window).resize(board.resize);
+    startNewGame();
+</script>
+
+</body>
+</html>
