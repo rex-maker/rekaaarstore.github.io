@@ -1,2127 +1,844 @@
 <!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<html lang="ku" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>یاری پرسیار و وەڵامی تیکتۆک لایڤ | Top 20</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&family=Noto+Sans+Arabic:wght@500;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
-      background-color: #05050a;
-      color: #ffffff;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تۆرنەمێنتی گەورەی شەترەنجی ئۆنلاین | بطولة الشطرنج الكبرى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --k-red: #e61e25;
+            --k-green: #1d9a48;
+            --k-gold: #ffcc00;
+            --k-gold-bright: #ffe033;
+            --card-bg: rgba(11, 14, 22, 0.84);
+            --discord: #5865F2;
+            --discord-hover: #4752C4;
+            --text-main: #ffffff;
+            --danger: #ff3b3b;
+            --success: #00e676;
+        }
 
-    .stage-9-16 {
-      width: 100%;
-      max-width: 430px;
-      height: 100dvh;
-      margin: 0 auto;
-      background: radial-gradient(circle at 50% 25%, #1e1145 0%, #0a071a 60%, #040308 100%);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 0 60px rgba(139, 92, 246, 0.3);
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
 
-    .bg-grid {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
+        body {
+            background-color: #090b10;
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 20px 15px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
 
-    .glass {
-      background: rgba(16, 13, 38, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
+        .bg-kurdistan-flag {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            pointer-events: none;
+            background: linear-gradient(
+                180deg,
+                #d91b22 0%,
+                #a31218 32%,
+                rgba(255, 255, 255, 0.25) 44%,
+                rgba(255, 255, 255, 0.32) 50%,
+                rgba(255, 255, 255, 0.25) 56%,
+                #167a38 68%,
+                #1fa34a 100%
+            );
+        }
 
-    @keyframes popIn {
-      0% { transform: scale(0.92) translateY(10px); opacity: 0; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
-    }
+        .bg-chessboard {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.16;
+            background-image: 
+                linear-gradient(45deg, #000000 25%, transparent 25%), 
+                linear-gradient(-45deg, #000000 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #000000 75%), 
+                linear-gradient(-45deg, transparent 75%, #000000 75%);
+            background-size: 64px 64px;
+            background-position: 0 0, 0 32px, 32px -32px, -32px 0px;
+        }
 
-    @keyframes spinSlow {
-      to { transform: rotate(360deg); }
-    }
+        .bg-kurdistan-sun {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 420px;
+            height: 420px;
+            margin-top: -210px;
+            margin-left: -210px;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.55;
+            filter: drop-shadow(0 0 40px #ffcc00) drop-shadow(0 0 80px rgba(255, 180, 0, 0.7));
+            animation: spinSun 60s linear infinite;
+        }
 
-    @keyframes urgentPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
+        @keyframes spinSun {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
 
-    .animate-pop { animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .animate-spin-fast { animation: spinSlow 0.8s linear infinite; }
-    .animate-urgent { animation: urgentPulse 0.5s infinite; }
+        .chess-piece-bg {
+            position: fixed;
+            z-index: -1;
+            pointer-events: none;
+            font-size: 180px;
+            color: rgba(255, 255, 255, 0.14);
+            text-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+            user-select: none;
+        }
+        .cp-1 { top: 10px; right: 10px; transform: rotate(15deg); }
+        .cp-2 { bottom: 10px; left: 10px; transform: rotate(-15deg); }
 
-    /* Custom thin scrollbar */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); }
-    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.55); border-radius: 99px; }
-  </style>
+        .container {
+            max-width: 660px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lang-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .lang-btn {
+            background: rgba(11, 14, 22, 0.9);
+            color: #ffffff;
+            border: 2px solid var(--k-gold);
+            padding: 9px 26px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #000000;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+            transform: scale(1.05);
+        }
+
+        header {
+            text-align: center;
+            padding: 28px 18px;
+            background: linear-gradient(160deg, rgba(16, 20, 32, 0.92), rgba(10, 12, 18, 0.95));
+            border: 2px solid var(--k-gold);
+            border-radius: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.35), 0 12px 35px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--k-red) 0%, var(--k-red) 33%, #ffffff 33%, #ffffff 66%, var(--k-green) 66%, var(--k-green) 100%);
+        }
+
+        header h1 {
+            background: linear-gradient(90deg, #ffe033, #ffaa00, #ffe033);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.85rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.9));
+        }
+
+        header p {
+            color: #f0f4f8;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 204, 0, 0.55);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.75);
+        }
+
+        .card-title {
+            color: var(--k-gold-bright);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid rgba(255, 204, 0, 0.3);
+            padding-bottom: 10px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+        }
+
+        .prizes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+        }
+
+        .prize-box {
+            background: linear-gradient(145deg, rgba(25, 30, 45, 0.95), rgba(14, 17, 26, 0.98));
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+        }
+
+        .prize-box.first {
+            border: 2px solid var(--k-gold);
+            background: linear-gradient(145deg, rgba(255, 204, 0, 0.22), rgba(20, 24, 34, 0.95));
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.35);
+        }
+
+        .prize-rank {
+            font-weight: 800;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .prize-value {
+            color: var(--k-gold-bright);
+            font-weight: 900;
+            font-size: 1.15rem;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.4);
+        }
+
+        .rules-list {
+            list-style: none;
+        }
+
+        .rules-list li {
+            position: relative;
+            padding-right: 26px;
+            margin-bottom: 14px;
+            font-size: 0.96rem;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.04);
+            padding-top: 8px;
+            padding-bottom: 8px;
+            padding-left: 10px;
+            border-radius: 8px;
+            border-right: 3px solid var(--k-gold);
+        }
+
+        .rules-list li::before {
+            content: "♚";
+            color: var(--k-gold-bright);
+            font-size: 1.15rem;
+            position: absolute;
+            right: 6px;
+            top: 8px;
+        }
+
+        .rules-list strong {
+            color: var(--k-gold-bright);
+        }
+
+        .discord-step {
+            background: linear-gradient(145deg, rgba(88, 101, 242, 0.28), rgba(20, 25, 45, 0.92));
+            border: 2px solid #7289da;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 22px;
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.3);
+        }
+
+        .discord-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #5865F2, #404EED);
+            color: white;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 13px 26px;
+            border-radius: 10px;
+            margin-top: 12px;
+            transition: 0.2s;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 1.02rem;
+            box-shadow: 0 5px 15px rgba(88, 101, 242, 0.5);
+        }
+
+        .verify-checkbox {
+            margin-top: 15px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(10, 14, 22, 0.95);
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid var(--success);
+        }
+
+        .verify-checkbox input {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--success);
+            cursor: pointer;
+        }
+
+        .form-section {
+            opacity: 0.45;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .form-section.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            color: #ffffff;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 204, 0, 0.35);
+            background-color: rgba(8, 10, 16, 0.95);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--k-gold-bright);
+            box-shadow: 0 0 12px rgba(255, 204, 0, 0.4);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #000000;
+            font-weight: 900;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+            box-shadow: 0 5px 20px rgba(255, 204, 0, 0.5);
+        }
+
+        .submit-btn:disabled {
+            background: #555;
+            color: #999;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 16px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            display: none;
+        }
+
+        .alert.error {
+            background-color: rgba(230, 30, 37, 0.25);
+            border: 2px solid var(--danger);
+            color: #ff9999;
+        }
+
+        .alert.success {
+            background-color: rgba(29, 154, 72, 0.28);
+            border: 2px solid var(--success);
+            color: #80ffb3;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(11, 14, 22, 0.92);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--k-gold);
+            border-radius: 16px;
+            margin-top: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.8);
+        }
+
+        footer h3 {
+            color: var(--k-gold-bright);
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .referees {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #ffffff;
+        }
+    </style>
 </head>
 <body>
 
-  <main id="appStage" class="stage-9-16 bg-grid flex flex-col justify-between p-3 relative">
-    <canvas id="confettiCanvas" class="absolute inset-0 pointer-events-none z-50"></canvas>
+<div class="bg-kurdistan-flag"></div>
+<div class="bg-chessboard"></div>
+<div class="chess-piece-bg cp-1">♔</div>
+<div class="chess-piece-bg cp-2">♞</div>
 
-    <!-- Floating Top Controls (Hidden in OBS Clean Mode) -->
-    <div id="topControlsBar" class="absolute top-2.5 left-2.5 right-2.5 z-30 flex items-center justify-between">
-      <div class="flex items-center gap-1.5">
-        <button onclick="toggleControlDrawer()" class="glass hover:bg-purple-600/40 px-2.5 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1 cursor-pointer transition">
-          <span>⚙️</span><span>پانێڵ</span>
-        </button>
-        <button onclick="toggleSound()" id="soundBtn" class="glass hover:bg-white/15 px-2.5 py-1.5 rounded-xl text-xs cursor-pointer transition">
-          🔊
-        </button>
-      </div>
+<svg class="bg-kurdistan-sun" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#ffcc00">
+        <polygon points="100,2 107,60 93,60" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(17.14 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(34.28 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(51.42 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(68.57 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(85.71 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(102.85 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(120 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(137.14 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(154.28 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(171.42 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(188.57 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(205.71 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(222.85 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(240 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(257.14 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(274.28 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(291.42 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(308.57 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(325.71 100 100)" />
+        <polygon points="100,2 107,60 93,60" transform="rotate(342.85 100 100)" />
+        <circle cx="100" cy="100" r="44" />
+    </g>
+</svg>
 
-      <div class="flex items-center gap-1.5">
-        <button onclick="toggleTestBar()" class="glass hover:bg-cyan-500/30 px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-cyan-300 flex items-center gap-1 cursor-pointer transition">
-          <span id="liveDot" class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-          <span id="liveBadgeText">تاقیکردنەوە</span>
-        </button>
-        <button onclick="toggleOBSMode()" class="glass hover:bg-amber-500/30 px-2.5 py-1.5 rounded-xl text-[11px] font-black text-amber-300 cursor-pointer transition">
-          OBS
-        </button>
-      </div>
+<div class="container">
+    <div class="lang-switcher">
+        <button type="button" class="lang-btn active" id="btnKu" onclick="setLanguage('ku')">کوردی</button>
+        <button type="button" class="lang-btn" id="btnAr" onclick="setLanguage('ar')">العربية</button>
     </div>
 
-    <!-- Restore Controls Button when in OBS Mode -->
-    <button id="restoreObsBtn" onclick="toggleOBSMode()" class="hidden absolute top-2 left-2 z-40 bg-black/60 text-white/70 hover:text-white text-[10px] px-2 py-1 rounded-lg border border-white/15">
-      پیشاندانی دوگمەکان
-    </button>
+    <header>
+        <h1 id="headerTitle">🏆 تۆرنەمێنتی گەورەی شەترەنجی ئۆنلاین</h1>
+        <p id="headerSub">بەشداریبکە و لێهاتوویی خۆت بسەلمێنە بۆ بەدەستهێنانی خەڵاتی کاش و ئەندامێتی دیامۆند!</p>
+    </header>
 
-    <!-- ==================== 1. TOP CAMERA ZONE (20%) ==================== -->
-    <section class="h-[20%] w-full flex flex-col justify-end items-center pb-1">
-      <div id="cameraZonePlaceholder" class="w-[62%] h-[68%] border border-dashed border-white/15 rounded-2xl flex flex-col items-center justify-center text-center pointer-events-none">
-        <span class="text-[10px] text-white/35 font-bold">شوێنی کامێرای ستریمەر</span>
-        <span class="text-[9px] text-white/20">(لە OBS دەشاردرێتەوە)</span>
-      </div>
+    <div class="card">
+        <div class="card-title" id="prizesTitle">💰 خەڵاتەکانی تۆرنەمێنت</div>
+        <div class="prizes-grid">
+            <div class="prize-box first">
+                <div class="prize-rank" id="rank1">🥇 پلەی یەکەم</div>
+                <div class="prize-value" id="val1">50,000 دینار</div>
+            </div>
+            <div class="prize-box">
+                <div class="prize-rank" id="rank2">🥈 پلەی دووەم</div>
+                <div class="prize-value" id="val2">25,000 دینار</div>
+            </div>
+            <div class="prize-box">
+                <div class="prize-rank" id="rank3">🏅 پلەی ٣ تا ٨</div>
+                <div class="prize-value" id="val3">Diamond (١ ساڵ)</div>
+            </div>
+        </div>
+    </div>
 
-      <div class="mt-1.5 flex items-center gap-2 bg-black/70 border border-white/15 px-3 py-0.5 rounded-full text-[11px]">
-        <span class="text-cyan-300 font-black">پرسیاری <span id="roundCurrentText">1</span> / <span id="roundTotalText">25</span></span>
-        <span class="text-white/25">|</span>
-        <span id="bankTotalText" class="text-amber-300 font-extrabold">١٠٥٠+ پرسیار</span>
-      </div>
-    </section>
+    <div class="card">
+        <div class="card-title" id="rulesTitle">📜 مەرج و سیستەمی تۆرنەمێنت</div>
+        <ul class="rules-list" id="rulesList">
+            <li><strong>مەرجی ئەکاونتی Chess.com:</strong> دەبێت تەمەنی ئەکاونتەکەت لە <strong>٣ مانگ کەمتر نەبێت</strong> و کەمترین یاری تێدا کرابێت <strong>١٠٠ یاری بێت</strong> (لە ١٠٠ یاری کەمتر قبوڵ ناکرێت).</li>
+            <li><strong>سیستەم و کاتی یارییەکان:</strong> یارییەکان لەسەر شێوازی <strong>سیستەمی سویسری (Swiss) ٩ ڕاوند</strong> دەبێت، بە کاتی <strong>بڵیتز ٣ خولەکی (3+0)</strong>.</li>
+            <li><strong>قۆناغی یەکلاکەرەوە (Top 8) و سکرین شەیر:</strong> باشترین <strong>٨ یاریزان (Top 8)</strong> سەردەکەون بۆ قۆناغی داهاتوو (بە شێوازی سویسری). لەم قۆناغەدا پێویستە هەموو یاریزانە سەرکەوتووەکان لەناو دیسکۆرد بن و <strong>شاشەکانیان (Share Screen)</strong> لەبەردەم ناوبژیوانان بکەنەوە؛ ڕەتکردنەوەی کردنەوەی شاشە بە مانای کشانەوەی ڕاستەوخۆ دێت لە تۆرنەمێنتەکە.</li>
+            <li><strong>قەدەغەبوونی غەش و دابەشکردنی خەڵات:</strong> خەڵاتەکان دوای <strong>٢٤ بۆ ٤٨ کاتژمێر</strong> دابەش دەکرێن تا پێداچوونەوە بۆ ئەکاونتەکان بکرێت. هەر یاریزانێک ڕاپۆرتی لەسەر بدرێت، لیژنەی ناوبژیوانان بە وردی پێداچوونەوە بە یارییەکانیدا دەکەن و لە کاتی سەلماندنی غەش دووردەخرێتەوە.</li>
+            <li><strong>ڕەوشتی وەرزشی و چاتکردن:</strong> چاتکردن یاخود قسەپێوتن و بێڕێزیکردن بە بەرامبەر، لە کاتی بوونی ڕاپۆرت و بەڵگە لەلایەن یاریزانانەوە، دەبێتە هۆی دەرکردنی ڕاستەوخۆی ئەو یاریزانە لە تۆرنەمێنتەکە.</li>
+        </ul>
+    </div>
 
-    <!-- ==================== 2. MIDDLE QUESTION CARD ZONE (45%) ==================== -->
-    <section class="h-[45%] w-full my-1 relative">
-      <div class="glass border border-cyan-400/45 shadow-[0_0_25px_rgba(0,243,255,0.18)] rounded-3xl p-3.5 h-full flex flex-col justify-between relative overflow-hidden">
+    <div class="card">
+        <div class="card-title" id="formTitle">📝 فۆڕمی ناوتۆمارکردن</div>
         
-        <!-- Header Badges -->
-        <div class="flex items-center justify-between gap-2">
-          <span id="categoryBadge" class="bg-purple-600/50 border border-purple-400/40 text-purple-100 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full truncate">
-            🌍 ئاڵای وڵاتان
-          </span>
-          <span id="answeredCountBadge" class="bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-black px-2.5 py-0.5 rounded-full shrink-0">
-            وەڵامی ڕاست: 0 / 20
-          </span>
-        </div>
-
-        <!-- Visual Media + Question Text -->
-        <div class="flex-1 flex flex-col items-center justify-center text-center my-1 overflow-hidden">
-          <div id="mediaContainer" class="mb-2 flex items-center justify-center w-full">
-            <!-- Spinner while background Wikipedia image loads -->
-            <div id="imgSpinner" class="hidden w-24 h-24 rounded-2xl bg-white/5 border border-white/15 flex flex-col items-center justify-center gap-1.5">
-              <div class="w-7 h-7 border-3 border-cyan-400 border-t-transparent rounded-full animate-spin-fast"></div>
-              <span class="text-[10px] text-cyan-200/80 font-bold">وێنە دەهێنرێت...</span>
+        <div class="discord-step">
+            <div id="discordWarn" style="font-weight: 800; color: #ffcc00; margin-bottom: 5px; font-size: 1.05rem;">⚠️ مەرجی سەرەکی بەشداریکردن</div>
+            <p id="discordDesc" style="font-size: 0.95rem; color: #ffffff;">پێش پڕکردنەوەی فۆڕمەکە، پێویستە سەرەتا جۆینی سێرڤەری دیسکۆرد ببیت.</p>
+            <a href="https://discord.gg/4Q6EVtEpfh" target="_blank" id="discordBtn" class="discord-btn">١. کلیک لێرە بکە بۆ جۆینکردنی دیسکۆرد</a>
+            
+            <div class="verify-checkbox" id="verifyBox">
+                <input type="checkbox" id="joinedDiscordCheckbox">
+                <label id="discordCheckLabel" for="joinedDiscordCheckbox" style="cursor: pointer; font-weight: 800; color: var(--success);">بەڵێ، جۆینی سێرڤەری دیسکۆرد بووم</label>
             </div>
-
-            <!-- Country Flag -->
-            <img id="flagImg" src="" alt="Flag" class="hidden max-h-24 sm:max-h-28 max-w-[190px] object-contain rounded-xl shadow-lg border border-white/20" />
-
-            <!-- Real Portrait (Players, Actors, Singers) -->
-            <div id="portraitBox" class="hidden w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-cyan-400/60 shadow-[0_0_24px_rgba(0,243,255,0.3)] bg-slate-900">
-              <img id="portraitImg" src="" alt="Portrait" class="w-full h-full object-cover object-top" />
-            </div>
-
-            <!-- Cropped Movie/Series Poster (Hides Top/Bottom Title Text) -->
-            <div id="posterBox" class="hidden w-28 h-32 sm:w-32 sm:h-36 rounded-2xl overflow-hidden border-2 border-fuchsia-400/60 shadow-[0_0_24px_rgba(217,70,239,0.3)] bg-slate-900 relative">
-              <img id="posterImg" src="" alt="Movie Scene" class="w-full h-full object-cover object-center scale-115" />
-              <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/65 via-transparent to-black/60"></div>
-            </div>
-
-            <!-- Monochrome Pure Brand Icon -->
-            <div id="brandBox" class="hidden w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-slate-800 to-slate-950 border-2 border-white/25 shadow-xl flex items-center justify-center p-5">
-              <img id="brandImg" src="" alt="Brand Logo" class="w-full h-full object-contain" />
-            </div>
-          </div>
-
-          <h2 id="questionPrompt" class="text-base sm:text-lg font-black leading-snug text-white px-2">
-            ...
-          </h2>
-          <p class="text-[10px] text-cyan-200/85 mt-1 font-bold">
-            ⚡ خێرا بنووسە! یەکەم ١٠ خاڵ تا بیستەم ١ خاڵ وەردەگرن
-          </p>
         </div>
 
-        <!-- Non-Blocking Live Countdown Bar -->
-        <div class="w-full">
-          <div class="flex justify-between items-center text-[11px] mb-1 px-0.5">
-            <span class="text-slate-300 font-bold">کاتی ماوە:</span>
-            <span id="timerNumberText" class="font-black text-cyan-300 text-sm">15s</span>
-          </div>
-          <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden p-0.5">
-            <div id="timerProgressBar" class="h-full rounded-full bg-gradient-to-l from-cyan-400 via-purple-500 to-pink-500" style="width: 100%;"></div>
-          </div>
+        <div class="form-section" id="formContainer">
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label id="lblName">ناوی سیانی:</label>
+                    <input type="text" id="fullName" placeholder="نموونە: ئارام ئەحمەد محمود" required>
+                </div>
+
+                <div class="form-group">
+                    <label id="lblChess">ناوی ئەکاونتی Chess.com (ئەو ئەکاونتەی یاری پێدەکەیت):</label>
+                    <input type="text" id="chessUsername" placeholder="نموونە: MagnusCarlsen" required dir="ltr">
+                </div>
+
+                <div class="form-group">
+                    <label id="lblAge">تەمەن:</label>
+                    <input type="number" id="age" min="10" max="90" placeholder="نموونە: 22" required>
+                </div>
+
+                <div class="form-group">
+                    <label id="lblPhone">ژمارە تەلەفۆن (واتسئەپ / تێلیگرام):</label>
+                    <input type="tel" id="phone" placeholder="0770XXXXXXX" required dir="ltr">
+                </div>
+
+                <div class="form-group">
+                    <label id="lblDiscordUser">ناوی ئەکاونتی دیسکۆردەکەت:</label>
+                    <input type="text" id="discordUser" placeholder="نموونە: aram_chess" required dir="ltr">
+                </div>
+
+                <button type="submit" id="submitBtn" class="submit-btn">تۆمارکردنی زانیارییەکان</button>
+            </form>
         </div>
 
-        <!-- ==================== POST-QUESTION TOP 20 SPEED OVERLAY ==================== -->
-        <div id="top20ResultOverlay" class="hidden absolute inset-0 z-20 bg-[#080618]/96 backdrop-blur-xl flex flex-col justify-between p-3 animate-pop">
-          <div class="flex items-center justify-between border-b border-white/15 pb-1.5 gap-2">
-            <div class="min-w-0">
-              <span class="text-[10px] text-emerald-400 font-extrabold block">✅ وەڵامی ڕاست:</span>
-              <h3 id="overlayCorrectAnswer" class="text-sm font-black text-white truncate">-</h3>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <span id="overlayCountdownText" class="bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-black px-2 py-0.5 rounded-lg">4s</span>
-              <button onclick="proceedToNextQuestion()" class="bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg cursor-pointer">
-                دواتر ⏭️
-              </button>
-            </div>
-          </div>
-
-          <div id="overlayTop20List" class="flex-1 overflow-y-auto my-1.5 flex flex-col gap-1 pr-0.5">
-            <!-- #1 to #20 with exact response speed in seconds -->
-          </div>
-
-          <div class="text-center text-[10px] text-slate-400 font-bold">
-            ڕیزبەندی خێراترین ٢٠ وەڵامدەرەوە (١٠ خاڵ تا ١ خاڵ)
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== 3. BOTTOM LIVE TOP 5 LEADERBOARD (35%) ==================== -->
-    <section class="h-[34%] w-full glass rounded-3xl p-2.5 flex flex-col justify-between relative">
-      <div class="flex items-center justify-between px-1 mb-1">
-        <div class="flex items-center gap-1.5">
-          <span class="text-sm">🏆</span>
-          <h3 class="text-xs font-black text-white">پێشەنگەکانی گەڕ (Top 5)</h3>
-        </div>
-        <div id="liveCommentTicker" class="text-[10px] text-slate-300 max-w-[175px] truncate bg-white/10 px-2.5 py-0.5 rounded-full">
-          چاوەڕێی کۆمێنت...
-        </div>
-      </div>
-
-      <div id="top5LeaderboardList" class="flex-1 flex flex-col justify-start gap-1 overflow-hidden">
-        <!-- Populated dynamically -->
-      </div>
-
-      <!-- Compact Inline Quick Test Bar (Hidden in OBS Mode) -->
-      <div id="quickTestBar" class="mt-1.5 pt-1.5 border-t border-white/10 flex items-center gap-1">
-        <input id="quickTestInput" type="text" placeholder="وەڵام بنووسە بۆ تاقیکردنەوە..." onkeydown="if(event.key==='Enter') submitQuickTest()" class="flex-1 bg-black/50 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
-        <button onclick="simulateSingleCorrect()" title="١ وەڵامی ڕاست" class="bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/50 text-emerald-200 px-2 py-1.5 rounded-xl text-[11px] font-black cursor-pointer shrink-0">
-          ⚡
-        </button>
-        <button onclick="simulate20Burst()" title="تاقیکردنەوەی ٢٠ بینەر پێکەوە" class="bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 text-amber-200 px-2 py-1.5 rounded-xl text-[11px] font-black cursor-pointer shrink-0">
-          🔥٢٠
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== END-OF-ROUND PODIUM & FULL LEADERBOARD MODAL ==================== -->
-    <div id="roundPodiumModal" class="hidden absolute inset-0 z-40 bg-[#060412]/97 backdrop-blur-xl flex flex-col justify-between p-4 text-center animate-pop">
-      <div>
-        <span class="bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[11px] font-black px-3 py-0.5 rounded-full">
-          🏁 کۆتایی گەڕ (<span id="podiumQuestionsCount">25</span> پرسیار)
-        </span>
-        <h2 class="text-xl font-black text-white mt-1.5">🎉 پیرۆزبایی لە براوەکان!</h2>
-      </div>
-
-      <div id="podiumTop3Stage" class="w-full flex items-end justify-center gap-2 my-1.5 px-1">
-        <!-- 2nd, 1st, 3rd Podium -->
-      </div>
-
-      <div class="flex-1 bg-white/5 border border-white/10 rounded-2xl p-2 my-1.5 flex flex-col overflow-hidden text-right">
-        <div class="text-[11px] font-black text-cyan-300 mb-1 px-1 flex justify-between">
-          <span>📋 ڕیزبەندی تەواوی یاریزانانی ئەم گەڕە</span>
-          <span id="podiumTotalPlayers" class="text-slate-400">0 یاریزان</span>
-        </div>
-        <div id="podiumFullList" class="flex-1 overflow-y-auto flex flex-col gap-1 pr-0.5">
-          <!-- All players ranked -->
-        </div>
-      </div>
-
-      <button onclick="startFreshRound()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-sm shadow-lg cursor-pointer transition">
-        🔄 گەڕی تازە بکەرەوە (<span id="podiumAutoRestartSec">12</span>s)
-      </button>
+        <div id="errorAlert" class="alert error"></div>
+        <div id="successAlert" class="alert success"></div>
     </div>
 
-    <!-- ==================== SLIDE-OVER CONTROL DRAWER (پانێڵ) ==================== -->
-    <div id="controlDrawer" class="hidden absolute inset-0 z-50 bg-[#070516]/97 backdrop-blur-xl p-4 flex flex-col gap-3 overflow-y-auto animate-pop">
-      <div class="flex items-center justify-between border-b border-white/15 pb-2">
-        <div>
-          <h2 class="text-base font-black text-white">⚙️ پانێڵی کۆنترۆڵ و تیکتۆک</h2>
-          <p class="text-[10px] text-slate-400">١ەم: ١٠خاڵ • ٢ەم: ٩خاڵ ... ١٠ تا ٢٠ەم: ١خاڵ</p>
+    <footer>
+        <h3 id="refTitle">👨‍⚖️ لیژنەی ناوبژیوانان</h3>
+        <div class="referees">
+            <span id="ref1">• ڕێکار یوسف</span>
+            <span id="ref2">• کاپتن چێس</span>
         </div>
-        <button onclick="toggleControlDrawer()" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">
-          داخستن ✕
-        </button>
-      </div>
+    </footer>
+</div>
 
-      <!-- 1. Round Length & New Round -->
-      <div class="bg-purple-950/50 border border-purple-400/30 rounded-2xl p-3">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-black text-amber-300">🏆 ڕێکخستنی گەڕ</span>
-          <button onclick="startFreshRound(); toggleControlDrawer();" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs cursor-pointer">
-            🔄 گەڕی تازە بکەرەوە
-          </button>
-        </div>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        <div class="flex items-center justify-between gap-1 text-xs mb-2">
-          <span class="text-slate-300">ژمارەی پرسیار:</span>
-          <div class="flex items-center gap-1">
-            <button onclick="setRoundLength(10)" class="r-len-btn bg-white/10 px-2 py-1 rounded-lg font-bold cursor-pointer">10</button>
-            <button onclick="setRoundLength(15)" class="r-len-btn bg-white/10 px-2 py-1 rounded-lg font-bold cursor-pointer">15</button>
-            <button onclick="setRoundLength(25)" class="r-len-btn bg-purple-600 text-white px-2 py-1 rounded-lg font-bold cursor-pointer">25</button>
-            <button onclick="setRoundLength(50)" class="r-len-btn bg-white/10 px-2 py-1 rounded-lg font-bold cursor-pointer">50</button>
-            <input id="customRoundLenInput" type="number" min="1" max="500" value="25" onchange="setRoundLength(this.value)" class="w-12 bg-black/50 border border-white/20 rounded-lg py-1 text-center font-bold text-cyan-300" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-1.5">
-          <button onclick="togglePause()" id="pauseBtn" class="bg-amber-500/20 border border-amber-400/40 text-amber-200 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
-            ⏸️ وەستاندن
-          </button>
-          <button onclick="skipQuestionManual()" class="bg-purple-500/20 border border-purple-400/40 text-purple-200 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
-            ⏭️ تێپەڕاندن
-          </button>
-          <select id="timerSecSelect" onchange="setQuestionSeconds(this.value)" class="bg-slate-900 border border-white/20 rounded-xl px-2 py-1.5 text-xs font-bold text-white">
-            <option value="10">١٠ چرکە</option>
-            <option value="15" selected>١٥ چرکە</option>
-            <option value="20">٢٠ چرکە</option>
-            <option value="30">٣٠ چرکە</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- 2. TikFinity WebSocket Connection -->
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-xs font-black text-pink-400">📡 بەستنەوە بە TikTok LIVE (TikFinity)</span>
-          <span id="wsStatusPill" class="text-[10px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full font-bold">پچڕاوە</span>
-        </div>
-        <div class="flex gap-1.5">
-          <input id="wsEndpointInput" type="text" value="ws://localhost:21213/" dir="ltr" class="flex-1 bg-black/50 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs font-mono text-cyan-200" />
-          <button id="wsActionBtn" onclick="toggleTikTokWS()" class="bg-pink-600 hover:bg-pink-500 text-white font-bold px-3 py-1.5 rounded-xl text-xs cursor-pointer">
-            پەیوەستکردن
-          </button>
-        </div>
-        <div id="wsConsoleLog" dir="ltr" class="mt-1.5 text-[10px] text-slate-400 font-mono bg-black/40 rounded-lg p-1.5 truncate">
-          Ready: ws://localhost:21213/
-        </div>
-      </div>
-
-      <!-- 3. 8 Categories Toggle -->
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-xs font-black text-amber-300">🗂️ بەشەکانی پرسیار (٨ بەش)</span>
-          <span id="drawerBankCount" class="text-[10px] text-emerald-300 font-bold">١٠٥٠+ پرسیار</span>
-        </div>
-        <div id="categoryTogglesGrid" class="grid grid-cols-2 gap-1.5 text-[11px]"></div>
-      </div>
-
-      <!-- 4. Custom Question Adder -->
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
-        <span class="text-xs font-black text-emerald-300 block mb-1.5">➕ زیادکردنی پرسیاری خۆت</span>
-        <input id="customQuestionInput" type="text" placeholder="دەقی پرسیار..." class="w-full bg-black/50 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-white mb-1.5" />
-        <div class="flex gap-1.5">
-          <input id="customAnswersInput" type="text" placeholder="وەڵامەکان بە کۆما (هەولێر, erbil)" class="flex-1 bg-black/50 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-white" />
-          <button onclick="saveCustomQuestion()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs cursor-pointer">
-            زیادکردن
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Non-blocking Toast -->
-    <div id="toastBanner" class="hidden absolute bottom-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 border border-cyan-400/50 text-white px-3.5 py-2 rounded-2xl shadow-xl text-xs font-bold whitespace-nowrap">
-      پەیام
-    </div>
-  </main>
-
-  <script>
-    /* ============================================================================
-       1. SYNTHESIZED WEB AUDIO SOUND EFFECTS
-       ============================================================================ */
-    const soundFX = {
-      ctx: null,
-      muted: false,
-      init() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) this.ctx = new AudioCtx();
-        }
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
-        }
-      },
-      tone(freq, type, duration, vol = 0.1, delay = 0) {
-        if (this.muted) return;
-        try {
-          this.init();
-          if (!this.ctx) return;
-          const now = this.ctx.currentTime + delay;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(vol, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + duration);
-        } catch (e) {}
-      },
-      tickUrgent() { this.tone(880, 'sine', 0.06, 0.06); },
-      correct(rank) {
-        const pitch = rank === 1 ? 660 : rank <= 3 ? 587 : 523;
-        this.tone(pitch, 'triangle', 0.14, 0.12, 0);
-        this.tone(pitch * 1.25, 'sine', 0.2, 0.12, 0.06);
-      },
-      roundOver() {
-        this.tone(440, 'triangle', 0.16, 0.1, 0);
-        this.tone(554, 'triangle', 0.22, 0.1, 0.1);
-      },
-      podium() {
-        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => this.tone(n, 'triangle', 0.3, 0.14, i * 0.11));
-      }
+    const firebaseConfig = {
+        apiKey: "AIzaSyACCL4vfHLVG8Ky_RobFmvrCvW4uigtzJk",
+        authDomain: "rekar-store.firebaseapp.com",
+        projectId: "rekar-store",
+        storageBucket: "rekar-store.firebasestorage.app",
+        messagingSenderId: "688008496041",
+        appId: "1:688008496041:web:0423656ffab7957f507ab8"
     };
 
-    /* ============================================================================
-       2. CONFETTI CELEBRATION
-       ============================================================================ */
-    function triggerConfetti() {
-      const canvas = document.getElementById('confettiCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      canvas.width = canvas.parentElement.clientWidth;
-      canvas.height = canvas.parentElement.clientHeight;
-      const colors = ['#00f3ff', '#ff007f', '#fbbf24', '#10b981', '#a855f7'];
-      const parts = Array.from({ length: 75 }, () => ({
-        x: canvas.width / 2,
-        y: canvas.height * 0.35,
-        vx: (Math.random() - 0.5) * 12,
-        vy: (Math.random() - 0.8) * 12,
-        size: Math.random() * 6 + 3,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        life: 85
-      }));
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-      function frame() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        let alive = false;
-        for (const p of parts) {
-          if (p.life > 0) {
-            alive = true;
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.32;
-            p.life--;
-            ctx.fillStyle = p.color;
-            ctx.fillRect(p.x, p.y, p.size, p.size);
-          }
+    let currentLang = 'ku';
+
+    const translations = {
+        ku: {
+            headerTitle: "🏆 تۆرنەمێنتی گەورەی شەترەنجی ئۆنلاین",
+            headerSub: "بەشداریبکە و لێهاتوویی خۆت بسەلمێنە بۆ بەدەستهێنانی خەڵاتی کاش و ئەندامێتی دیامۆند!",
+            prizesTitle: "💰 خەڵاتەکانی تۆرنەمێنت",
+            rank1: "🥇 پلەی یەکەم",
+            val1: "50,000 دینار",
+            rank2: "🥈 پلەی دووەم",
+            val2: "25,000 دینار",
+            rank3: "🏅 پلەی ٣ تا ٨",
+            val3: "Diamond (١ ساڵ)",
+            rulesTitle: "📜 مەرج و سیستەمی تۆرنەمێنت",
+            rulesHTML: `
+                <li><strong>مەرجی ئەکاونتی Chess.com:</strong> دەبێت تەمەنی ئەکاونتەکەت لە <strong>٣ مانگ کەمتر نەبێت</strong> و کەمترین یاری تێدا کرابێت <strong>١٠٠ یاری بێت</strong> (لە ١٠٠ یاری کەمتر قبوڵ ناکرێت).</li>
+                <li><strong>سیستەم و کاتی یارییەکان:</strong> یارییەکان لەسەر شێوازی <strong>سیستەمی سویسری (Swiss) ٩ ڕاوند</strong> دەبێت، بە کاتی <strong>بڵیتز ٣ خولەکی (3+0)</strong>.</li>
+                <li><strong>قۆناغی یەکلاکەرەوە (Top 8) و سکرین شەیر:</strong> باشترین <strong>٨ یاریزان (Top 8)</strong> سەردەکەون بۆ قۆناغی داهاتوو (بە شێوازی سویسری). لەم قۆناغەدا پێویستە هەموو یاریزانە سەرکەوتووەکان لەناو دیسکۆرد بن و <strong>شاشەکانیان (Share Screen)</strong> لەبەردەم ناوبژیوانان بکەنەوە؛ ڕەتکردنەوەی کردنەوەی شاشە بە مانای کشانەوەی ڕاستەوخۆ دێت لە تۆرنەمێنتەکە.</li>
+                <li><strong>قەدەغەبوونی غەش و دابەشکردنی خەڵات:</strong> خەڵاتەکان دوای <strong>٢٤ بۆ ٤٨ کاتژمێر</strong> دابەش دەکرێن تا پێداچوونەوە بۆ ئەکاونتەکان بکرێت. هەر یاریزانێک ڕاپۆرتی لەسەر بدرێت، لیژنەی ناوبژیوانان بە وردی پێداچوونەوە بە یارییەکانیدا دەکەن و لە کاتی سەلماندنی غەش دووردەخرێتەوە.</li>
+                <li><strong>ڕەوشتی وەرزشی و چاتکردن:</strong> چاتکردن یاخود قسەپێوتن و بێڕێزیکردن بە بەرامبەر، لە کاتی بوونی ڕاپۆرت و بەڵگە لەلایەن یاریزانانەوە، دەبێتە هۆی دەرکردنی ڕاستەوخۆی ئەو یاریزانە لە تۆرنەمێنتەکە.</li>
+            `,
+            formTitle: "📝 فۆڕمی ناوتۆمارکردن",
+            discordWarn: "⚠️ مەرجی سەرەکی بەشداریکردن",
+            discordDesc: "پێش پڕکردنەوەی فۆڕمەکە، پێویستە سەرەتا جۆینی سێرڤەری دیسکۆرد ببیت.",
+            discordBtn: "١. کلیک لێرە بکە بۆ جۆینکردنی دیسکۆرد",
+            discordCheckLabel: "بەڵێ، جۆینی سێرڤەری دیسکۆرد بووم",
+            lblName: "ناوی سیانی:",
+            phName: "نموونە: ئارام ئەحمەد محمود",
+            lblChess: "ناوی ئەکاونتی Chess.com (ئەو ئەکاونتەی یاری پێدەکەیت):",
+            phChess: "نموونە: MagnusCarlsen",
+            lblAge: "تەمەن:",
+            phAge: "نموونە: 22",
+            lblPhone: "ژمارە تەلەفۆن (واتسئەپ / تێلیگرام):",
+            lblDiscordUser: "ناوی ئەکاونتی دیسکۆردەکەت:",
+            phDiscordUser: "نموونە: aram_chess",
+            submitBtn: "تۆمارکردنی زانیارییەکان",
+            checkingBtn: "چاوەڕوان بە، خەریکی تۆمارکردنە...",
+            refTitle: "👨‍⚖️ لیژنەی ناوبژیوانان",
+            ref1: "• ڕێکار یوسف",
+            ref2: "• کاپتن چێس",
+            errDiscord: "تکایە سەرەتا جۆینی دیسکۆرد ببە و سەحەکە دابنێ!",
+            errDuplicate: "ئەم ئەکاونتەی Chess.com پێشتر تۆمارکراوە! ناکرێت دووجار ناو تۆمار بکرێت.",
+            errNotFound: "ئەم ناوی ئەکاونتە لە Chess.com بوونی نییە! تکایە دڵنیابەرەوە لە ڕاستی ناوەکە.",
+            errClosed: "ئەم ئەکاونتە لە Chess.com داخراوە یان Ban کراوە و ناتوانێت بەشداربێت.",
+            errAgeAcc: "ببورە! تەمەنی ئەکاونتەکەت لە ٣ مانگ کەمترە. بەپێی یاساکان ناتوانیت بەشداربیت.",
+            errGames: (g) => `ببورە! کۆی یارییەکانی ئەکاونتەکەت (${g} یارییە)، بەپێی یاساکان دەبێت لانیکەم ١٠٠ یاریت کردبێت.`,
+            errGeneral: "هەڵەیەک ڕوویدا لە کاتی تۆمارکردن، تکایە دووبارە هەوڵبدەرەوە.",
+            successMsg: (name, blitz, games) => `✅ پیرۆزە <strong>${name}</strong>! ناوەکەت بە سەرکەوتوویی تۆمارکرا.<br>ڕەیتینگی بڵیتز: ${blitz} | کۆی یارییەکان: ${games}`
+        },
+        ar: {
+            headerTitle: "🏆 بطولة الشطرنج الكبرى أونلاين",
+            headerSub: "شارك وأثبت مهاراتك للفوز بجوائز نقدية وعضويات دايموند!",
+            prizesTitle: "💰 جوائز البطولة",
+            rank1: "🥇 المركز الأول",
+            val1: "50,000 دينار عراقي",
+            rank2: "🥈 المركز الثاني",
+            val2: "25,000 دينار عراقي",
+            rank3: "🏅 المراكز من ٣ إلى ٨",
+            val3: "عضوية Diamond (سنة كاملة)",
+            rulesTitle: "📜 شروط ونظام البطولة",
+            rulesHTML: `
+                <li><strong>شرط حساب Chess.com:</strong> يجب أن لا يقل عمر حسابك عن <strong>٣ أشهر</strong> وأن يكون الحد الأدنى للمباريات فيه <strong>١٠٠ مباراة</strong> (لا يُقبل أي حساب أقل من ١٠٠ مباراة).</li>
+                <li><strong>نظام ووقت المباريات:</strong> تُلعب البطولة بنظام <strong>السويسري (Swiss) من ٩ جولات</strong>، وبوقت <strong>بليتز ٣ دقائق (3+0)</strong>.</li>
+                <li><strong>المرحلة النهائية (Top 8) ومشاركة الشاشة:</strong> يتأهل أفضل <strong>٨ لاعبين (Top 8)</strong> إلى المرحلة النهائية (بالنظام السويسري). في هذه المرحلة، <strong>يشترط على اللاعبين المتأهلين اللعب داخل الديسكورد مع فتح مشاركة الشاشة (Share Screen)</strong> أمام الحكام؛ وأي لاعب يرفض فتح الشاشة يُعتبر منسحباً من البطولة فوراً.</li>
+                <li><strong>مكافحة الغش وتوزيع الجوائز:</strong> تُوزع الجوائز بعد <strong>٢٤ إلى ٤٨ ساعة</strong> من انتهاء البطولة لغرض مراجعة الحسابات. أي لاعب يُقدم ضده بلاغ (Report)، ستقوم لجنة الحكام بمراجعة مبارياته بدقة ويُستبعد فوراً في حال ثبوت الغش.</li>
+                <li><strong>الروح الرياضية والدردشة:</strong> الدردشة أو التلفظ بأي إساءة ضد الخصم أثناء اللعب، في حال تقديم بلاغ وإثبات ذلك من قبل اللاعبين، يؤدي إلى استبعاد اللاعب المخالف من البطولة فوراً.</li>
+            `,
+            formTitle: "📝 استمارة التسجيل",
+            discordWarn: "⚠️ شرط أساسي للمشاركة",
+            discordDesc: "قبل ملء الاستمارة، يجب عليك أولاً الانضمام إلى سيرفر الديسكورد الخاص بالبطولة.",
+            discordBtn: "١. اضغط هنا للانضمام إلى الديسكورد",
+            discordCheckLabel: "نعم، لقد انضممت إلى سيرفر الديسكورد",
+            lblName: "الاسم الثلاثي:",
+            phName: "مثال: علي محمد جاسم",
+            lblChess: "اسم حسابك في Chess.com (الحساب الذي ستلعب به):",
+            phChess: "مثال: MagnusCarlsen",
+            lblAge: "العمر:",
+            phAge: "مثال: 22",
+            lblPhone: "رقم الهاتف (واتساب / تيليجرام):",
+            lblDiscordUser: "اسم حسابك في الديسكورد:",
+            phDiscordUser: "مثال: ali_chess",
+            submitBtn: "تسجيل المعلومات",
+            checkingBtn: "يرجى الانتظار، جاري التسجيل...",
+            refTitle: "👨‍⚖️ لجنة الحكام",
+            ref1: "• ريكار يوسف",
+            ref2: "• كابتن جيس",
+            errDiscord: "يرجى الانضمام إلى سيرفر الديسكورد أولاً وتفعيل علامة الصح!",
+            errDuplicate: "هذا الحساب مسجل مسبقاً في البطولة! لا يمكن التسجيل مرتين.",
+            errNotFound: "اسم الحساب هذا غير موجود في Chess.com! يرجى التأكد من كتابة الاسم بشكل صحيح.",
+            errClosed: "هذا الحساب مغلق أو محظور (Ban) في Chess.com ولا يمكنه المشاركة.",
+            errAgeAcc: "عذراً! عمر حسابك أقل من ٣ أشهر، وحسب القوانين لا يمكنك المشاركة.",
+            errGames: (g) => `عذراً! مجموع مباريات حسابك هو (${g} مباراة)، وحسب القوانين يجب أن يكون لديك ١٠٠ مباراة على الأقل.`,
+            errGeneral: "حدث خطأ أثناء التسجيل، يرجى المحاولة مرة أخرى.",
+            successMsg: (name, blitz, games) => `✅ مبروك <strong>${name}</strong>! تم تسجيل اسمك بنجاح.<br>تقييم البليتز: ${blitz} | مجموع المباريات: ${games}`
         }
-        if (alive) requestAnimationFrame(frame);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-      requestAnimationFrame(frame);
+    };
+
+    window.setLanguage = function(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+
+        document.getElementById('btnKu').classList.toggle('active', lang === 'ku');
+        document.getElementById('btnAr').classList.toggle('active', lang === 'ar');
+
+        document.getElementById('headerTitle').textContent = t.headerTitle;
+        document.getElementById('headerSub').textContent = t.headerSub;
+        document.getElementById('prizesTitle').textContent = t.prizesTitle;
+        document.getElementById('rank1').textContent = t.rank1;
+        document.getElementById('val1').textContent = t.val1;
+        document.getElementById('rank2').textContent = t.rank2;
+        document.getElementById('val2').textContent = t.val2;
+        document.getElementById('rank3').textContent = t.rank3;
+        document.getElementById('val3').textContent = t.val3;
+        document.getElementById('rulesTitle').textContent = t.rulesTitle;
+        document.getElementById('rulesList').innerHTML = t.rulesHTML;
+        document.getElementById('formTitle').textContent = t.formTitle;
+        document.getElementById('discordWarn').textContent = t.discordWarn;
+        document.getElementById('discordDesc').textContent = t.discordDesc;
+        document.getElementById('discordBtn').textContent = t.discordBtn;
+        document.getElementById('discordCheckLabel').textContent = t.discordCheckLabel;
+        document.getElementById('lblName').textContent = t.lblName;
+        document.getElementById('fullName').placeholder = t.phName;
+        document.getElementById('lblChess').textContent = t.lblChess;
+        document.getElementById('chessUsername').placeholder = t.phChess;
+        document.getElementById('lblAge').textContent = t.lblAge;
+        document.getElementById('age').placeholder = t.phAge;
+        document.getElementById('lblPhone').textContent = t.lblPhone;
+        document.getElementById('lblDiscordUser').textContent = t.lblDiscordUser;
+        document.getElementById('discordUser').placeholder = t.phDiscordUser;
+        document.getElementById('submitBtn').textContent = t.submitBtn;
+        document.getElementById('refTitle').textContent = t.refTitle;
+        document.getElementById('ref1').textContent = t.ref1;
+        document.getElementById('ref2').textContent = t.ref2;
+    };
+
+    let clickedDiscord = false;
+    const discordBtn = document.getElementById('discordBtn');
+    const verifyBox = document.getElementById('verifyBox');
+    const joinedCheckbox = document.getElementById('joinedDiscordCheckbox');
+    const formContainer = document.getElementById('formContainer');
+    const regForm = document.getElementById('registrationForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorAlert = document.getElementById('errorAlert');
+    const successAlert = document.getElementById('successAlert');
+
+    function showError(msg) {
+        errorAlert.textContent = msg;
+        errorAlert.style.display = 'block';
+        successAlert.style.display = 'none';
     }
 
-    /* ============================================================================
-       3. 1050+ BALANCED QUESTIONS DATABASE (8 CATEGORIES)
-       ============================================================================ */
-    const CATEGORIES = [
-      { id: 'flags',       label: '🌍 ئاڵای وڵاتان',           active: true },
-      { id: 'capitals',    label: '🏛️ پایتەختی وڵاتان',        active: true },
-      { id: 'brands',      label: '🏢 لۆگۆی بڕاندەکان',        active: true },
-      { id: 'players',     label: '⚽ یاریزانانی تۆپی پێ',      active: true },
-      { id: 'movies',      label: '🎬 فیلم و زنجیرەکان',        active: true },
-      { id: 'actors',      label: '🎭 ئەکتەرە جیهانییەکان',     active: true },
-      { id: 'artists',     label: '🎤 گۆرانیبێژ و هونەرمەندان', active: true },
-      { id: 'general',     label: '🧠 زانیاری گشتی و مێژوو',   active: true }
-    ];
-
-    const COUNTRIES_195 = [
-      ['iq', ['عێراق', 'عراق', 'iraq'], ['بەغدا', 'بغداد', 'baghdad']],
-      ['tr', ['تورکیا', 'تركيا', 'turkey', 'turkiye'], ['ئەنقەرە', 'انقرة', 'ankara']],
-      ['ir', ['ئێران', 'ايران', 'iran'], ['تاران', 'طهران', 'tehran']],
-      ['sy', ['سوریا', 'سوريا', 'syria'], ['دیمەشق', 'دمشق', 'damascus']],
-      ['sa', ['سعودیە', 'سعودية', 'saudi arabia', 'saudi'], ['ڕیاز', 'رياض', 'riyadh']],
-      ['ae', ['ئیمارات', 'امارات', 'uae', 'emirates'], ['ئەبوزەبی', 'ابوظبي', 'abu dhabi']],
-      ['qa', ['قەتەر', 'قطر', 'qatar'], ['دەوحە', 'دوحة', 'doha']],
-      ['kw', ['کوەیت', 'كويت', 'kuwait'], ['کوەیت', 'كويت', 'kuwait', 'kuwait city']],
-      ['bh', ['بەحرەین', 'بحرين', 'bahrain'], ['مەنامە', 'منامة', 'manama']],
-      ['om', ['عومان', 'عمان', 'oman'], ['مەسقەت', 'مسقط', 'muscat']],
-      ['ye', ['یەمەن', 'يمن', 'yemen'], ['سەنعا', 'صنعاء', 'sanaa']],
-      ['jo', ['ئوردن', 'اردن', 'jordan'], ['عەممان', 'عمان', 'amman']],
-      ['lb', ['لوبنان', 'لبنان', 'lebanon'], ['بەیروت', 'بيروت', 'beirut']],
-      ['ps', ['فەلەستین', 'فلسطين', 'palestine'], ['قودس', 'قدس', 'ئۆرشەلیم', 'jerusalem', 'ramallah']],
-      ['eg', ['میسر', 'مصر', 'egypt'], ['قاهیرە', 'قاهرة', 'cairo']],
-      ['sd', ['سودان', 'sudan'], ['خەرتوم', 'خرطوم', 'khartoum']],
-      ['ly', ['لیبیا', 'ليبيا', 'libya'], ['تەرابلوس', 'طرابلس', 'tripoli']],
-      ['tn', ['تونس', 'tunisia'], ['تونس', 'tunis']],
-      ['dz', ['جەزائیر', 'جزائر', 'algeria'], ['جەزائیر', 'جزائر', 'algiers']],
-      ['ma', ['مەغریب', 'مغرب', 'morocco'], ['ڕیبات', 'رباط', 'rabat']],
-      ['mr', ['مۆریتانیا', 'موريتانيا', 'mauritania'], ['نواکشۆت', 'نواكشوط', 'nouakchott']],
-      ['so', ['سۆماڵ', 'صومال', 'somalia'], ['مۆگادیشۆ', 'مقديشو', 'mogadishu']],
-      ['dj', ['جیبۆتی', 'جيبوتي', 'djibouti'], ['جیبۆتی', 'djibouti']],
-      ['km', ['دوورگەکانی قەمەر', 'جزر القمر', 'comoros'], ['مۆرۆنی', 'moroni']],
-      ['br', ['بەرازیل', 'برازيل', 'brazil'], ['برازیلیا', 'برازيليا', 'brasilia']],
-      ['ar', ['ئەرجەنتین', 'ارجنتين', 'argentina'], ['بوینس ئایرس', 'بوينس آيرس', 'buenos aires']],
-      ['de', ['ئەڵمانیا', 'المانيا', 'germany'], ['بەرلین', 'برلين', 'berlin']],
-      ['fr', ['فەڕەنسا', 'فرنسا', 'france'], ['پاریس', 'باريس', 'paris']],
-      ['gb', ['بەریتانیا', 'بريطانيا', 'uk', 'england', 'ئینگلتەرا'], ['لەندەن', 'لندن', 'london']],
-      ['es', ['ئیسپانیا', 'اسبانيا', 'spain'], ['مەدرید', 'مدريد', 'madrid']],
-      ['it', ['ئیتاڵیا', 'ايطاليا', 'italy'], ['ڕۆما', 'روما', 'rome']],
-      ['pt', ['پورتوگال', 'برتغال', 'portugal'], ['لیشبۆنە', 'لشبونة', 'lisbon']],
-      ['nl', ['هۆڵەندا', 'هولندا', 'netherlands', 'holland'], ['ئەمستردام', 'امستردام', 'amsterdam']],
-      ['be', ['بەلجیکا', 'بلجيكا', 'belgium'], ['برۆکسل', 'بروكسل', 'brussels']],
-      ['ch', ['سویسرا', 'سويسرا', 'switzerland'], ['بێرن', 'برن', 'bern']],
-      ['at', ['نەمسا', 'نمسا', 'austria'], ['ڤیەننا', 'فيينا', 'vienna']],
-      ['se', ['سوید', 'سويد', 'sweden'], ['ستۆکهۆڵم', 'ستوكهولم', 'stockholm']],
-      ['no', ['نەرویج', 'نرويج', 'norway'], ['ئۆسلۆ', 'اوسلو', 'oslo']],
-      ['dk', ['دانیمارک', 'دنمارك', 'denmark'], ['کۆپنهاگن', 'كوبنهاغن', 'copenhagen']],
-      ['fi', ['فینلەندا', 'فنلندا', 'finland'], ['هێلسنکی', 'هلسنكي', 'helsinki']],
-      ['is', ['ئایسلەندا', 'ايسلندا', 'iceland'], ['ڕیکیاڤیک', 'ريكيافيك', 'reykjavik']],
-      ['ie', ['ئێرلەندا', 'ايرلندا', 'ireland'], ['دەبڵن', 'دبلن', 'dublin']],
-      ['pl', ['پۆڵەندا', 'بولندا', 'poland'], ['وارشۆ', 'وارسو', 'warsaw']],
-      ['ua', ['ئۆکرانیا', 'اوكرانيا', 'ukraine'], ['کیێڤ', 'كييف', 'kyiv', 'kiev']],
-      ['ru', ['ڕووسیا', 'روسيا', 'russia'], ['مۆسکۆ', 'موسكو', 'moscow']],
-      ['gr', ['یۆنان', 'يونان', 'greece'], ['ئەسینا', 'اثينا', 'athens']],
-      ['hr', ['کرواتیا', 'كرواتيا', 'croatia'], ['زاگرێب', 'زغرب', 'zagreb']],
-      ['rs', ['سڕبیا', 'صربيا', 'serbia'], ['بەلگراد', 'بلغراد', 'belgrade']],
-      ['ba', ['بۆسنە', 'بوسنة', 'bosnia'], ['سارایێڤۆ', 'سراييفو', 'sarajevo']],
-      ['al', ['ئەلبانیا', 'البانيا', 'albania'], ['تیرانا', 'تيرانا', 'tirana']],
-      ['xk', ['کۆسۆڤۆ', 'كوسوفو', 'kosovo'], ['پریشتینا', 'بريشتينا', 'pristina']],
-      ['mk', ['مەکدۆنیا', 'مقدونيا', 'north macedonia', 'macedonia'], ['سکۆپیە', 'سكوبيه', 'skopje']],
-      ['bg', ['بولگاریا', 'بلغاريا', 'bulgaria'], ['سۆفیا', 'صوفيا', 'sofia']],
-      ['ro', ['ڕۆمانیا', 'رومانيا', 'romania'], ['بوخارست', 'بوخارست', 'bucharest']],
-      ['hu', ['هەنگاریا', 'مجر', 'هنغاريا', 'hungary'], ['بوداپێست', 'بودابست', 'budapest']],
-      ['cz', ['چیک', 'تشيك', 'czechia', 'czech republic'], ['پراگ', 'براغ', 'prague']],
-      ['sk', ['سلۆڤاکیا', 'سلوفاكيا', 'slovakia'], ['براتیسلاڤا', 'براتيسلافا', 'bratislava']],
-      ['si', ['سلۆڤینیا', 'سلوفينيا', 'slovenia'], ['لیوبلیانا', 'ليوبليانا', 'ljubljana']],
-      ['ee', ['ئیستۆنیا', 'استونيا', 'estonia'], ['تالین', 'تالين', 'tallinn']],
-      ['lv', ['لاتڤیا', 'لاتفيا', 'latvia'], ['ڕیگا', 'ريغا', 'riga']],
-      ['lt', ['لیتوانیا', 'ليتوانيا', 'lithuania'], ['ڤیلنیوس', 'فيلنيوس', 'vilnius']],
-      ['by', ['بێلاڕووس', 'بيلاروسيا', 'belarus'], ['مینسک', 'مينسك', 'minsk']],
-      ['md', ['مۆڵدۆڤا', 'مولدوفا', 'moldova'], ['کیشیناو', 'كيشيناو', 'chisinau']],
-      ['ge', ['جۆرجیا', 'جورجيا', 'georgia'], ['تبلیسی', 'تبليسي', 'tbilisi']],
-      ['am', ['ئەرمینیا', 'ارمينيا', 'armenia'], ['یەریڤان', 'يريفان', 'yerevan']],
-      ['az', ['ئازەربایجان', 'اذربيجان', 'azerbaijan'], ['باکۆ', 'باكو', 'baku']],
-      ['kz', ['کازاخستان', 'كازاخستان', 'kazakhstan'], ['ئاستانا', 'استانا', 'astana']],
-      ['uz', ['ئۆزبەکستان', 'اوزبكستان', 'uzbekistan'], ['تاشکەند', 'طشقند', 'tashkent']],
-      ['tm', ['تورکمانستان', 'تركمانستان', 'turkmenistan'], ['عەشق ئاباد', 'عشق اباد', 'ashgabat']],
-      ['tj', ['تاجیکستان', 'طاجيكستان', 'tajikistan'], ['دوشەنبە', 'دوشنبه', 'dushanbe']],
-      ['kg', ['قیرغیزستان', 'قيرغيزستان', 'kyrgyzstan'], ['بیشکێک', 'بشكيك', 'bishkek']],
-      ['af', ['ئەفغانستان', 'افغانستان', 'afghanistan'], ['کابول', 'كابول', 'kabul']],
-      ['pk', ['پاکستان', 'باكستان', 'pakistan'], ['ئیسلام ئاباد', 'اسلام اباد', 'islamabad']],
-      ['in', ['هیندستان', 'هند', 'india'], ['نیودەلهی', 'نيودلهي', 'new delhi', 'delhi']],
-      ['bd', ['بەنگلادیش', 'بنغلاديش', 'bangladesh'], ['داکا', 'دكا', 'dhaka']],
-      ['lk', ['سریلانکا', 'سريلانكا', 'sri lanka'], ['کۆڵۆمبۆ', 'كولومبو', 'colombo']],
-      ['np', ['نیپاڵ', 'نيبال', 'nepal'], ['کاتماندۆ', 'كاتماندو', 'kathmandu']],
-      ['bt', ['بوتان', 'بوتان', 'bhutan'], ['تیمفو', 'تيمفو', 'thimphu']],
-      ['mv', ['ماڵدیڤ', 'مالديف', 'maldives'], ['مالێ', 'ماليه', 'male']],
-      ['cn', ['چین', 'صين', 'china'], ['پەکین', 'بكين', 'beijing']],
-      ['jp', ['ژاپۆن', 'يابان', 'japan'], ['تۆکیۆ', 'طوكيو', 'tokyo']],
-      ['kr', ['کۆریای باشوور', 'كوريا الجنوبية', 'كوريا', 'south korea', 'korea'], ['سیئۆل', 'سيول', 'seoul']],
-      ['kp', ['کۆریای باکوور', 'كوريا الشمالية', 'north korea'], ['پیۆنگیانگ', 'بيونغ يانغ', 'pyongyang']],
-      ['mn', ['مەنگۆلیا', 'منغوليا', 'mongolia'], ['ئۆلان باتۆر', 'اولان باتور', 'ulaanbaatar']],
-      ['tw', ['تایوان', 'تايوان', 'taiwan'], ['تایپێ', 'تايبيه', 'taipei']],
-      ['vn', ['ڤێتنام', 'فيتنام', 'vietnam'], ['هانۆی', 'هانوي', 'hanoi']],
-      ['th', ['تایلەند', 'تايلاند', 'thailand'], ['بانکۆک', 'بانكوك', 'bangkok']],
-      ['my', ['مالیزیا', 'ماليزيا', 'malaysia'], ['کوالالامپور', 'كوالالمبور', 'kuala lumpur']],
-      ['sg', ['سەنگافورە', 'سنغافورة', 'singapore'], ['سەنگافورە', 'singapore']],
-      ['id', ['ئیندۆنیزیا', 'اندونيسيا', 'indonesia'], ['جاکارتا', 'جاكرتا', 'jakarta']],
-      ['ph', ['فلیپین', 'فلبين', 'philippines'], ['مانیلا', 'مانيلا', 'manila']],
-      ['kh', ['کەمبۆدیا', 'كمبوديا', 'cambodia'], ['پنۆم پێن', 'بنوم بنه', 'phnom penh']],
-      ['la', ['لاوس', 'لاوس', 'laos'], ['ڤیەنتیان', 'فيينتيان', 'vientiane']],
-      ['mm', ['میانمار', 'ميانمار', 'myanmar'], ['نایپیداو', 'نايبيداو', 'naypyidaw']],
-      ['bn', ['برونای', 'بروناي', 'brunei'], ['بەندەر سێری بێگاوان', 'بندر سري بكاوان', 'bandar seri begawan']],
-      ['us', ['ئەمریکا', 'امريكا', 'usa', 'america'], ['واشنتن', 'واشنطن', 'washington', 'washington dc']],
-      ['ca', ['کەنەدا', 'كندا', 'canada'], ['ئۆتاوا', 'اوتاوا', 'ottawa']],
-      ['mx', ['مەکسیک', 'مكسيك', 'mexico'], ['مەکسیکۆ سیتی', 'مكسيكو سيتي', 'mexico city']],
-      ['cu', ['کوبا', 'كوبا', 'cuba'], ['هاڤانا', 'هافانا', 'havana']],
-      ['jm', ['جامایکا', 'جامايكا', 'jamaica'], ['کینگستن', 'كينغستون', 'kingston']],
-      ['ht', ['هایتی', 'هايتي', 'haiti'], ['پۆرت ئۆ پرینس', 'بورت او برانس', 'port au prince']],
-      ['do', ['دۆمینیکان', 'دومينيكان', 'dominican republic'], ['سانتۆ دۆمینگۆ', 'سانتو دومينغو', 'santo domingo']],
-      ['cr', ['کۆستاریکا', 'كوستاريكا', 'costa rica'], ['سان خۆسێ', 'سان خوسيه', 'san jose']],
-      ['pa', ['پەنەما', 'بنما', 'panama'], ['پەنەما سیتی', 'بنما', 'panama city']],
-      ['gt', ['گواتیمالا', 'غواتيمالا', 'guatemala'], ['گواتیمالا سیتی', 'غواتيمالا', 'guatemala city']],
-      ['hn', ['هۆندوراس', 'هندوراس', 'honduras'], ['تێگوسیگالپا', 'تيغوسيغالبا', 'tegucigalpa']],
-      ['sv', ['سلڤادۆر', 'سلفادور', 'el salvador'], ['سان سلڤادۆر', 'سان سلفادور', 'san salvador']],
-      ['ni', ['نیکاراگوا', 'نيكاراغوا', 'nicaragua'], ['ماناگوا', 'ماناغوا', 'managua']],
-      ['co', ['کۆڵۆمبیا', 'كولومبيا', 'colombia'], ['بۆگۆتا', 'بوغوتا', 'bogota']],
-      ['ve', ['ڤەنزوێلا', 'فنزويلا', 'venezuela'], ['کاراکاس', 'كاراكاس', 'caracas']],
-      ['pe', ['پیرۆ', 'بيرو', 'peru'], ['لیما', 'ليما', 'lima']],
-      ['cl', ['چیلی', 'تشيلي', 'chile'], ['سانتیاگۆ', 'سانتياغو', 'santiago']],
-      ['ec', ['ئیکوادۆر', 'اكوادور', 'ecuador'], ['کیتۆ', 'كيتو', 'quito']],
-      ['bo', ['بۆلیڤیا', 'بوليفيا', 'bolivia'], ['لاپاز', 'لاباز', 'سوکرێ', 'la paz', 'sucre']],
-      ['py', ['پاراگوای', 'باراغواي', 'paraguay'], ['ئەسونسیۆن', 'اسونسيون', 'asuncion']],
-      ['uy', ['ئۆرۆگوای', 'اوروغواي', 'uruguay'], ['مۆنتیڤیدیۆ', 'مونتيفيديو', 'montevideo']],
-      ['au', ['ئوسترالیا', 'استراليا', 'australia'], ['کانبێرا', 'كانبرا', 'canberra']],
-      ['nz', ['نیوزیلەندا', 'نيوزيلندا', 'new zealand'], ['وێلینگتۆن', 'ويلينغتون', 'wellington']],
-      ['fj', ['فیجی', 'فيجي', 'fiji'], ['سۆڤا', 'سوفا', 'suva']],
-      ['pg', ['پاپوا گینێی نوێ', 'بابوا غينيا الجديدة', 'papua new guinea'], ['پۆرت مۆرسبی', 'بورت مورسبي', 'port moresby']],
-      ['za', ['ئەفریقای باشوور', 'جنوب افريقيا', 'south africa'], ['پریتۆریا', 'بريتوريا', 'کەیپ تاون', 'pretoria', 'cape town']],
-      ['ng', ['نێجیریا', 'نيجيريا', 'nigeria'], ['ئەبوجا', 'ابوجا', 'abuja']],
-      ['gh', ['گانا', 'غانا', 'ghana'], ['ئاکرا', 'اكرا', 'accra']],
-      ['sn', ['سەنیگال', 'السنغال', 'senegal'], ['داکار', 'داكار', 'dakar']],
-      ['ci', ['کۆتدیڤوار', 'ساحل العاج', 'ivory coast'], ['یاموسوکرو', 'ياموسوكرو', 'yamoussoukro']],
-      ['cm', ['کامیرۆن', 'كاميرون', 'cameroon'], ['یاوندێ', 'ياوندي', 'yaounde']],
-      ['ke', ['کینیا', 'كينيا', 'kenya'], ['نایرۆبی', 'نيروبي', 'nairobi']],
-      ['et', ['ئەسیوپیا', 'اثيوبيا', 'ethiopia'], ['ئەدیس ئەبابا', 'اديس ابابا', 'addis ababa']],
-      ['tz', ['تانزانیا', 'تنزانيا', 'tanzania'], ['دۆدۆما', 'دودوما', 'dodoma']],
-      ['ug', ['ئۆگەندا', 'اوغندا', 'uganda'], ['کامپالا', 'كمبالا', 'kampala']],
-      ['rw', ['ڕواندا', 'رواندا', 'rwanda'], ['کیگالی', 'كيغالي', 'kigali']],
-      ['cd', ['کۆنگۆ', 'كونغو', 'congo'], ['کینشاسا', 'كينشاسا', 'kinshasa']],
-      ['ao', ['ئەنگۆلا', 'انغولا', 'angola'], ['لواندا', 'لواندا', 'luanda']],
-      ['zm', ['زامبیا', 'زامبيا', 'zambia'], ['لوساکا', 'لوساكا', 'lusaka']],
-      ['zw', ['زیمبابۆی', 'زيمبابوي', 'zimbabwe'], ['هارارێ', 'هراري', 'harare']],
-      ['mz', ['مۆزەمبیق', 'موزمبيق', 'mozambique'], ['ماپوتۆ', 'مابوتو', 'maputo']],
-      ['mg', ['ماداگاسکار', 'مدغشقر', 'madagascar'], ['ئەنتاناناریڤۆ', 'انتاناناريفو', 'antananarivo']],
-      ['ml', ['مالی', 'مالي', 'mali'], ['باماکۆ', 'باماكو', 'bamako']],
-      ['bf', ['بورکینافاسۆ', 'بوركينا فاسو', 'burkina faso'], ['واگادوگو', 'واغادوغو', 'ouagadougou']],
-      ['ne', ['نیجەر', 'نيجر', 'niger'], ['نیامێ', 'نيامي', 'niamey']],
-      ['td', ['چاد', 'تشاد', 'chad'], ['ئەنجامێنا', 'انجمينا', 'ndjamena']],
-      ['gn', ['گینێ', 'غينيا', 'guinea'], ['کۆناکری', 'كوناكري', 'conakry']],
-      ['tg', ['تۆگۆ', 'توغو', 'togo'], ['لۆمێ', 'لومي', 'lome']],
-      ['bj', ['بێنین', 'بنين', 'benin'], ['پۆرتۆ نۆڤۆ', 'بورتو نوفو', 'porto novo']],
-      ['ga', ['گابۆن', 'غابون', 'gabon'], ['لیبرڤیل', 'ليبرفيل', 'libreville']],
-      ['na', ['نامیبیا', 'ناميبيا', 'namibia'], ['ویندهۆک', 'ويندهوك', 'windhoek']],
-      ['bw', ['بۆتسوانا', 'بوتسوانا', 'botswana'], ['گابۆرۆن', 'غابورون', 'gaborone']],
-      ['mu', ['مۆریس', 'موريشيوس', 'mauritius'], ['پۆرت لویس', 'بورت لويس', 'port louis']],
-      ['sc', ['سیشێل', 'سيشل', 'seychelles'], ['ڤیکتۆریا', 'فيكتوريا', 'victoria']],
-      ['cv', ['کەیپ ڤێرد', 'الرأس الاخضر', 'cape verde'], ['پرایا', 'برايا', 'praia']],
-      ['gm', ['گامبیا', 'غامبيا', 'gambia'], ['بانجول', 'بانجول', 'banjul']],
-      ['sl', ['سیەرالیۆن', 'سيراليون', 'sierra leone'], ['فریتاون', 'فريتاون', 'freetown']],
-      ['lr', ['لیبیریا', 'ليبيريا', 'liberia'], ['مۆنرۆڤیا', 'مونروفيا', 'monrovia']],
-      ['er', ['ئەریتریا', 'اريتريا', 'eritrea'], ['ئەسمەرا', 'اسمرة', 'asmara']],
-      ['ss', ['باشووری سودان', 'جنوب السودان', 'south sudan'], ['جوبا', 'جوبا', 'juba']],
-      ['cf', ['ئەفریقای ناوەڕاست', 'افريقيا الوسطى', 'central african republic'], ['بانگی', 'بانغي', 'bangui']],
-      ['gq', ['گینێی ئیستوایی', 'غينيا الاستوائية', 'equatorial guinea'], ['مالابۆ', 'مالابو', 'malabo']],
-      ['gw', ['گینێ بیساو', 'غينيا بيساو', 'guinea bissau'], ['بیساو', 'بيساو', 'bissau']],
-      ['bi', ['بوروندی', 'بوروندي', 'burundi'], ['گیتێگا', 'غيتيغا', 'gitega']],
-      ['mw', ['مالاوی', 'مالاوي', 'malawi'], ['لیلۆنگوێ', 'ليلونغوي', 'lilongwe']],
-      ['ls', ['لیسۆتۆ', 'ليسوتو', 'lesotho'], ['ماسێرو', 'ماسيرو', 'maseru']],
-      ['sz', ['ئیسواتینی', 'اسواتيني', 'eswatini'], ['مبابانێ', 'مبابان', 'mbabane']],
-      ['cy', ['قوبرس', 'قبرص', 'cyprus'], ['نیکۆسیا', 'نيقوسيا', 'nicosia']],
-      ['mt', ['ماڵتا', 'مالطا', 'malta'], ['ڤالێتا', 'فاليتا', 'valletta']],
-      ['lu', ['لۆکسمبۆرگ', 'لوكسمبورغ', 'luxembourg'], ['لۆکسمبۆرگ', 'luxembourg']],
-      ['mc', ['مۆناکۆ', 'موناكو', 'monaco'], ['مۆناکۆ', 'monaco']],
-      ['ad', ['ئەندۆرا', 'اندورا', 'andorra'], ['ئەندۆرا لا ڤێلا', 'andorra la vella']],
-      ['li', ['لیختنشتاین', 'ليختنشتاين', 'liechtenstein'], ['ڤادوز', 'فادوز', 'vaduz']],
-      ['sm', ['سان مارینۆ', 'سان مارينو', 'san marino'], ['سان مارینۆ', 'san marino']],
-      ['va', ['ڤاتیکان', 'فاتيكان', 'vatican'], ['ڤاتیکان', 'vatican city', 'vatican']],
-      ['me', ['مۆنتینیگرۆ', 'الجبل الاسود', 'montenegro'], ['پۆدگۆریسا', 'بودغوريتسا', 'podgorica']],
-      ['tt', ['ترینیداد', 'ترينيداد', 'trinidad'], ['پۆرت ئۆف سپەین', 'port of spain']],
-      ['bs', ['باهاماس', 'بهاماس', 'bahamas'], ['ناسۆ', 'ناساو', 'nassau']],
-      ['bb', ['باربادۆس', 'باربادوس', 'barbados'], ['بریجتاون', 'بريدجتاون', 'bridgetown']],
-      ['bz', ['بێلیز', 'بليز', 'belize'], ['بێلمۆپان', 'بلموبان', 'belmopan']],
-      ['gy', ['گایانا', 'غيانا', 'guyana'], ['جۆرج تاون', 'جورج تاون', 'georgetown']],
-      ['sr', ['سورینام', 'سورينام', 'suriname'], ['پاراماریبۆ', 'باراماريبو', 'paramaribo']],
-      ['tl', ['تیمۆری ڕۆژهەڵات', 'تيمور الشرقية', 'timor leste'], ['دیلی', 'ديلي', 'dili']],
-      ['ws', ['ساموا', 'ساموا', 'samoa'], ['ئاپیا', 'ابيا', 'apia']],
-      ['to', ['تۆنگا', 'تونغا', 'tonga'], ['نوکوالۆفا', 'نوكوالوفا', 'nukualofa']],
-      ['vu', ['ڤانواتۆ', 'فانواتو', 'vanuatu'], ['پۆرت ڤیلا', 'بورت فيلا', 'port vila']],
-      ['sb', ['دوورگەکانی سلێمان', 'جزر سليمان', 'solomon islands'], ['هۆنیارا', 'هونيارا', 'honiara']],
-      ['ki', ['کیریباتی', 'كيريباتي', 'kiribati'], ['تاراوا', 'تاراوا', 'tarawa']],
-      ['fm', ['مایکرۆنیزیا', 'ميكرونيزيا', 'micronesia'], ['پالیکیر', 'باليكير', 'palikir']],
-      ['mh', ['دوورگەکانی مارشاڵ', 'جزر مارشال', 'marshall islands'], ['ماجورۆ', 'ماجورو', 'majuro']],
-      ['pw', ['پالاو', 'بالاو', 'palau'], ['نگێرولمود', 'نغيرولمود', 'ngerulmud']],
-      ['nr', ['ناورۆ', 'ناورو', 'nauru'], ['یارێن', 'يارين', 'yaren']],
-      ['tv', ['تۆڤالۆ', 'توفالو', 'tuvalu'], ['فونافوتی', 'فونافوتي', 'funafuti']]
-    ];
-
-    const BRANDS_120 = [
-      ['starbucks', ['ستاربەکس', 'ستاربكس', 'starbucks']],
-      ['rolex', ['ڕۆلێکس', 'رولكس', 'rolex']],
-      ['apple', ['ئەپڵ', 'ابل', 'apple']],
-      ['nike', ['نایک', 'نايكي', 'nike']],
-      ['adidas', ['ئەدیداس', 'اديداس', 'adidas']],
-      ['puma', ['پوما', 'بوما', 'puma']],
-      ['underarmour', ['ئەندەر ئارمەر', 'اندر ارمر', 'under armour', 'underarmour']],
-      ['jordan', ['جۆردن', 'جوردن', 'jordan', 'air jordan']],
-      ['mercedes', ['مێرسیدس', 'مرسيدس', 'mercedes', 'mercedes benz']],
-      ['bmw', ['بی ئێم دەبلیو', 'بي ام دبليو', 'bmw']],
-      ['audi', ['ئاودی', 'اودي', 'audi']],
-      ['volkswagen', ['ڤۆڵکسواگن', 'فولكس فاجن', 'volkswagen', 'vw']],
-      ['porsche', ['پۆرش', 'بورش', 'porsche']],
-      ['ferrari', ['فێراری', 'فيراري', 'ferrari']],
-      ['lamborghini', ['لامبۆرگینی', 'لامبورغيني', 'lamborghini']],
-      ['tesla', ['تێسلا', 'تسلا', 'tesla']],
-      ['toyota', ['تۆیۆتا', 'تويوتا', 'toyota']],
-      ['honda', ['هۆندا', 'هوندا', 'honda']],
-      ['hyundai', ['هیۆندای', 'هيونداي', 'hyundai']],
-      ['kia', ['کیا', 'كيا', 'kia']],
-      ['nissan', ['نیسان', 'نيسان', 'nissan']],
-      ['mazda', ['مازدا', 'mazda']],
-      ['subaru', ['سوبارۆ', 'سوبارو', 'subaru']],
-      ['mitsubishi', ['میتسوبیشی', 'ميتسوبيشي', 'mitsubishi']],
-      ['suzuki', ['سوزوکی', 'سوزوكي', 'suzuki']],
-      ['volvo', ['ڤۆڵڤۆ', 'فولفو', 'volvo']],
-      ['peugeot', ['پێژۆ', 'بيجو', 'peugeot']],
-      ['renault', ['ڕینۆ', 'رينو', 'renault']],
-      ['citroen', ['سیترۆین', 'ستروين', 'citroen']],
-      ['opel', ['ئۆپڵ', 'اوبل', 'opel']],
-      ['ford', ['فۆرد', 'فورد', 'ford']],
-      ['chevrolet', ['شۆفرلێت', 'شيفروليه', 'chevrolet']],
-      ['jeep', ['جیپ', 'جيب', 'jeep']],
-      ['landrover', ['لاند ڕۆڤەر', 'لاند روفر', 'land rover', 'landrover']],
-      ['jaguar', ['جاگوار', 'جاكوار', 'jaguar']],
-      ['bentley', ['بێنتلی', 'بنتلي', 'bentley']],
-      ['rollsroyce', ['ڕۆڵز ڕۆیس', 'رولز رويس', 'rolls royce', 'rollsroyce']],
-      ['maserati', ['مازێراتی', 'مازيراتي', 'maserati']],
-      ['alfaromeo', ['ئەلفا ڕۆمیۆ', 'الفا روميو', 'alfa romeo']],
-      ['bugatti', ['بوگاتی', 'بوغاتي', 'bugatti']],
-      ['mcdonalds', ['ماکدۆناڵدز', 'ماكدونالدز', 'mcdonalds']],
-      ['burgerking', ['بەرگەر کینگ', 'برجر كنج', 'burger king', 'burgerking']],
-      ['kfc', ['کەی ئێف سی', 'كنتاكي', 'kfc']],
-      ['pizzahut', ['پیتزا هەت', 'بيتزا هت', 'pizza hut', 'pizzahut']],
-      ['dominos', ['دۆمینۆز', 'دومينوز', 'dominos']],
-      ['subway', ['سەبوەی', 'صب واي', 'subway']],
-      ['tacobell', ['تاکۆ بێڵ', 'تاكو بيل', 'taco bell']],
-      ['pepsi', ['پێپسی', 'بيبسي', 'pepsi']],
-      ['cocacola', ['کۆکاکۆلا', 'كوكاكولا', 'coca cola', 'cocacola']],
-      ['redbull', ['ڕێد بوڵ', 'ريد بول', 'red bull', 'redbull']],
-      ['monster', ['مۆنستەر', 'مونستر', 'monster']],
-      ['pringles', ['پرینگڵز', 'برينجلز', 'pringles']],
-      ['nestle', ['نێستلە', 'نستله', 'nestle']],
-      ['youtube', ['یوتیوب', 'يوتيوب', 'youtube']],
-      ['instagram', ['ئینستاگرام', 'انستقرام', 'instagram']],
-      ['tiktok', ['تیکتۆک', 'تيك توك', 'tiktok']],
-      ['snapchat', ['سناپچات', 'سناب شات', 'snapchat']],
-      ['whatsapp', ['واتسئەپ', 'واتساب', 'whatsapp']],
-      ['telegram', ['تێلێگرام', 'تيليجرام', 'telegram']],
-      ['facebook', ['فەیسبووک', 'فيسبوك', 'facebook']],
-      ['messenger', ['مەسنجەر', 'ماسنجر', 'messenger']],
-      ['x', ['ئێکس', 'تويتەر', 'twitter', 'x']],
-      ['discord', ['دیسکۆرد', 'ديسكورد', 'discord']],
-      ['twitch', ['تویچ', 'تويتش', 'twitch']],
-      ['reddit', ['ڕێدیت', 'ريديت', 'reddit']],
-      ['pinterest', ['پینتەرێست', 'بينتريست', 'pinterest']],
-      ['linkedin', ['لینکدئین', 'لينكد ان', 'linkedin']],
-      ['spotify', ['سپۆتیفای', 'سبوتيفاي', 'spotify']],
-      ['netflix', ['نێتفلیکس', 'نتفليكس', 'netflix']],
-      ['playstation', ['پلەیستەیشن', 'بلايستيشن', 'playstation', 'ps5']],
-      ['xbox', ['ئێکس بۆکس', 'اكس بوكس', 'xbox']],
-      ['nintendo', ['نینتێندۆ', 'نينتندو', 'nintendo']],
-      ['steam', ['ستیم', 'ستيم', 'steam']],
-      ['epicgames', ['ئێپیک گەیمز', 'ايبك قيمز', 'epic games']],
-      ['ubisoft', ['یوبیسۆفت', 'يوبي سوفت', 'ubisoft']],
-      ['ea', ['ئی ئەی', 'ea', 'electronic arts']],
-      ['rockstargames', ['ڕۆکستار', 'روكستار', 'rockstar']],
-      ['google', ['گووگڵ', 'جوجل', 'google']],
-      ['android', ['ئەندرۆید', 'اندرويد', 'android']],
-      ['windows', ['ویندۆز', 'ويندوز', 'windows']],
-      ['microsoft', ['مایکرۆسۆفت', 'مايكروسوفت', 'microsoft']],
-      ['meta', ['مێتا', 'ميتا', 'meta']],
-      ['amazon', ['ئەمازۆن', 'امازون', 'amazon']],
-      ['samsung', ['سامسۆنگ', 'سامسونج', 'samsung']],
-      ['lg', ['ئێڵ جی', 'ال جي', 'lg']],
-      ['sony', ['سۆنی', 'سوني', 'sony']],
-      ['huawei', ['هواوی', 'هواوي', 'huawei']],
-      ['xiaomi', ['شاومی', 'شاومي', 'xiaomi']],
-      ['oppo', ['ئۆپۆ', 'اوبو', 'oppo']],
-      ['oneplus', ['وەن پڵەس', 'ون بلس', 'oneplus']],
-      ['asus', ['ئەسوس', 'اسوس', 'asus']],
-      ['lenovo', ['لینۆڤۆ', 'لينوفو', 'lenovo']],
-      ['dell', ['دێڵ', 'ديل', 'dell']],
-      ['hp', ['ئێچ پی', 'اتش بي', 'hp']],
-      ['acer', ['ئەیسەر', 'ايسر', 'acer']],
-      ['intel', ['ئینتێڵ', 'انتل', 'intel']],
-      ['nvidia', ['ئینڤیدیا', 'انفيديا', 'nvidia']],
-      ['amd', ['ئەی ئێم دی', 'amd']],
-      ['mastercard', ['ماستەرکارد', 'ماستركارد', 'mastercard']],
-      ['visa', ['ڤیزا', 'فيزا', 'visa']],
-      ['paypal', ['پەیپاڵ', 'باي بال', 'paypal']],
-      ['bitcoin', ['بیتکۆین', 'بيتكوين', 'bitcoin', 'btc']],
-      ['ethereum', ['ئیثیریۆم', 'ايثيريوم', 'ethereum', 'eth']],
-      ['binance', ['باینانس', 'بينانس', 'binance']],
-      ['airbnb', ['ئەیر بی ئێن بی', 'airbnb']],
-      ['uber', ['ئوبەر', 'اوبر', 'uber']],
-      ['ikea', ['ئیکیا', 'ايكيا', 'ikea']],
-      ['shell', ['شێڵ', 'شل', 'shell']],
-      ['bp', ['بی پی', 'bp']],
-      ['chanel', ['شانێڵ', 'شانيل', 'chanel']],
-      ['gucci', ['گوچی', 'غوتشي', 'gucci']],
-      ['louisvuitton', ['لویس ڤیتۆن', 'لويس فيتون', 'louis vuitton', 'lv']],
-      ['prada', ['پرادا', 'برادا', 'prada']],
-      ['dior', ['دیۆر', 'ديور', 'dior']],
-      ['zara', ['زارا', 'zara']],
-      ['hm', ['ئێچ ئێم', 'hm']],
-      ['levis', ['لیڤایس', 'ليفايز', 'levis']],
-      ['adidasoriginals', ['ئەدیداس ئۆریجیناڵ', 'adidas']],
-      ['newbalance', ['نیو باڵانس', 'new balance']],
-      ['converse', ['کۆنڤێرس', 'converse']],
-      ['vans', ['ڤانس', 'vans']]
-    ];
-
-    const PLAYERS_100 = [
-      ['Lionel Messi', ['مێسی', 'لیۆنێل مێسی', 'میسی', 'messi', 'lionel messi']],
-      ['Cristiano Ronaldo', ['ڕۆناڵدۆ', 'کریستیانۆ ڕۆناڵدۆ', 'رونالدو', 'ronaldo', 'cristiano ronaldo', 'cr7']],
-      ['Neymar', ['نەیمار', 'نيمار', 'neymar', 'neymar jr']],
-      ['Kylian Mbappé', ['مباپێ', 'کیلیان مباپێ', 'مبابي', 'mbappe', 'kylian mbappe']],
-      ['Erling Haaland', ['هالاند', 'ئێرلینگ هالاند', 'هالاند', 'haaland', 'erling haaland']],
-      ['Jude Bellingham', ['بێلینگهام', 'جود بێلینگهام', 'بيلينجهام', 'bellingham', 'jude bellingham']],
-      ['Lamine Yamal', ['لامین یامال', 'یامال', 'يامال', 'yamal', 'lamine yamal']],
-      ['Vinícius Júnior', ['ڤینیسیۆس', 'ڤینیسیۆس جونیۆر', 'فينيسيوس', 'vinicius', 'vinicius jr', 'vini']],
-      ['Mohamed Salah', ['محەمەد سەڵاح', 'سەڵاح', 'صلاح', 'salah', 'mohamed salah']],
-      ['Kevin De Bruyne', ['دی برۆین', 'کێڤن دی برۆین', 'دي بروين', 'de bruyne', 'kevin de bruyne']],
-      ['Luka Modrić', ['مۆدریچ', 'لوکا مۆدریچ', 'مودريتش', 'modric', 'luka modric']],
-      ['Toni Kroos', ['تۆنی کرۆس', 'کرۆس', 'كروس', 'kroos', 'toni kroos']],
-      ['Robert Lewandowski', ['لیڤاندۆڤسکی', 'ڕۆبێرت لیڤاندۆڤسکی', 'ليفاندوفسكي', 'lewandowski']],
-      ['Harry Kane', ['هاری کەین', 'کەین', 'كين', 'kane', 'harry kane']],
-      ['Zinedine Zidane', ['زیدان', 'زینەدین زیدان', 'زيدان', 'zidane', 'zinedine zidane']],
-      ['Ronaldinho', ['ڕۆناڵدینهۆ', 'رونالدينهو', 'ronaldinho']],
-      ['Ronaldo (Brazilian footballer)', ['ڕۆناڵدۆ نازاریۆ', 'ڕۆناڵدۆ', 'الظاهرة', 'ronaldo nazario', 'r9']],
-      ['Kaká', ['کاکا', 'كاكا', 'kaka']],
-      ['Thierry Henry', ['تیێری هێنری', 'هێنری', 'هنري', 'henry', 'thierry henry']],
-      ['Andrés Iniesta', ['ئینێستا', 'ئەندرێس ئینێستا', 'انييستا', 'iniesta', 'andres iniesta']],
-      ['Xavi', ['چاڤی', 'تشافي', 'xavi']],
-      ['Sergio Ramos', ['سێرجیۆ ڕامۆس', 'ڕامۆس', 'راموس', 'ramos', 'sergio ramos']],
-      ['Virgil van Dijk', ['ڤان دایک', 'ڤێرجیل ڤان دایک', 'فان دايك', 'van dijk', 'virgil van dijk']],
-      ['Pedri', ['پێدری', 'بيدري', 'pedri']],
-      ['Rodri (footballer, born 1996)', ['ڕۆدری', 'رودري', 'rodri']],
-      ['Bukayo Saka', ['بوکایۆ ساکا', 'ساکا', 'ساكا', 'saka', 'bukayo saka']],
-      ['Cole Palmer', ['کۆڵ پاڵمەر', 'پاڵمەر', 'cole palmer', 'palmer']],
-      ['Phil Foden', ['فیل فۆدن', 'فۆدن', 'فودين', 'foden', 'phil foden']],
-      ['Son Heung-min', ['سۆن', 'سۆن هیونگ مین', 'سون', 'son', 'son heung min']],
-      ['Zlatan Ibrahimović', ['زلاتان', 'ئیبراهیمۆڤیچ', 'زلاتان ابراهيموفيتش', 'zlatan', 'ibrahimovic']],
-      ['Karim Benzema', ['بێنزێما', 'کەریم بێنزێما', 'بنزيما', 'benzema', 'karim benzema']],
-      ['Antoine Griezmann', ['گریزمان', 'ئەنتوان گریزمان', 'غريزمان', 'griezmann', 'antoine griezmann']],
-      ['Paulo Dybala', ['دیبالا', 'پاولۆ دیبالا', 'ديبالا', 'dybala', 'paulo dybala']],
-      ['Lautaro Martínez', ['لاوتارۆ مارتینێز', 'لاوتارۆ', 'لاوتارو', 'lautaro', 'lautaro martinez']],
-      ['Julián Alvarez', ['جولیان ئەلڤارێز', 'ئەلڤارێز', 'الفاريز', 'alvarez', 'julian alvarez']],
-      ['Federico Valverde', ['ڤاڵڤێردی', 'فێدێریکۆ ڤاڵڤێردی', 'فالفيردي', 'valverde', 'federico valverde']],
-      ['Thibaut Courtois', ['کۆرتوا', 'تیبۆ کۆرتوا', 'كورتوا', 'courtois', 'thibaut courtois']],
-      ['Manuel Neuer', ['نۆیەر', 'مانوێل نۆیەر', 'نوير', 'neuer', 'manuel neuer']],
-      ['Gianluigi Buffon', ['بوفۆن', 'جیانلویجی بوفۆن', 'بوفون', 'buffon', 'gianluigi buffon']],
-      ['David Beckham', ['بێکهام', 'دەیڤد بێکهام', 'بيكهام', 'beckham', 'david beckham']],
-      ['Wayne Rooney', ['واین ڕۆنی', 'ڕۆنی', 'روني', 'rooney', 'wayne rooney']],
-      ['Luis Suárez', ['لویس سوارێز', 'سوارێز', 'سواريز', 'suarez', 'luis suarez']],
-      ['Paolo Maldini', ['ماڵدینی', 'پاولۆ ماڵدینی', 'مالديني', 'maldini', 'paolo maldini']],
-      ['Roberto Carlos', ['ڕۆبێرتۆ کارلۆس', 'کارلۆس', 'روبرتو كارلوس', 'roberto carlos']],
-      ['Marcelo Vieira', ['مارسێلۆ', 'مارسيلو', 'marcelo']],
-      ['Dani Alves', ['دانی ئەلڤێس', 'الفيس', 'dani alves']],
-      ['Gerard Piqué', ['پیکێ', 'جێرارد پیکێ', 'بيكيه', 'pique', 'gerard pique']],
-      ['Steven Gerrard', ['ستیڤن جێرارد', 'جێرارد', 'جيرارد', 'gerrard', 'steven gerrard']],
-      ['Frank Lampard', ['فرانک لامپارد', 'لامپارد', 'لامبارد', 'lampard', 'frank lampard']],
-      ['Didier Drogba', ['دیدێ درۆگبا', 'درۆگبا', 'دروغبا', 'drogba', 'didier drogba']],
-      ['Samuel Eto\'o', ['ساموێل ئیتۆ', 'ئیتۆ', 'ايتو', 'etoo', 'samuel etoo']],
-      ['Arjen Robben', ['ئاریێن ڕۆبن', 'ڕۆبن', 'روبن', 'robben', 'arjen robben']],
-      ['Franck Ribéry', ['فرانک ڕیبێری', 'ڕیبێری', 'ريبيري', 'ribery', 'franck ribery']],
-      ['Gareth Bale', ['گارێس بەیڵ', 'بەیڵ', 'بيل', 'bale', 'gareth bale']],
-      ['Ángel Di María', ['دی ماریا', 'ئانخێل دی ماریا', 'دي ماريا', 'di maria', 'angel di maria']],
-      ['Mesut Özil', ['مەسعود ئۆزێل', 'ئۆزێل', 'اوزيل', 'ozil', 'mesut ozil']],
-      ['N\'Golo Kanté', ['نگۆلۆ کانتێ', 'کانتێ', 'كانتي', 'kante', 'ngolo kante']],
-      ['Achraf Hakimi', ['ئەشرەف حەکیمی', 'حەکیمی', 'حكيمي', 'hakimi', 'achraf hakimi']],
-      ['Victor Osimhen', ['ڤیکتۆر ئۆسیمین', 'ئۆسیمین', 'اوسيمين', 'osimhen', 'victor osimhen']],
-      ['Khvicha Kvaratskhelia', ['کڤاراتسخێلیا', 'خڤیچا', 'كفاراتسخيليا', 'kvaratskhelia']],
-      ['Rafael Leão', ['ڕافائیل لیاو', 'لیاو', 'لياو', 'leao', 'rafael leao']],
-      ['Jamal Musiala', ['جەمال موسیالا', 'موسیالا', 'موسيالا', 'musiala', 'jamal musiala']],
-      ['Florian Wirtz', ['فلۆریان ڤێرتز', 'ڤێرتز', 'فيرتز', 'wirtz', 'florian wirtz']],
-      ['Arda Güler', ['ئاردا گولەر', 'گولەر', 'غولر', 'arda guler', 'guler']],
-      ['Endrick', ['ئێندریک', 'اندريك', 'endrick']],
-      ['Declan Rice', ['دێکلان ڕایس', 'ڕایس', 'declan rice', 'rice']],
-      ['Martin Ødegaard', ['ئۆدیگارد', 'مارتن ئۆدیگارد', 'odegaard']],
-      ['William Saliba', ['سالیبا', 'ویلیام سالیبا', 'saliba']],
-      ['Marcus Rashford', ['ڕاشفۆرد', 'مارکوس ڕاشفۆرد', 'راشفورد', 'rashford']],
-      ['Trent Alexander-Arnold', ['ئەلێکساندەر ئارنۆڵد', 'ئارنۆڵد', 'arnold', 'alexander arnold']],
-      ['Joshua Kimmich', ['کیمیچ', 'جۆشوا کیمیچ', 'كيميتش', 'kimmich']],
-      ['Leroy Sané', ['سانێ', 'لیرۆی سانێ', 'ساني', 'sane', 'leroy sane']],
-      ['Thomas Müller', ['مۆلەر', 'تۆماس مۆلەر', 'مولر', 'muller', 'thomas muller']],
-      ['İlkay Gündoğan', ['گوندۆگان', 'غوندوغان', 'gundogan']],
-      ['Rúben Dias', ['ڕوبن دیاس', 'روبن دياز', 'ruben dias']],
-      ['João Félix', ['جواو فیلیکس', 'فيلكس', 'joao felix']],
-      ['Diego Maradona', ['مارادۆنا', 'دیێگۆ مارادۆنا', 'مارادونا', 'maradona', 'diego maradona']],
-      ['Pelé', ['پێلێ', 'بيليه', 'pele']],
-      ['Johan Cruyff', ['یۆهان کرۆیف', 'کرۆیف', 'كرويف', 'cruyff', 'johan cruyff']],
-      ['Andrea Pirlo', ['پیرلۆ', 'ئەندریا پیرلۆ', 'بيرلو', 'pirlo', 'andrea pirlo']],
-      ['Carles Puyol', ['پویۆڵ', 'کارلێس پویۆڵ', 'بويول', 'puyol', 'carles puyol']],
-      ['Iker Casillas', ['کاسیاس', 'ئیکەر کاسیاس', 'كاسياس', 'casillas', 'iker casillas']],
-      ['Sergio Agüero', ['ئەگوێرۆ', 'سێرجیۆ ئەگوێرۆ', 'اغويرو', 'aguero', 'sergio aguero']],
-      ['Eden Hazard', ['هازارد', 'ئێدن هازارد', 'هازارد', 'hazard', 'eden hazard']],
-      ['Paul Pogba', ['پۆگبا', 'پۆڵ پۆگبا', 'بوغبا', 'pogba', 'paul pogba']],
-      ['Bruno Fernandes', ['برونۆ فێرناندێز', 'برونۆ', 'برونو فيرنانديز', 'bruno fernandes', 'bruno']],
-      ['Bernardo Silva', ['بێرناردۆ سیلڤا', 'بێرناردۆ', 'برناردو سيلفا', 'bernardo silva']],
-      ['Rodrygo', ['ڕۆدریگۆ', 'رودريغو', 'rodrygo']],
-      ['Eduardo Camavinga', ['کامافینگا', 'كامافينغا', 'camavinga']],
-      ['Aurélien Tchouaméni', ['چوامینی', 'تشواميني', 'tchouameni']],
-      ['Dani Carvajal', ['کارڤاخاڵ', 'كارفاخال', 'carvajal']],
-      ['Gavi (footballer)', ['گاڤی', 'غافي', 'gavi']],
-      ['Frenkie de Jong', ['دی یۆنگ', 'فرێنکی دی یۆنگ', 'دي يونغ', 'de jong']],
-      ['Marc-André ter Stegen', ['تێر شتیگن', 'تير شتيغن', 'ter stegen']],
-      ['Alisson Becker', ['ئەلیسۆن', 'ئەلیسۆن بێکەر', 'اليسون', 'alisson']],
-      ['Ederson', ['ئێدەرسۆن', 'ادرسون', 'ederson']],
-      ['Jan Oblak', ['ئۆبلاک', 'اوبلاك', 'oblak']],
-      ['Gianluigi Donnarumma', ['دۆناروما', 'دوناروما', 'donnarumma']],
-      ['Emiliano Martínez', ['ئێمیلیانۆ مارتینێز', 'دیبۆ مارتینێز', 'مارتينيز', 'emiliano martinez', 'martinez']],
-      ['Riyad Mahrez', ['ڕیاز مەحرەز', 'مەحرەز', 'محرز', 'mahrez', 'riyad mahrez']],
-      ['Sadio Mané', ['سادیۆ مانێ', 'مانێ', 'ماني', 'mane', 'sadio mane']],
-      ['Pep Guardiola', ['گواردیۆلا', 'پێپ گواردیۆلا', 'غوارديولا', 'guardiola', 'pep guardiola']],
-      ['Carlo Ancelotti', ['ئەنچیلۆتی', 'کارلۆ ئەنچیلۆتی', 'انشيلوتي', 'ancelotti']],
-      ['Jürgen Klopp', ['کلۆپ', 'یۆرگن کلۆپ', 'كلوب', 'klopp', 'jurgen klopp']],
-      ['José Mourinho', ['مۆرینیۆ', 'خۆزێ مۆرینیۆ', 'مورينيو', 'mourinho']],
-      ['LeBron James', ['لیبرۆن جەیمس', 'لیبرۆن', 'ليبرون جيمس', 'lebron', 'lebron james']],
-      ['Stephen Curry', ['ستێفن کۆری', 'کۆری', 'ستيفن كوري', 'curry', 'stephen curry']],
-      ['Michael Jordan', ['مایکڵ جۆردن', 'مايكل جوردن', 'michael jordan', 'jordan']],
-      ['Kobe Bryant', ['کۆبی برایانت', 'كوبي براينت', 'kobe', 'kobe bryant']]
-    ];
-
-    const MOVIES_80 = [
-      ['Inception', ['inception', 'ئینسێپشن']],
-      ['Titanic (1997 film)', ['titanic', 'تایتانیک', 'تایتانیك']],
-      ['The Dark Knight', ['the dark knight', 'dark knight', 'دارک نایت', 'باتمان', 'batman']],
-      ['Interstellar (film)', ['interstellar', 'ئینتەرستێلار']],
-      ['The Godfather', ['the godfather', 'godfather', 'گادفازەر']],
-      ['Avatar (2009 film)', ['avatar', 'ئاڤاتار']],
-      ['Gladiator (2000 film)', ['gladiator', 'گلادیاتۆر']],
-      ['Joker (2019 film)', ['joker', 'جۆکەر']],
-      ['Oppenheimer (film)', ['oppenheimer', 'ئۆپنهایمەر']],
-      ['Breaking Bad', ['breaking bad', 'برێکینگ باد', 'بریکینگ باد']],
-      ['Game of Thrones', ['game of thrones', 'got', 'گەیم ئۆف سرۆنز']],
-      ['Prison Break', ['prison break', 'پریزن برێک']],
-      ['Stranger Things', ['stranger things', 'سترەینجەر ثینگس']],
-      ['Peaky Blinders (TV series)', ['peaky blinders', 'پیکی بلایندەرز']],
-      ['Money Heist', ['la casa de papel', 'money heist', 'لاکاسا دی پاپێل', 'مەنی هایست']],
-      ['Squid Game', ['squid game', 'سکوید گەیم']],
-      ['The Matrix', ['the matrix', 'matrix', 'ماتریکس']],
-      ['Fight Club', ['fight club', 'فایت کڵەب']],
-      ['Forrest Gump', ['forrest gump', 'فۆرێست گەمپ']],
-      ['Pulp Fiction', ['pulp fiction', 'پەڵپ فیکشن']],
-      ['The Shawshank Redemption', ['the shawshank redemption', 'shawshank', 'شاوشانک']],
-      ['Parasite (2019 film)', ['parasite', 'پاراسایت', 'مشەخۆر']],
-      ['Shutter Island (film)', ['shutter island', 'شەتەر ئایلەند']],
-      ['The Prestige (film)', ['the prestige', 'prestige', 'پرێستیج']],
-      ['The Truman Show', ['the truman show', 'truman show', 'ترومان شۆ']],
-      ['The Wolf of Wall Street (2013 film)', ['the wolf of wall street', 'wolf of wall street', 'گورگی وۆڵ ستریت']],
-      ['Django Unchained', ['django unchained', 'django', 'جانگۆ']],
-      ['Inglourious Basterds', ['inglourious basterds']],
-      ['The Revenant (2015 film)', ['the revenant', 'revenant']],
-      ['Mad Max: Fury Road', ['mad max', 'ماد ماکس']],
-      ['Dune (2021 film)', ['dune', 'دیون']],
-      ['John Wick (film)', ['john wick', 'جۆن ویک']],
-      ['Avengers: Endgame', ['avengers', 'avengers endgame', 'ئەڤێنجەرز']],
-      ['Spider-Man: No Way Home', ['spiderman', 'spider man', 'سپایدەرمان']],
-      ['The Lion King', ['the lion king', 'lion king', 'پاشای شێرەکان']],
-      ['Harry Potter and the Philosopher\'s Stone (film)', ['harry potter', 'هاری پۆتەر']],
-      ['The Lord of the Rings: The Fellowship of the Ring', ['lord of the rings', 'لۆرد ئۆف زە ڕینگس']],
-      ['Vikings (TV series)', ['vikings', 'ڤایکینگس']],
-      ['The Walking Dead (TV series)', ['the walking dead', 'walking dead']],
-      ['Better Call Saul', ['better call saul', 'بێتەر کۆڵ سۆڵ']],
-      ['Chernobyl (miniseries)', ['chernobyl', 'چێرنۆبڵ']],
-      ['Sherlock (TV series)', ['sherlock', 'شێرلۆک']],
-      ['The Pianist (2002 film)', ['the pianist', 'pianist']],
-      ['Braveheart', ['braveheart']],
-      ['Scarface (1983 film)', ['scarface']],
-      ['Goodfellas', ['goodfellas']],
-      ['Se7en', ['seven', 'se7en']],
-      ['The Silence of the Lambs (film)', ['silence of the lambs']],
-      ['The Green Mile (film)', ['green mile', 'the green mile']],
-      ['Saving Private Ryan', ['saving private ryan']],
-      ['Schindler\'s List', ['schindlers list']],
-      ['Whiplash (2014 film)', ['whiplash']],
-      ['La La Land', ['la la land']],
-      ['Tenet (film)', ['tenet']],
-      ['Dunkirk (2017 film)', ['dunkirk']],
-      ['Memento (film)', ['memento']],
-      ['The Departed', ['the departed', 'departed']],
-      ['No Country for Old Men (film)', ['no country for old men']],
-      ['There Will Be Blood', ['there will be blood']],
-      ['The Social Network', ['the social network', 'social network']],
-      ['Catch Me If You Can', ['catch me if you can']],
-      ['The Terminator', ['terminator', 'the terminator']],
-      ['Jurassic Park (film)', ['jurassic park']],
-      ['Jaws (film)', ['jaws']],
-      ['Back to the Future', ['back to the future']],
-      ['Star Wars (film)', ['star wars']],
-      ['Pirates of the Caribbean: The Curse of the Black Pearl', ['pirates of the caribbean']],
-      ['Toy Story', ['toy story']],
-      ['Finding Nemo', ['finding nemo']],
-      ['Up (2009 film)', ['up']],
-      ['WALL-E', ['wall e', 'walle']],
-      ['Ratatouille (film)', ['ratatouille']],
-      ['Coco (2017 film)', ['coco']],
-      ['Inside Out (2015 film)', ['inside out']],
-      ['Frozen (2013 film)', ['frozen']],
-      ['The Witcher (TV series)', ['the witcher', 'witcher']],
-      ['Dark (TV series)', ['dark']],
-      ['The Boys (TV series)', ['the boys']],
-      ['The Last of Us (TV series)', ['the last of us', 'last of us']],
-      ['House of the Dragon', ['house of the dragon']],
-      ['Narcos', ['narcos']],
-      ['Mr. Robot', ['mr robot']]
-    ];
-
-    const ACTORS_80 = [
-      ['Leonardo DiCaprio', ['لیۆناردۆ دیکاپریۆ', 'دیکاپریۆ', 'دي كابريو', 'leonardo dicaprio', 'dicaprio']],
-      ['Cillian Murphy', ['کیلیان مۆرفی', 'مۆرفی', 'تۆماس شێڵبی', 'cillian murphy']],
-      ['Bryan Cranston', ['برایان کرانستۆن', 'واڵتەر وایت', 'bryan cranston']],
-      ['Tom Cruise', ['تۆم کروز', 'توم كروز', 'tom cruise']],
-      ['Brad Pitt', ['براد پیت', 'براد بيت', 'brad pitt']],
-      ['Johnny Depp', ['جۆنی دێپ', 'جوني ديب', 'johnny depp']],
-      ['Robert Downey Jr.', ['ڕۆبێرت داونی جونیۆر', 'ئایرۆن مان', 'robert downey jr', 'rdj']],
-      ['Keanu Reeves', ['کیانو ڕیڤز', 'جۆن ویک', 'كيانو ريفز', 'keanu reeves']],
-      ['Morgan Freeman', ['مۆرگان فریمان', 'مورغان فريمان', 'morgan freeman']],
-      ['Al Pacino', ['ئەل پاچینۆ', 'ال باتشينو', 'al pacino']],
-      ['Robert De Niro', ['ڕۆبێرت دی نیرۆ', 'دي نيرو', 'robert de niro', 'de niro']],
-      ['Denzel Washington', ['دێنزڵ واشنتن', 'دينزل واشنطن', 'denzel washington']],
-      ['Will Smith', ['ویڵ سمیس', 'ويل سميث', 'will smith']],
-      ['Tom Hanks', ['تۆم هانکس', 'توم هانكس', 'tom hanks']],
-      ['Christian Bale', ['کریستیان بەیڵ', 'كريستيان بيل', 'christian bale']],
-      ['Joaquin Phoenix', ['واکین فینیکس', 'فینیکس', 'joaquin phoenix']],
-      ['Heath Ledger', ['هیس لێجەر', 'هيث ليدجر', 'heath ledger']],
-      ['Matthew McConaughey', ['ماتیو مەککۆنەهی', 'matthew mcconaughey']],
-      ['Scarlett Johansson', ['سکارلێت جۆهانسن', 'scarlett johansson']],
-      ['Margot Robbie', ['مارگۆ ڕۆبی', 'margot robbie']],
-      ['Emma Stone', ['ئێما ستۆن', 'emma stone']],
-      ['Emma Watson', ['ئێما واتسن', 'هێرمیۆنی', 'emma watson']],
-      ['Jennifer Lawrence', ['جێنیفەر لۆرنس', 'jennifer lawrence']],
-      ['Angelina Jolie', ['ئەنجلینا جولی', 'انجلينا جولي', 'angelina jolie']],
-      ['Natalie Portman', ['ناتالی پۆرتمان', 'natalie portman']],
-      ['Zendaya', ['زێندایا', 'zendaya']],
-      ['Jenna Ortega', ['جێنا ئۆرتێگا', 'وێنزدی', 'jenna ortega']],
-      ['Millie Bobby Brown', ['میلی بۆبی براون', 'millie bobby brown']],
-      ['Pedro Pascal', ['پێدرۆ پاسکاڵ', 'pedro pascal']],
-      ['Giancarlo Esposito', ['جیانکارلۆ ئێسپۆزیتۆ', 'گاس فرینگ', 'giancarlo esposito']],
-      ['Aaron Paul', ['ئارۆن پۆڵ', 'جێسی پینکمان', 'aaron paul']],
-      ['Bob Odenkirk', ['بۆب ئۆدێنکیرک', 'سۆڵ گودمان', 'bob odenkirk']],
-      ['Mads Mikkelsen', ['مادس میکڵسن', 'mads mikkelsen']],
-      ['Benedict Cumberbatch', ['بێنێدیکت کەمبەرباچ', 'شێرلۆک', 'benedict cumberbatch']],
-      ['Henry Cavill', ['هێنری کاڤیل', 'هنري كافيل', 'henry cavill']],
-      ['Jason Statham', ['جەیسن ستەیسەم', 'جيسون ستاثام', 'jason statham']],
-      ['Vin Diesel', ['ڤین دیزڵ', 'فين ديزل', 'vin diesel']],
-      ['Dwayne Johnson', ['دواین جۆنسۆن', 'ذا ڕۆک', 'the rock', 'dwayne johnson']],
-      ['Tom Hardy', ['تۆم هاردی', 'توم هاردي', 'tom hardy']],
-      ['Ryan Gosling', ['ڕایان گۆسلینگ', 'رايان غوسلينغ', 'ryan gosling']],
-      ['Ryan Reynolds', ['ڕایان ڕێینۆڵدز', 'دێدپوڵ', 'ryan reynolds']],
-      ['Hugh Jackman', ['هیو جاکمان', 'وۆڵڤەرین', 'hugh jackman']],
-      ['Chris Hemsworth', ['کریس هێمسوۆرس', 'ثۆر', 'chris hemsworth']],
-      ['Chris Evans', ['کریس ئێڤانس', 'کاپتن ئەمریکا', 'chris evans']],
-      ['Mark Ruffalo', ['مارک ڕوفالۆ', 'هەڵک', 'mark ruffalo']],
-      ['Timothée Chalamet', ['تیمۆسی شالامێ', 'timothee chalamet']],
-      ['Ana de Armas', ['ئانا دی ئارماس', 'ana de armas']],
-      ['Gal Gadot', ['گال گادۆت', 'gal gadot']],
-      ['Anne Hathaway', ['ئان هاساوەی', 'anne hathaway']],
-      ['Kate Winslet', ['کەیت وینسلێت', 'kate winslet']],
-      ['Anthony Hopkins', ['ئەنتۆنی هۆپکینز', 'anthony hopkins']],
-      ['Kit Harington', ['کیت هارینگتۆن', 'جۆن سنۆ', 'kit harington', 'jon snow']],
-      ['Emilia Clarke', ['ئێمیلیا کلارک', 'emilia clarke']],
-      ['Travis Fimmel', ['تراڤیس فیمێڵ', 'ڕاگنار', 'travis fimmel', 'ragnar']],
-      ['Álvaro Morte', ['ئەلڤارۆ مۆرتێ', 'پرۆفیسۆر', 'alvaro morte']],
-      ['Jim Carrey', ['جیم کاری', 'جيم كاري', 'jim carrey']],
-      ['Jackie Chan', ['جاکی شان', 'جاكي شان', 'jackie chan']],
-      ['Arnold Schwarzenegger', ['ئارنۆڵد', 'ارنولد', 'arnold', 'arnold schwarzenegger']],
-      ['Sylvester Stallone', ['سلڤستەر ستالۆن', 'ڕامبۆ', 'ڕۆکی', 'stallone', 'sylvester stallone']],
-      ['Rowan Atkinson', ['مستەر بین', 'ڕۆوان ئاتکینسن', 'مستر بين', 'mr bean', 'rowan atkinson']],
-      ['Bruce Willis', ['بروس ویلیس', 'bruce willis']],
-      ['Nicolas Cage', ['نیکۆلاس کەیج', 'nicolas cage']],
-      ['Samuel L. Jackson', ['ساموێل ئێڵ جاکسن', 'samuel l jackson']],
-      ['Liam Neeson', ['لیام نیسن', 'liam neeson']],
-      ['Matt Damon', ['مات دەیمن', 'matt damon']],
-      ['Ben Affleck', ['بێن ئەفلێک', 'ben affleck']],
-      ['George Clooney', ['جۆرج کلونی', 'george clooney']],
-      ['Daniel Radcliffe', ['دانیێل ڕادکلیف', 'هاری پۆتەر', 'daniel radcliffe']],
-      ['Rupert Grint', ['ڕوپێرت گرینت', 'rupert grint']],
-      ['Tom Holland', ['تۆم هۆڵاند', 'سپایدەرمان', 'tom holland']],
-      ['Andrew Garfield', ['ئەندرو گارفیلد', 'andrew garfield']],
-      ['Tobey Maguire', ['تۆبی مەگوایەر', 'tobey maguire']],
-      ['Jake Gyllenhaal', ['جەیک جیلنهۆڵ', 'jake gyllenhaal']],
-      ['Oscar Isaac', ['ئۆسکار ئایزاک', 'oscar isaac']],
-      ['Rami Malek', ['ڕامی مالیک', 'rami malek']],
-      ['Javier Bardem', ['خاڤیێر باردێم', 'javier bardem']],
-      ['Penélope Cruz', ['پێنێلۆپی کروز', 'penelope cruz']],
-      ['Salma Hayek', ['سەلما حایک', 'salma hayek']],
-      ['Monica Bellucci', ['مۆنیکا بێلوچی', 'monica bellucci']],
-      ['Charlize Theron', ['چارلیز ثیرۆن', 'charlize theron']]
-    ];
-
-    const ARTISTS_80 = [
-      ['Hasan Zirak', ['حەسەن زیرەک', 'حسن زیرک', 'hasan zirak']],
-      ['Mazhar Khaleqi', ['مەزهەری خالقی', 'مظهری خالقی', 'mazhari xaliqi']],
-      ['Adnan Karim', ['عەدنان کەریم', 'عدنان کریم', 'adnan karim']],
-      ['Naser Razazi', ['ناسری ڕەزازی', 'ناسر ڕەزازی', 'nasri razazi']],
-      ['Şivan Perwer', ['شڤان پەروەر', 'شفان پرور', 'sivan perwer', 'shivan perwer']],
-      ['Ali Mardan', ['عەلی مەردان', 'علي مردان', 'ali mardan']],
-      ['Aynur Doğan', ['ئاینوور دۆغان', 'ئاینوور', 'aynur dogan', 'aynur']],
-      ['Homer Dizeyi', ['هۆمەر دزەیی', 'عومەر دزەیی', 'homer dizeyi']],
-      ['Zakaria Abdulla', ['زەکەریا', 'زەکەریا عەبدوڵڵا', 'زکریا', 'zakaria']],
-      ['Chopy Fatah', ['چۆپی فەتاح', 'چۆپی', 'chopy', 'chopy fatah']],
-      ['Lanja Ali', ['لەنجە عەلی', 'لەنجە', 'lanja ali']],
-      ['Dashni Morad', ['دەشنێ موراد', 'دەشنێ', 'dashni morad', 'dashni']],
-      ['Helly Luv', ['هێڵی لەڤ', 'helly luv']],
-      ['Tara Jaff', ['تارا جاف', 'tara jaff']],
-      ['Kamkars', ['کامکاران', 'گروپی کامکاران', 'kamkars']],
-      ['İbrahim Tatlıses', ['ئیبراهیم تاتڵیسەس', 'تاتڵیسەس', 'ابراهيم تاتلس', 'ibrahim tatlises']],
-      ['Shakira', ['شەکیرا', 'شاكيرا', 'shakira']],
-      ['Adele', ['ئەدێل', 'اديل', 'adele']],
-      ['Eminem', ['ئێمینێم', 'امينيم', 'eminem']],
-      ['The Weeknd', ['زە ویکێند', 'ویکێند', 'the weeknd', 'weeknd']],
-      ['Rihanna', ['ڕیهانا', 'ريهانا', 'rihanna']],
-      ['Taylor Swift', ['تەیلەر سویفت', 'تايلور سويفت', 'taylor swift']],
-      ['Billie Eilish', ['بیلی ئایڵش', 'بيلي ايليش', 'billie eilish']],
-      ['Justin Bieber', ['جەستن بیبەر', 'جاستن بيبر', 'justin bieber']],
-      ['Bruno Mars', ['برونۆ مارس', 'برونو مارس', 'bruno mars']],
-      ['Dua Lipa', ['دوا لیپا', 'دوا ليبا', 'dua lipa']],
-      ['Ed Sheeran', ['ئێد شیران', 'اد شيران', 'ed sheeran']],
-      ['Drake (musician)', ['درەیک', 'دريك', 'drake']],
-      ['Travis Scott', ['تراڤیس سکۆت', 'travis scott']],
-      ['Post Malone', ['پۆست مالۆن', 'post malone']],
-      ['Ariana Grande', ['ئاریانا گراندێ', 'اريانا غراندي', 'ariana grande']],
-      ['Selena Gomez', ['سێلینا گۆمێز', 'سيلينا غوميز', 'selena gomez']],
-      ['Beyoncé', ['بیۆنسێ', 'بيونسيه', 'beyonce']],
-      ['Michael Jackson', ['مایکڵ جاکسن', 'مايكل جاكسون', 'michael jackson']],
-      ['Freddie Mercury', ['فرێدی مێرکوری', 'freddie mercury']],
-      ['Bob Marley', ['بۆب مارلی', 'بوب مارلي', 'bob marley']],
-      ['Amr Diab', ['عەمر دیاب', 'عمرو دياب', 'amr diab']],
-      ['Fairuz', ['فەیروز', 'فيروز', 'fairuz']],
-      ['Umm Kulthum', ['ئوم کەلسوم', 'ام كلثوم', 'umm kulthum']],
-      ['Kadim Al Saher', ['کازم ساهیر', 'كاظم الساهر', 'kazem al saher', 'kadim al saher']],
-      ['Nancy Ajram', ['نانسی عەجرەم', 'نانسي عجرم', 'nancy ajram']],
-      ['Elissa', ['ئەلیسا', 'اليسا', 'elissa']],
-      ['Tamer Hosny', ['تامەر حوسنی', 'تامر حسني', 'tamer hosny']],
-      ['Sherine', ['شیرین', 'شيرين', 'sherine']],
-      ['George Wassouf', ['جۆرج وەسوف', 'جورج وسوف', 'george wassouf']],
-      ['Sia', ['سیا', 'sia']],
-      ['Lady Gaga', ['لەیدی گاگا', 'lady gaga']],
-      ['Katy Perry', ['کەیتی پێری', 'katy perry']],
-      ['Miley Cyrus', ['مایلی سایرس', 'miley cyrus']],
-      ['Harry Styles', ['هاری ستایڵز', 'harry styles']],
-      ['Zayn Malik', ['زەین مالیک', 'zayn', 'zayn malik']],
-      ['Shawn Mendes', ['شۆن مێندێز', 'shawn mendes']],
-      ['Charlie Puth', ['چارلی پوس', 'charlie puth']],
-      ['Imagine Dragons', ['ئیمەجن دراگۆنز', 'imagine dragons']],
-      ['Coldplay', ['کۆڵدپلەی', 'coldplay']],
-      ['Maroon 5', ['مارون فایڤ', 'maroon 5']],
-      ['Linkin Park', ['لینکین پارک', 'linkin park']],
-      ['2Pac', ['توپاک', '2pac', 'tupac']],
-      ['Snoop Dogg', ['سنوپ دۆگ', 'snoop dogg']],
-      ['50 Cent', ['فیفتی سێنت', '50 cent']],
-      ['Kanye West', ['کانیێ وێست', 'kanye west', 'ye']],
-      ['Jay-Z', ['جەی زی', 'jay z']],
-      ['Nicki Minaj', ['نیکی میناج', 'nicki minaj']],
-      ['Cardi B', ['کاردی بی', 'cardi b']],
-      ['Bad Bunny', ['باد بەنی', 'bad bunny']],
-      ['Maluma', ['مالوما', 'maluma']],
-      ['J Balvin', ['جەی باڵڤین', 'j balvin']],
-      ['Daddy Yankee', ['دادی یانکی', 'daddy yankee']],
-      ['Enrique Iglesias', ['ئینریکی ئیگڵێسیاس', 'enrique iglesias']],
-      ['Jennifer Lopez', ['جێنیفەر لۆپێز', 'jlo', 'jennifer lopez']],
-      ['Britney Spears', ['بریتنی سپیرز', 'britney spears']],
-      ['Madonna', ['مادۆنا', 'madonna']],
-      ['Elvis Presley', ['ئێلڤیس پرێسلی', 'elvis presley']],
-      ['John Lennon', ['جۆن لێنن', 'john lennon']],
-      ['BTS', ['بی تی ئێس', 'bts']],
-      ['Blackpink', ['بلاکپینک', 'blackpink']],
-      ['Tarkan', ['تارکان', 'tarkan']],
-      ['Mustafa Ceceli', ['مستەفا جەجەلی', 'mustafa ceceli']],
-      ['Mahsun Kırmızıgül', ['مەحسون قرمزیگول', 'mahsun kirmizigul']],
-      ['Hozan Dino', ['هۆزان دینۆ', 'hozan dino']]
-    ];
-
-    const GENERAL_TRIVIA_BASE = [
-      ['بەرزترین لووتکە چیا لە هەرێمی کوردستان ناوی چییە؟', ['هەڵگورد', 'حەسارۆست', 'helgurd']],
-      ['بەرزترین لووتکە چیا لە هەموو جیهاندا ناوی چییە؟', ['ئێڤرێست', 'ایفرست', 'everest']],
-      ['ڕاپەڕینی مەزنی گەلی کورد لە باشووری کوردستان لە چ ساڵێکدا بوو؟', ['١٩٩١', '1991']],
-      ['نووسەری داستانی مەم و زین کێیە؟', ['ئەحمەدی خانی', 'احمد خانی', 'ahmadi khani']],
-      ['شاعیری گەورەی کورد خاوەنی "شێخ سەنعان" کێیە؟', ['فەقێ تەیران', 'فقي طيران', 'faqi tayran']],
-      ['کێ شیعری "ئەی ڕەقیب"ـی نووسیوە؟', ['دڵدار', 'یونس ڕەئوف', 'dildar']],
-      ['شاعیری گەورەی کورد خاوەنی "دەربەندی پەپوولە" کێیە؟', ['شێرکۆ بێکەس', 'شيركو بيكس', 'sherko bekas']],
-      ['گەورەترین هەسارە لە کۆمەڵەی خۆردا کامەیە؟', ['موشتەری', 'مشتري', 'jupiter']],
-      ['نزیکترین هەسارە لە خۆرەوە کامەیە؟', ['عەتارد', 'عطارد', 'mercury']],
-      ['کام هەسارە بە "هەسارە سوورەکە" ناسراوە؟', ['مەریخ', 'مريخ', 'mars']],
-      ['خێراترین ئاژەڵی وشکانی لە جیهاندا کامەیە؟', ['پڵنگ', 'چیتا', 'فهد', 'cheetah']],
-      ['گەورەترین ئاژەڵ لە مێژووی زەویدا کامەیە؟', ['نەهەنگی شین', 'نەهەنگ', 'حوت', 'blue whale', 'whale']],
-      ['هێمای کیمیایی ئاڵتوون (Gold) چییە؟', ['au']],
-      ['هێمای کیمیایی ئاو چییە؟', ['h2o']],
-      ['هێمای کیمیایی ئاسن (Iron) چییە؟', ['fe']],
-      ['داهێنەری گڵۆپی کارەبایی کێ بوو؟', ['تۆماس ئەدیسۆن', 'ئەدیسۆن', 'اديسون', 'edison']],
-      ['کام زانا یاسای هێزی کێشکردنی زەوی دۆزییەوە؟', ['نیوتن', 'ئیسحاق نیوتن', 'newton']],
-      ['داهێنەری تەلەفۆن کێ بوو؟', ['گراهام بێڵ', 'بێڵ', 'bell', 'graham bell']],
-      ['داهێنەری دینامیت و دامەزرێنەری خەڵاتی نۆبڵ کێ بوو؟', ['ئەلفرێد نۆبڵ', 'نۆبڵ', 'nobel']],
-      ['دڵی مرۆڤ لە چەند ژوور پێکهاتووە؟', ['٤', '4', 'چوار']],
-      ['هەشت پێ (Octopus) چەند دڵی هەیە؟', ['٣', '3', 'سێ']],
-      ['پتەوترین ماددەی سروشتی لەسەر زەوی چییە؟', ['ئەڵماس', 'الماس', 'diamond']],
-      ['چەند کیشوەر (قارە) لە جیهاندا هەیە؟', ['٧', '7', 'حەوت']],
-      ['گەورەترین زەریا لە جیهاندا ناوی چییە؟', ['زەریای هێمن', 'هێمن', 'pacific']],
-      ['کەشتی تایتانیک لە چ ساڵێکدا نقوم بوو؟', ['١٩١٢', '1912']],
-      ['جەنگی جیهانی دووەم لە چ ساڵێکدا کۆتایی هات؟', ['١٩٤٥', '1945']],
-      ['یەکەم مرۆڤ کە پێی خستە سەر مانگ کێ بوو؟', ['نیل ئارمسترۆنگ', 'ئارمسترۆنگ', 'armstrong']],
-      ['تابلۆی بەناوبانگی "مۆنالیزا" کێ کێشاویەتی؟', ['لیۆناردۆ داڤینشی', 'داڤینشی', 'da vinci']],
-      ['ژمارەی ددانەکانی مرۆڤی پێگەیشتوو چەندە؟', ['٣٢', '32']],
-      ['کام ڤیتامین لە تیشکی خۆرەوە وەردەگیرێت؟', ['ڤیتامین دی', 'd', 'vitamin d']],
-      ['لە یەک کاتژمێردا چەند چرکە هەیە؟', ['٣٦٠٠', '3600']],
-      ['کۆماری کوردستان لە مەهاباد لە چ ساڵێکدا دامەزرا؟', ['١٩٤٦', '1946']],
-      ['پێشەوای کۆماری کوردستان لە مەهاباد کێ بوو؟', ['قازی محەمەد', 'قاضي محمد', 'qazi muhammad']],
-      ['شاری سلێمانی لە چ ساڵێکدا دروست کرا؟', ['١٧٨٤', '1784']],
-      ['بنیاتنەری شاری سلێمانی کێ بوو؟', ['ئیبراهیم پاشای بابان', 'ئیبراهیم پاشا', 'بابان']],
-      ['تاوەری خەلیفە (بەرزترین تاوەری جیهان) دەکەوێتە کام شارەوە؟', ['دوبەی', 'دبي', 'dubai']],
-      ['درێژترین ڕووبار لە هەموو جیهاندا کامەیە؟', ['نیل', 'ڕووباری نیل', 'nile']],
-      ['گەورەترین دارستانی باراناوی لە جیهاندا ناوی چییە؟', ['ئەمازۆن', 'امازون', 'amazon']],
-      ['قەڵای هەولێر دەکەوێتە ناوەڕاستی کام شاری کوردستان؟', ['هەولێر', 'اربیل', 'erbil', 'hawler']],
-      ['پردی دەلال دەکەوێتە کام شاری بادینان؟', ['زاخۆ', 'زاخو', 'zakho']],
-      ['کێ خاوەنی زۆرترین خەڵاتی تۆپی ئاڵتوونییە (Ballon d\'Or)؟', ['مێسی', 'لیۆنێل مێسی', 'messi']],
-      ['کام هەڵبژاردە زۆرترین جار جامی جیهانی تۆپی پێی بردووەتەوە؟', ['بەرازیل', 'برازيل', 'brazil']],
-      ['جامی جیهانی تۆپی پێی ٢٠٢٢ لە کام وڵات بەڕێوەچوو؟', ['قەتەر', 'قطر', 'qatar']],
-      ['کام یانە زۆرترین جار خولی یانە پاڵەوانەکانی ئەوروپای بردووەتەوە؟', ['ڕیاڵ مەدرید', 'ریال مەدرید', 'real madrid']],
-      ['پایتەختی ئیمپراتۆریەتی عوسمانی پێش ئەنقەرە کام شار بوو؟', ['ئیستەنبوڵ', 'ئەستەنبوڵ', 'اسطنبول', 'istanbul']],
-      ['کام ئاژەڵ بە "کەشتی بیابان" ناسراوە؟', ['وشتر', 'جمل', 'camel']],
-      ['چەند ڕەنگ لە پەلکەزێڕینەدا هەیە؟', ['٧', '7', 'حەوت']],
-      ['کێ داهێنەری فڕۆکە بوو؟', ['برایانی ڕایت', 'ڕایت', 'wright brothers']],
-      ['ناوی زانستی ڤیتامین C چییە؟', ['ئەسکۆربیک ئەسید', 'ascorbic acid']],
-      ['کام وڵات بە "زەوی خۆری هەڵاتوو" ناسراوە؟', ['ژاپۆن', 'يابان', 'japan']],
-      ['خواردنی بەناوبانگی ماسی خاو و برنجی ژاپۆنی ناوی چییە؟', ['سوشی', 'سوشي', 'sushi']],
-      ['ناودارترین خواردنی کوردی کە لە گەڵای مێو و سڵق دەپێچرێتەوە چییە؟', ['دۆڵمە', 'یاپراخ', 'dolma', 'yaprax']],
-      ['تاکە خواردن کە هەرگیز تێکناچێت و بەسەرناچێت چییە؟', ['هەنگوین', 'عسل', 'honey']],
-      ['گرانترین بەهاراتی جیهان کە لە گوڵێکی مۆر دەردەهێنرێت ناوی چییە؟', ['زەعفەران', 'زعفران', 'saffron']],
-      ['پەنیری سەرەکی سەر پیتزا ناوی چییە؟', ['مۆزارێلا', 'موزاريلا', 'mozzarella']]
-    ];
-
-    /* ============================================================================
-       4. NON-BLOCKING WIKIPEDIA PORTRAIT/POSTER LOADER
-       ============================================================================ */
-    const wikiCache = new Map();
-    let activeImageFetchId = 0;
-
-    function fetchWikiThumbnailBackground(wikiTitle, fetchId, visualType) {
-      const spinner = document.getElementById('imgSpinner');
-      const portraitBox = document.getElementById('portraitBox');
-      const portraitImg = document.getElementById('portraitImg');
-      const posterBox = document.getElementById('posterBox');
-      const posterImg = document.getElementById('posterImg');
-
-      const applyLoadedUrl = (url) => {
-        if (fetchId !== activeImageFetchId || isQuestionClosed) return;
-        if (!url) {
-          // Skip smoothly without freezing the timer
-          skipQuestionSilent();
-          return;
-        }
-        const testImg = new Image();
-        const timeout = setTimeout(() => {
-          if (fetchId === activeImageFetchId && !isQuestionClosed) skipQuestionSilent();
-        }, 2500);
-
-        testImg.onload = () => {
-          clearTimeout(timeout);
-          if (fetchId !== activeImageFetchId || isQuestionClosed) return;
-          spinner.classList.add('hidden');
-          if (visualType === 'poster') {
-            posterImg.src = url;
-            posterBox.classList.remove('hidden');
-          } else {
-            portraitImg.src = url;
-            portraitBox.classList.remove('hidden');
-          }
-        };
-        testImg.onerror = () => {
-          clearTimeout(timeout);
-          if (fetchId === activeImageFetchId && !isQuestionClosed) skipQuestionSilent();
-        };
-        testImg.src = url;
-      };
-
-      if (wikiCache.has(wikiTitle)) {
-        applyLoadedUrl(wikiCache.get(wikiTitle));
-        return;
-      }
-
-      const controller = new AbortController();
-      const abortTimer = setTimeout(() => controller.abort(), 2500);
-      const encoded = encodeURIComponent(wikiTitle.replace(/ /g, '_'));
-
-      fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encoded}`, {
-        signal: controller.signal,
-        headers: { 'Accept': 'application/json' }
-      })
-        .then(res => (res.ok ? res.json() : null))
-        .then(data => {
-          clearTimeout(abortTimer);
-          let src = data?.thumbnail?.source || data?.originalimage?.source || null;
-          if (src) src = src.replace(/\/\d+px-/, '/400px-');
-          wikiCache.set(wikiTitle, src);
-          applyLoadedUrl(src);
-        })
-        .catch(() => {
-          clearTimeout(abortTimer);
-          wikiCache.set(wikiTitle, null);
-          applyLoadedUrl(null);
-        });
-    }
-
-    /* ============================================================================
-       5. KURDISH / ARABIC / ENGLISH TEXT NORMALIZATION
-       ============================================================================ */
-    function normalizeAnswer(str) {
-      if (!str) return '';
-      return str
-        .toString()
-        .toLowerCase()
-        .trim()
-        .replace(/[ك]/g, 'ک')
-        .replace(/[يیى]/g, 'ی')
-        .replace(/[ةه]/g, 'ە')
-        .replace(/[أإآ]/g, 'ا')
-        .replace(/[ؤ]/g, 'و')
-        .replace(/[ئ]/g, 'ی')
-        .replace(/[ڕ]/g, 'ر')
-        .replace(/[ڵ]/g, 'ل')
-        .replace(/[ۆ]/g, 'و')
-        .replace(/[ێ]/g, 'ی')
-        .replace(/[^\p{L}\p{N}\s]/gu, '')
-        .replace(/\s+/g, ' ');
-    }
-
-    /* ============================================================================
-       6. GAME STATE, ROUND-ROBIN DECK & NON-BLOCKING TIMER ENGINE
-       ============================================================================ */
-    let poolsByCategory = {};
-    let questionDeck = [];
-    let deckIndex = 0;
-    let currentQ = null;
-
-    let roundIndex = 1;
-    let roundLength = 25;
-    let questionDurationSec = 15;
-    let questionStartTime = 0;
-    let pausedElapsedMs = 0;
-    let lastTickWholeSec = 15;
-
-    let timerLoopId = null;
-    let postOverlayTimerId = null;
-    let podiumAutoTimerId = null;
-    let isPaused = false;
-    let isQuestionClosed = false;
-
-    let currentRespondents = [];
-    const roundScores = new Map();
-    let tiktokWS = null;
-
-    function buildQuestionDatabase() {
-      poolsByCategory = {};
-      CATEGORIES.forEach(c => { poolsByCategory[c.id] = []; });
-
-      // 1. 195 Flags
-      COUNTRIES_195.forEach(([code, countryAns]) => {
-        poolsByCategory.flags.push({
-          catId: 'flags',
-          category: '🌍 ئاڵای وڵاتان',
-          promptHTML: 'ئەم ئاڵایە هی کام وڵاتەیە؟',
-          answers: countryAns,
-          visual: 'flag',
-          url: `https://flagcdn.com/w320/${code}.png`
-        });
-      });
-
-      // 2. 195 Capitals via Flags
-      COUNTRIES_195.forEach(([code, , capitalAns]) => {
-        poolsByCategory.capitals.push({
-          catId: 'capitals',
-          category: '🏛️ پایتەختی وڵاتان',
-          promptHTML: 'پایتەختی ئەم وڵاتە کوێیە؟',
-          answers: capitalAns,
-          visual: 'flag',
-          url: `https://flagcdn.com/w320/${code}.png`
-        });
-      });
-
-      // 3. 120+ Text-Free Brand Icons
-      BRANDS_120.forEach(([slug, brandAns]) => {
-        poolsByCategory.brands.push({
-          catId: 'brands',
-          category: '🏢 لۆگۆی بڕاندەکان',
-          promptHTML: 'ئەم لۆگۆیە هی کام بڕاندی جیهانییە؟',
-          answers: brandAns,
-          visual: 'brand',
-          url: `https://cdn.simpleicons.org/${slug}/ffffff`
-        });
-      });
-
-      // 4. 100+ Football Players (Wikipedia Portrait, No Flags)
-      PLAYERS_100.forEach(([wikiTitle, playerAns]) => {
-        poolsByCategory.players.push({
-          catId: 'players',
-          category: '⚽ یاریزانانی تۆپی پێ',
-          promptHTML: 'ناوی ئەم یاریزانە چییە؟',
-          answers: playerAns,
-          visual: 'portrait',
-          wikiTitle
-        });
-      });
-
-      // 5. 80+ Movies & Series (Cropped Poster)
-      MOVIES_80.forEach(([wikiTitle, movieAns]) => {
-        poolsByCategory.movies.push({
-          catId: 'movies',
-          category: '🎬 فیلم و زنجیرەکان',
-          promptHTML: 'ئەم فیلمە یان زنجیرەیە ناوی چییە؟',
-          answers: movieAns,
-          visual: 'poster',
-          wikiTitle
-        });
-      });
-
-      // 6. 80+ World Actors
-      ACTORS_80.forEach(([wikiTitle, actorAns]) => {
-        poolsByCategory.actors.push({
-          catId: 'actors',
-          category: '🎭 ئەکتەرە جیهانییەکان',
-          promptHTML: 'ئەم ئەکتەرە ناوی چییە؟',
-          answers: actorAns,
-          visual: 'portrait',
-          wikiTitle
-        });
-      });
-
-      // 7. 80+ Kurdish & World Singers
-      ARTISTS_80.forEach(([wikiTitle, artistAns]) => {
-        poolsByCategory.artists.push({
-          catId: 'artists',
-          category: '🎤 گۆرانیبێژ و هونەرمەندان',
-          promptHTML: 'ئەم هونەرمەندە ناوی چییە؟',
-          answers: artistAns,
-          visual: 'portrait',
-          wikiTitle
-        });
-      });
-
-      // 8. 220+ General Knowledge & Clean LTR Math Questions
-      GENERAL_TRIVIA_BASE.forEach(([text, ans]) => {
-        poolsByCategory.general.push({
-          catId: 'general',
-          category: '🧠 زانیاری گشتی و مێژوو',
-          promptHTML: text,
-          answers: ans,
-          visual: 'text'
-        });
-      });
-
-      for (let i = 1; i <= 170; i++) {
-        const x = (i % 17) + 3;
-        const y = ((i * 5) % 13) + 3;
-        poolsByCategory.general.push({
-          catId: 'general',
-          category: '🧠 زانیاری گشتی و مێژوو',
-          promptHTML: `وەڵامی ئەم هاوکێشە خێرایە چەندە؟ <span dir="ltr" class="inline-block font-mono text-cyan-300 bg-white/10 px-2.5 py-0.5 rounded-xl mt-1">${x} × ${y}</span>`,
-          answers: [String(x * y)],
-          visual: 'text'
-        });
-      }
-
-      // Restore Custom Questions from localStorage
-      try {
-        const saved = JSON.parse(localStorage.getItem('tiktok_trivia_custom_q_v7') || '[]');
-        if (Array.isArray(saved)) {
-          saved.forEach(item => {
-            poolsByCategory.general.unshift({
-              catId: 'general',
-              category: '✨ پرسیاری تایبەت',
-              promptHTML: item.promptHTML,
-              answers: item.answers,
-              visual: 'text'
-            });
-          });
-        }
-      } catch (e) {}
-
-      renderCategoryToggles();
-      rebuildRoundRobinDeck();
-    }
-
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function rebuildRoundRobinDeck() {
-      const activeCats = CATEGORIES.filter(c => c.active);
-      if (activeCats.length === 0) {
-        CATEGORIES[0].active = true;
-        activeCats.push(CATEGORIES[0]);
-        renderCategoryToggles();
-      }
-
-      const shuffledLists = activeCats.map(c => shuffle(poolsByCategory[c.id] || []));
-      const maxCount = Math.max(...shuffledLists.map(l => l.length));
-
-      questionDeck = [];
-      for (let i = 0; i < maxCount; i++) {
-        const roundSlice = shuffle(shuffledLists);
-        for (const list of roundSlice) {
-          if (i < list.length) {
-            if (questionDeck.length > 0 && questionDeck[questionDeck.length - 1].catId === list[i].catId) {
-              continue;
-            }
-            questionDeck.push(list[i]);
-          }
-        }
-      }
-
-      deckIndex = 0;
-      const totalAvailable = activeCats.reduce((acc, c) => acc + (poolsByCategory[c.id]?.length || 0), 0);
-      document.getElementById('bankTotalText').textContent = `${totalAvailable} پرسیار`;
-      document.getElementById('drawerBankCount').textContent = `${totalAvailable} پرسیار`;
-    }
-
-    /* ============================================================================
-       7. 100% SYNCHRONOUS NON-BLOCKING QUESTION LOADER & 100ms TIMER
-       ============================================================================ */
-    function loadNextQuestion() {
-      clearInterval(timerLoopId);
-      clearInterval(postOverlayTimerId);
-
-      isQuestionClosed = false;
-      isPaused = false;
-      pausedElapsedMs = 0;
-      currentRespondents = [];
-
-      document.getElementById('pauseBtn').textContent = '⏸️ وەستاندن';
-      document.getElementById('top20ResultOverlay').classList.add('hidden');
-      document.getElementById('answeredCountBadge').textContent = 'وەڵامی ڕاست: 0 / 20';
-
-      if (roundIndex > roundLength) {
-        openEndOfRoundPodium();
-        return;
-      }
-
-      if (deckIndex >= questionDeck.length) {
-        rebuildRoundRobinDeck();
-      }
-
-      currentQ = questionDeck[deckIndex++];
-      activeImageFetchId++;
-      const currentFetchId = activeImageFetchId;
-
-      document.getElementById('roundCurrentText').textContent = roundIndex;
-      document.getElementById('roundTotalText').textContent = roundLength;
-      document.getElementById('categoryBadge').textContent = currentQ.category;
-      document.getElementById('questionPrompt').innerHTML = currentQ.promptHTML;
-
-      // Reset all visual frames
-      const mediaContainer = document.getElementById('mediaContainer');
-      const imgSpinner = document.getElementById('imgSpinner');
-      const flagImg = document.getElementById('flagImg');
-      const portraitBox = document.getElementById('portraitBox');
-      const posterBox = document.getElementById('posterBox');
-      const brandBox = document.getElementById('brandBox');
-      const brandImg = document.getElementById('brandImg');
-
-      imgSpinner.classList.add('hidden');
-      flagImg.classList.add('hidden');
-      portraitBox.classList.add('hidden');
-      posterBox.classList.add('hidden');
-      brandBox.classList.add('hidden');
-      mediaContainer.classList.remove('hidden');
-
-      if (currentQ.visual === 'flag') {
-        flagImg.onerror = () => { if (!isQuestionClosed) skipQuestionSilent(); };
-        flagImg.src = currentQ.url;
-        flagImg.classList.remove('hidden');
-      } else if (currentQ.visual === 'brand') {
-        brandImg.onerror = () => { if (!isQuestionClosed) skipQuestionSilent(); };
-        brandImg.src = currentQ.url;
-        brandBox.classList.remove('hidden');
-      } else if (currentQ.visual === 'portrait' || currentQ.visual === 'poster') {
-        imgSpinner.classList.remove('hidden');
-        fetchWikiThumbnailBackground(currentQ.wikiTitle, currentFetchId, currentQ.visual);
-      } else {
-        mediaContainer.classList.add('hidden');
-      }
-
-      // Immediately start non-blocking 100ms timer loop
-      startTimer();
-    }
-
-    function startTimer() {
-      clearInterval(timerLoopId);
-      questionStartTime = Date.now();
-      lastTickWholeSec = questionDurationSec;
-      renderTimerBar(questionDurationSec);
-
-      timerLoopId = setInterval(() => {
-        if (isPaused || isQuestionClosed) return;
-
-        const elapsedSec = (Date.now() - questionStartTime) / 1000;
-        const remaining = Math.max(0, questionDurationSec - elapsedSec);
-        const wholeSec = Math.ceil(remaining);
-
-        if (wholeSec < lastTickWholeSec) {
-          lastTickWholeSec = wholeSec;
-          if (wholeSec > 0 && wholeSec <= 5) {
-            soundFX.tickUrgent();
-          }
-        }
-
-        renderTimerBar(remaining);
-
-        if (remaining <= 0) {
-          closeQuestionAndShowTop20();
-        }
-      }, 100);
-    }
-
-    function renderTimerBar(remainingSec) {
-      const pct = Math.max(0, Math.min(100, (remainingSec / questionDurationSec) * 100));
-      const whole = Math.ceil(remainingSec);
-      const bar = document.getElementById('timerProgressBar');
-      const num = document.getElementById('timerNumberText');
-
-      bar.style.width = `${pct}%`;
-      num.textContent = `${whole}s`;
-
-      if (whole <= 5 && whole > 0) {
-        num.className = 'font-black text-rose-400 text-base animate-urgent';
-        bar.className = 'h-full rounded-full bg-gradient-to-l from-rose-500 to-amber-500';
-      } else {
-        num.className = 'font-black text-cyan-300 text-sm';
-        bar.className = 'h-full rounded-full bg-gradient-to-l from-cyan-400 via-purple-500 to-pink-500';
-      }
-    }
-
-    function skipQuestionSilent() {
-      clearInterval(timerLoopId);
-      loadNextQuestion();
-    }
-
-    /* ============================================================================
-       8. TOP 20 SCORING (10 DOWN TO 1) & RESPONSE SPEED TRACKING
-       ============================================================================ */
-    function getRankPoints(zeroBasedRank) {
-      if (zeroBasedRank === 0) return 10;
-      if (zeroBasedRank === 1) return 9;
-      if (zeroBasedRank === 2) return 8;
-      if (zeroBasedRank === 3) return 7;
-      if (zeroBasedRank === 4) return 6;
-      if (zeroBasedRank === 5) return 5;
-      if (zeroBasedRank === 6) return 4;
-      if (zeroBasedRank === 7) return 3;
-      if (zeroBasedRank === 8) return 2;
-      if (zeroBasedRank >= 9 && zeroBasedRank <= 19) return 1;
-      return 0;
-    }
-
-    function handleViewerChat(username, rawComment, avatarUrl = null, forcedElapsedSec = null) {
-      if (!username || !rawComment) return;
-      document.getElementById('liveCommentTicker').textContent = `${username}: ${rawComment}`;
-
-      if (isQuestionClosed || isPaused || !currentQ) return;
-      if (currentRespondents.length >= 20) return;
-
-      // Each username can only score once per question
-      if (currentRespondents.some(r => r.username === username)) return;
-
-      const cleanComment = normalizeAnswer(rawComment);
-      if (!cleanComment) return;
-
-      const matched = currentQ.answers.some(ans => {
-        const cleanAns = normalizeAnswer(ans);
-        return cleanComment === cleanAns || cleanComment.split(' ').includes(cleanAns);
-      });
-
-      if (!matched) return;
-
-      const elapsedSec = forcedElapsedSec !== null
-        ? forcedElapsedSec
-        : Math.max(0.15, (Date.now() - questionStartTime) / 1000);
-
-      const rankIdx = currentRespondents.length;
-      const pts = getRankPoints(rankIdx);
-      const fallbackAvatar = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(username)}&backgroundColor=b6e3f4,c0aede,d1d4f9`;
-      const finalAvatar = avatarUrl || fallbackAvatar;
-
-      currentRespondents.push({
-        rank: rankIdx + 1,
-        username,
-        avatar: finalAvatar,
-        seconds: elapsedSec.toFixed(2),
-        points: pts
-      });
-
-      const entry = roundScores.get(username) || {
-        username,
-        avatar: finalAvatar,
-        points: 0
-      };
-      if (avatarUrl) entry.avatar = avatarUrl;
-      entry.points += pts;
-      roundScores.set(username, entry);
-
-      soundFX.correct(rankIdx + 1);
-      document.getElementById('answeredCountBadge').textContent = `وەڵامی ڕاست: ${currentRespondents.length} / 20`;
-      renderTop5Leaderboard();
-
-      if (currentRespondents.length >= 20) {
-        closeQuestionAndShowTop20();
-      }
-    }
-
-    function closeQuestionAndShowTop20() {
-      if (isQuestionClosed) return;
-      isQuestionClosed = true;
-      clearInterval(timerLoopId);
-      soundFX.roundOver();
-
-      document.getElementById('overlayCorrectAnswer').textContent = currentQ.answers[0];
-      const listEl = document.getElementById('overlayTop20List');
-
-      if (currentRespondents.length === 0) {
-        listEl.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center text-slate-400 py-4">
-            <span class="text-2xl mb-1">⏰</span>
-            <p class="text-xs font-extrabold text-rose-300">کەس لە کاتی دیاریکراودا وەڵامی ڕاستی نەنووسی!</p>
-          </div>
-        `;
-      } else {
-        listEl.innerHTML = currentRespondents.map((r, i) => {
-          const badge = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${r.rank}`;
-          const rowClass = i === 0 ? 'bg-amber-500/25 border-amber-400/60' :
-                           i === 1 ? 'bg-slate-300/15 border-slate-300/40' :
-                           i === 2 ? 'bg-orange-500/20 border-orange-400/40' :
-                                     'bg-white/5 border-white/10';
-          return `
-            <div class="flex items-center justify-between px-2 py-1 rounded-xl border ${rowClass}">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="w-5 text-center font-black text-xs text-amber-300 shrink-0">${badge}</span>
-                <img src="${r.avatar}" class="w-5 h-5 rounded-full object-cover bg-slate-800 shrink-0" />
-                <span class="text-xs font-bold text-white truncate">${r.username}</span>
-              </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <span class="text-[10px] font-bold text-slate-300 bg-black/45 px-1.5 py-0.5 rounded-full">
-                  ${r.seconds} چرکە
-                </span>
-                <span class="text-[10px] font-black text-emerald-300 bg-emerald-500/20 border border-emerald-400/35 px-1.5 py-0.5 rounded-full">
-                  +${r.points} خاڵ
-                </span>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      document.getElementById('top20ResultOverlay').classList.remove('hidden');
-
-      let secLeft = 3.5;
-      document.getElementById('overlayCountdownText').textContent = '4s';
-      clearInterval(postOverlayTimerId);
-      postOverlayTimerId = setInterval(() => {
-        if (isPaused) return;
-        secLeft -= 0.5;
-        document.getElementById('overlayCountdownText').textContent = `${Math.max(1, Math.ceil(secLeft))}s`;
-        if (secLeft <= 0) {
-          proceedToNextQuestion();
-        }
-      }, 500);
-    }
-
-    function proceedToNextQuestion() {
-      clearInterval(postOverlayTimerId);
-      roundIndex++;
-      loadNextQuestion();
-    }
-
-    /* ============================================================================
-       9. TOP 5 LIVE LEADERBOARD & END-OF-ROUND PODIUM
-       ============================================================================ */
-    function renderTop5Leaderboard() {
-      const container = document.getElementById('top5LeaderboardList');
-      const top5 = Array.from(roundScores.values())
-        .sort((a, b) => b.points - a.points)
-        .slice(0, 5);
-
-      if (top5.length === 0) {
-        container.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center text-slate-400 text-xs py-2">
-            <span>هێشتا هیچ کەسێک خاڵی بەدەست نەهێناوە</span>
-            <span class="text-[10px] text-cyan-400/85 mt-0.5">خێراترین ٢٠ وەڵامی ڕاست خاڵ وەردەگرن (١٠ تا ١ خاڵ)!</span>
-          </div>
-        `;
-        return;
-      }
-
-      const medals = ['🥇', '🥈', '🥉', '4', '5'];
-      const styles = [
-        'bg-gradient-to-l from-amber-500/25 to-yellow-500/10 border-amber-400/50',
-        'bg-gradient-to-l from-slate-300/20 to-slate-400/5 border-slate-300/40',
-        'bg-gradient-to-l from-orange-600/20 to-amber-700/10 border-orange-400/40',
-        'bg-white/5 border-white/10',
-        'bg-white/5 border-white/10'
-      ];
-
-      container.innerHTML = top5.map((p, idx) => `
-        <div class="flex items-center justify-between px-2.5 py-1 rounded-xl border ${styles[idx]}">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-4 text-center font-black text-xs text-amber-300">${medals[idx]}</span>
-            <img src="${p.avatar}" class="w-5 h-5 rounded-full object-cover bg-slate-800 shrink-0" />
-            <span class="text-xs font-bold text-white truncate">${p.username}</span>
-          </div>
-          <span class="text-xs font-black text-cyan-300 bg-black/45 px-2 py-0.5 rounded-full shrink-0">
-            ${p.points} خاڵ
-          </span>
-        </div>
-      `).join('');
-    }
-
-    function openEndOfRoundPodium() {
-      clearInterval(timerLoopId);
-      clearInterval(postOverlayTimerId);
-      soundFX.podium();
-      triggerConfetti();
-
-      document.getElementById('podiumQuestionsCount').textContent = roundLength;
-      const rankedAll = Array.from(roundScores.values()).sort((a, b) => b.points - a.points);
-      document.getElementById('podiumTotalPlayers').textContent = `${rankedAll.length} یاریزان`;
-
-      const top3 = rankedAll.slice(0, 3);
-      const stageEl = document.getElementById('podiumTop3Stage');
-
-      if (top3.length === 0) {
-        stageEl.innerHTML = `<p class="text-xs text-slate-300 py-4">لەم گەڕەدا هیچ یاریزانێک خاڵی بەدەست نەهێنا.</p>`;
-      } else {
-        const displayOrder = [top3[1], top3[0], top3[2]].filter(Boolean);
-        stageEl.innerHTML = displayOrder.map(player => {
-          const rank = top3.indexOf(player) + 1;
-          const barHeight = rank === 1 ? 'h-24 bg-gradient-to-t from-amber-600/45 to-amber-400/25 border-amber-400' :
-                            rank === 2 ? 'h-18 bg-gradient-to-t from-slate-500/40 to-slate-300/20 border-slate-300' :
-                                         'h-14 bg-gradient-to-t from-orange-700/40 to-orange-500/20 border-orange-400';
-          const icon = rank === 1 ? '🥇' : rank === 2 ? '🥈' : '🥉';
-          const label = rank === 1 ? 'یەکەم' : rank === 2 ? 'دووەم' : 'سێیەم';
-
-          return `
-            <div class="flex-1 flex flex-col items-center">
-              <span class="text-lg">${icon}</span>
-              <img src="${player.avatar}" class="w-11 h-11 rounded-full border-2 border-white my-0.5 object-cover bg-slate-800" />
-              <span class="text-[11px] font-black text-white max-w-[95px] truncate">${player.username}</span>
-              <span class="text-[9px] text-amber-300 font-bold mb-1">پیرۆزە (${label})</span>
-              <div class="w-full ${barHeight} border-t-2 rounded-t-xl flex items-center justify-center p-1">
-                <span class="text-xs font-black text-white">${player.points} خاڵ</span>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      const fullListEl = document.getElementById('podiumFullList');
-      fullListEl.innerHTML = rankedAll.length === 0
-        ? `<p class="text-xs text-slate-400 text-center py-3">هیچ داتایەک نییە</p>`
-        : rankedAll.map((p, i) => `
-          <div class="flex items-center justify-between bg-black/40 px-2.5 py-1 rounded-xl border border-white/10">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-5 text-center text-[11px] font-black text-amber-300">#${i + 1}</span>
-              <img src="${p.avatar}" class="w-5 h-5 rounded-full object-cover bg-slate-800" />
-              <span class="text-xs font-bold text-white truncate">${p.username}</span>
-            </div>
-            <span class="text-xs font-black text-cyan-300 shrink-0">${p.points} خاڵ</span>
-          </div>
-        `).join('');
-
-      document.getElementById('roundPodiumModal').classList.remove('hidden');
-
-      let autoSec = 12;
-      document.getElementById('podiumAutoRestartSec').textContent = autoSec;
-      clearInterval(podiumAutoTimerId);
-      podiumAutoTimerId = setInterval(() => {
-        autoSec--;
-        document.getElementById('podiumAutoRestartSec').textContent = Math.max(0, autoSec);
-        if (autoSec <= 0) {
-          startFreshRound();
-        }
-      }, 1000);
-    }
-
-    function startFreshRound() {
-      clearInterval(timerLoopId);
-      clearInterval(postOverlayTimerId);
-      clearInterval(podiumAutoTimerId);
-      document.getElementById('roundPodiumModal').classList.add('hidden');
-      roundScores.clear();
-      roundIndex = 1;
-      renderTop5Leaderboard();
-      loadNextQuestion();
-      toast(`گەڕی نوێ (${roundLength} پرسیار) دەستی پێکرد!`);
-    }
-
-    /* ============================================================================
-       10. STREAMER CONTROLS, SIMULATOR & TIKTOK WEBSOCKET
-       ============================================================================ */
-    function setRoundLength(val) {
-      const num = Math.max(1, Math.min(500, parseInt(val, 10) || 25));
-      roundLength = num;
-      document.getElementById('customRoundLenInput').value = num;
-      document.getElementById('roundTotalText').textContent = num;
-
-      document.querySelectorAll('.r-len-btn').forEach(b => {
-        if (parseInt(b.textContent, 10) === num) {
-          b.className = 'r-len-btn bg-purple-600 text-white px-2 py-1 rounded-lg font-bold cursor-pointer';
-        } else {
-          b.className = 'r-len-btn bg-white/10 px-2 py-1 rounded-lg font-bold cursor-pointer';
-        }
-      });
-      toast(`ژمارەی پرسیاری گەڕ بوو بە ${num}`);
-    }
-
-    function setQuestionSeconds(val) {
-      questionDurationSec = parseInt(val, 10) || 15;
-      toast(`کاتی هەر پرسیارێک بوو بە ${questionDurationSec} چرکە`);
-    }
-
-    function togglePause() {
-      if (isPaused) {
-        isPaused = false;
-        questionStartTime = Date.now() - pausedElapsedMs;
-        document.getElementById('pauseBtn').textContent = '⏸️ وەستاندن';
-        toast('یارییەکە دەستی پێکردەوە');
-      } else {
-        isPaused = true;
-        pausedElapsedMs = Date.now() - questionStartTime;
-        document.getElementById('pauseBtn').textContent = '▶️ بەردەوامبوون';
-        toast('یارییەکە وەستێنرا');
-      }
-    }
-
-    function skipQuestionManual() {
-      clearInterval(timerLoopId);
-      clearInterval(postOverlayTimerId);
-      roundIndex++;
-      loadNextQuestion();
-      toast('پرسیاری دواتر');
-    }
-
-    function submitQuickTest() {
-      const input = document.getElementById('quickTestInput');
-      const val = input.value.trim();
-      if (!val) return;
-      handleViewerChat('ئارام کوردی', val);
-      input.value = '';
-    }
-
-    function simulateSingleCorrect() {
-      if (!currentQ || isQuestionClosed) return;
-      const names = ['سارا هەولێری', 'هێمن سلێمانی', 'کاروان کورد', 'لاڤە خان', 'دیار مەدریدی', 'شەنگە', 'ڕێبین', 'ژینا', 'ئاراس', 'هەڵۆ', 'چنار', 'باوان', 'ڕۆژان', 'دانا', 'کاوە', 'نەرمین', 'سۆران', 'شیلان', 'بێستون', 'ئاڵا'];
-      const unused = names.filter(n => !currentRespondents.some(r => r.username === n));
-      const picked = unused.length ? unused[Math.floor(Math.random() * unused.length)] : `بینەر_${Math.floor(Math.random() * 999)}`;
-      handleViewerChat(picked, currentQ.answers[0]);
-    }
-
-    function simulate20Burst() {
-      if (!currentQ || isQuestionClosed) return;
-      const names = [
-        'سارا هەولێری', 'هێمن سلێمانی', 'کاروان کورد', 'لاڤە خان', 'دیار مەدریدی',
-        'شەنگە', 'ڕێبین', 'ژینا', 'ئاراس', 'هەڵۆ',
-        'چنار', 'باوان', 'ڕۆژان', 'دانا', 'کاوە',
-        'نەرمین', 'سۆران', 'شیلان', 'بێستون', 'ئاڵا'
-      ];
-      let simSec = 1.1;
-      names.forEach((name, idx) => {
-        simSec += 0.25 + Math.random() * 0.35;
-        const capturedSec = simSec;
-        setTimeout(() => {
-          if (!isQuestionClosed) {
-            handleViewerChat(name, currentQ.answers[0], null, capturedSec);
-          }
-        }, idx * 60);
-      });
-    }
-
-    function toggleTikTokWS() {
-      if (tiktokWS && (tiktokWS.readyState === WebSocket.OPEN || tiktokWS.readyState === WebSocket.CONNECTING)) {
-        tiktokWS.close();
-        return;
-      }
-
-      const url = document.getElementById('wsEndpointInput').value.trim();
-      const logEl = document.getElementById('wsConsoleLog');
-      logEl.textContent = `Connecting to ${url}...`;
-
-      try {
-        tiktokWS = new WebSocket(url);
-        tiktokWS.onopen = () => {
-          setWSConnectedUI(true);
-          logEl.textContent = '✅ Connected to TikTok Live!';
-          toast('پەیوەست بوو بە تیکتۆک لایڤ!');
-        };
-        tiktokWS.onmessage = (evt) => {
-          try {
-            const msg = JSON.parse(evt.data);
-            if (msg.event === 'chat' && msg.data) {
-              const user = msg.data.nickname || msg.data.uniqueId || 'TikTok User';
-              const text = msg.data.comment || '';
-              const pic = msg.data.profilePictureUrl || null;
-              logEl.textContent = `💬 ${user}: ${text}`;
-              handleViewerChat(user, text, pic);
-            } else if (msg.comment) {
-              handleViewerChat(msg.username || 'Viewer', msg.comment, msg.avatar || null);
-            }
-          } catch (e) {}
-        };
-        tiktokWS.onerror = () => {
-          logEl.textContent = '❌ Connection failed. Start TikFinity first.';
-          setWSConnectedUI(false);
-        };
-        tiktokWS.onclose = () => {
-          setWSConnectedUI(false);
-          logEl.textContent = 'Disconnected.';
-        };
-      } catch (e) {
-        logEl.textContent = `Error: ${e.message}`;
-        setWSConnectedUI(false);
-      }
-    }
-
-    function setWSConnectedUI(connected) {
-      const dot = document.getElementById('liveDot');
-      const badgeText = document.getElementById('liveBadgeText');
-      const wsPill = document.getElementById('wsStatusPill');
-      const btn = document.getElementById('wsActionBtn');
-
-      if (connected) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
-        badgeText.textContent = 'LIVE';
-        badgeText.className = 'text-emerald-300 font-black';
-        wsPill.textContent = 'پەیوەستە';
-        wsPill.className = 'text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-bold';
-        btn.textContent = 'پچڕاندن';
-        btn.className = 'bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-1.5 rounded-xl text-xs cursor-pointer';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-pulse';
-        badgeText.textContent = 'تاقیکردنەوە';
-        badgeText.className = 'text-cyan-300 font-bold';
-        wsPill.textContent = 'پچڕاوە';
-        wsPill.className = 'text-[10px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full font-bold';
-        btn.textContent = 'پەیوەستکردن';
-        btn.className = 'bg-pink-600 hover:bg-pink-500 text-white font-bold px-3 py-1.5 rounded-xl text-xs cursor-pointer';
-      }
-    }
-
-    function renderCategoryToggles() {
-      const grid = document.getElementById('categoryTogglesGrid');
-      grid.innerHTML = CATEGORIES.map(cat => {
-        const count = (poolsByCategory[cat.id] || []).length;
-        return `
-          <label class="flex items-center justify-between bg-black/40 border ${cat.active ? 'border-purple-400/50 text-white' : 'border-white/10 text-slate-500'} px-2 py-1.5 rounded-xl cursor-pointer">
-            <div class="flex items-center gap-1.5 truncate">
-              <input type="checkbox" ${cat.active ? 'checked' : ''} onchange="toggleCategoryActive('${cat.id}')" class="accent-purple-500 cursor-pointer" />
-              <span class="truncate font-bold">${cat.label}</span>
-            </div>
-            <span class="text-[9px] bg-white/10 px-1.5 rounded-full shrink-0">${count}</span>
-          </label>
-        `;
-      }).join('');
-    }
-
-    function toggleCategoryActive(catId) {
-      const cat = CATEGORIES.find(c => c.id === catId);
-      if (!cat) return;
-      cat.active = !cat.active;
-      renderCategoryToggles();
-      rebuildRoundRobinDeck();
-      toast(`${cat.label} ${cat.active ? 'چالاک کرا' : 'ناچالاک کرا'}`);
-    }
-
-    function saveCustomQuestion() {
-      const qVal = document.getElementById('customQuestionInput').value.trim();
-      const aVal = document.getElementById('customAnswersInput').value.trim();
-      if (!qVal || !aVal) {
-        toast('تکایە پرسیار و وەڵام بنووسە');
-        return;
-      }
-      const answers = aVal.split(',').map(s => s.trim()).filter(Boolean);
-      if (!answers.length) return;
-
-      const item = {
-        catId: 'general',
-        category: '✨ پرسیاری تایبەت',
-        promptHTML: qVal,
-        answers,
-        visual: 'text'
-      };
-      poolsByCategory.general.unshift(item);
-
-      try {
-        const list = JSON.parse(localStorage.getItem('tiktok_trivia_custom_q_v7') || '[]');
-        list.push(item);
-        localStorage.setItem('tiktok_trivia_custom_q_v7', JSON.stringify(list));
-      } catch (e) {}
-
-      renderCategoryToggles();
-      rebuildRoundRobinDeck();
-      document.getElementById('customQuestionInput').value = '';
-      document.getElementById('customAnswersInput').value = '';
-      toast('پرسیارەکە زیادکرا!');
-    }
-
-    function toggleControlDrawer() {
-      document.getElementById('controlDrawer').classList.toggle('hidden');
-    }
-
-    function toggleTestBar() {
-      document.getElementById('quickTestBar').classList.toggle('hidden');
-    }
-
-    function toggleSound() {
-      soundFX.muted = !soundFX.muted;
-      document.getElementById('soundBtn').textContent = soundFX.muted ? '🔇' : '🔊';
-    }
-
-    function toggleOBSMode() {
-      const topBar = document.getElementById('topControlsBar');
-      const camBox = document.getElementById('cameraZonePlaceholder');
-      const testBar = document.getElementById('quickTestBar');
-      const restoreBtn = document.getElementById('restoreObsBtn');
-
-      const enteringOBS = !topBar.classList.contains('hidden');
-      if (enteringOBS) {
-        topBar.classList.add('hidden');
-        camBox.classList.add('opacity-0');
-        testBar.classList.add('hidden');
-        restoreBtn.classList.remove('hidden');
-        toast('دۆخی پاک بۆ OBS چالاک کرا');
-      } else {
-        topBar.classList.remove('hidden');
-        camBox.classList.remove('opacity-0');
-        testBar.classList.remove('hidden');
-        restoreBtn.classList.add('hidden');
-      }
-    }
-
-    function toast(text) {
-      const el = document.getElementById('toastBanner');
-      el.textContent = text;
-      el.classList.remove('hidden');
-      clearTimeout(window._toastT);
-      window._toastT = setTimeout(() => el.classList.add('hidden'), 2200);
-    }
-
-    /* ============================================================================
-       11. SAFE INITIALIZATION ON DOMCONTENTLOADED
-       ============================================================================ */
-    document.addEventListener('DOMContentLoaded', () => {
-      try {
-        buildQuestionDatabase();
-        renderTop5Leaderboard();
-        loadNextQuestion();
-      } catch (err) {
-        console.error('Game initialization failed:', err);
-      }
+    discordBtn.addEventListener('click', () => {
+        clickedDiscord = true;
+        verifyBox.style.display = 'flex';
+        errorAlert.style.display = 'none';
     });
-  </script>
+
+    joinedCheckbox.addEventListener('change', (e) => {
+        if (e.target.checked && clickedDiscord) {
+            formContainer.classList.add('active');
+        } else {
+            formContainer.classList.remove('active');
+        }
+    });
+
+    regForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const t = translations[currentLang];
+        errorAlert.style.display = 'none';
+        successAlert.style.display = 'none';
+
+        if (!clickedDiscord || !joinedCheckbox.checked) {
+            showError(t.errDiscord);
+            return;
+        }
+
+        const fullName = document.getElementById('fullName').value.trim();
+        const chessUsername = document.getElementById('chessUsername').value.trim().toLowerCase();
+        const age = document.getElementById('age').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const discordUser = document.getElementById('discordUser').value.trim();
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = t.checkingBtn;
+
+        try {
+            const dupQuery = query(collection(db, "players"), where("chessUsername", "==", chessUsername));
+            const dupSnap = await getDocs(dupQuery);
+            if (!dupSnap.empty) {
+                throw new Error(t.errDuplicate);
+            }
+
+            let rapidRating = "پشکنین ماوە";
+            let blitzRating = "پشکنین ماوە";
+            let bulletRating = "پشکنین ماوە";
+            let totalGames = "پشکنین ماوە";
+            let accountCreated = "پشکنین ماوە";
+
+            try {
+                const profileRes = await fetch(`https://api.chess.com/pub/player/${chessUsername}`);
+                if (profileRes.status === 404) {
+                    throw new Error(t.errNotFound);
+                }
+                if (profileRes.ok) {
+                    const profileData = await profileRes.json();
+                    if (profileData.status && profileData.status.includes("closed")) {
+                        throw new Error(t.errClosed);
+                    }
+                    const joinedTimestamp = profileData.joined * 1000;
+                    const ninetyDaysInMs = 90 * 24 * 60 * 60 * 1000;
+                    if ((Date.now() - joinedTimestamp) < ninetyDaysInMs) {
+                        throw new Error(t.errAgeAcc);
+                    }
+                    accountCreated = new Date(joinedTimestamp).toLocaleDateString('en-GB');
+
+                    const statsRes = await fetch(`https://api.chess.com/pub/player/${chessUsername}/stats`);
+                    if (statsRes.ok) {
+                        const statsData = await statsRes.json();
+                        let gCount = 0;
+                        rapidRating = statsData.chess_rapid ? statsData.chess_rapid.last.rating : "نییە";
+                        blitzRating = statsData.chess_blitz ? statsData.chess_blitz.last.rating : "نییە";
+                        bulletRating = statsData.chess_bullet ? statsData.chess_bullet.last.rating : "نییە";
+
+                        if (statsData.chess_rapid) gCount += (statsData.chess_rapid.record.win + statsData.chess_rapid.record.loss + statsData.chess_rapid.record.draw);
+                        if (statsData.chess_blitz) gCount += (statsData.chess_blitz.record.win + statsData.chess_blitz.record.loss + statsData.chess_blitz.record.draw);
+                        if (statsData.chess_bullet) gCount += (statsData.chess_bullet.record.win + statsData.chess_bullet.record.loss + statsData.chess_bullet.record.draw);
+
+                        if (gCount < 100) {
+                            throw new Error(t.errGames(gCount));
+                        }
+                        totalGames = gCount;
+                    }
+                }
+            } catch (apiErr) {
+                if (apiErr.message === t.errNotFound || apiErr.message === t.errClosed || apiErr.message === t.errAgeAcc || apiErr.message.includes("١٠٠")) {
+                    throw apiErr;
+                }
+                console.warn("Chess.com API unreachable, saving for manual review:", apiErr);
+            }
+
+            await addDoc(collection(db, "players"), {
+                fullName: fullName,
+                chessUsername: chessUsername,
+                age: Number(age),
+                phone: phone,
+                discordUser: discordUser,
+                rapidRating: rapidRating,
+                blitzRating: blitzRating,
+                bulletRating: bulletRating,
+                totalGames: totalGames,
+                accountCreated: accountCreated,
+                registeredAt: serverTimestamp()
+            });
+
+            successAlert.innerHTML = t.successMsg(fullName, blitzRating, totalGames);
+            successAlert.style.display = 'block';
+            regForm.reset();
+            formContainer.classList.remove('active');
+            joinedCheckbox.checked = false;
+
+        } catch (err) {
+            showError(err.message || t.errGeneral);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = t.submitBtn;
+        }
+    });
+</script>
+
 </body>
 </html>
